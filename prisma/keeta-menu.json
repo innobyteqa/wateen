@@ -1,0 +1,2872 @@
+{
+  "store": {
+    "shopName": "مطعم وتين",
+    "shopId": 1329720423,
+    "portalUrl": "https://merchant.mykeeta.com/m/web/product#/?status=-1&source=-1",
+    "currency": "QAR"
+  },
+  "categories": [
+    {
+      "name": "Suepr Combo",
+      "itemCount": 1
+    },
+    {
+      "name": "Breakfast",
+      "itemCount": 12
+    },
+    {
+      "name": "Biryani",
+      "itemCount": 24
+    },
+    {
+      "name": "Rice Specials",
+      "itemCount": 3
+    },
+    {
+      "name": "Shawarma",
+      "itemCount": 18
+    },
+    {
+      "name": "Grilled Specials",
+      "itemCount": 14
+    },
+    {
+      "name": "Burgers",
+      "itemCount": 6
+    },
+    {
+      "name": "Chicken Specials",
+      "itemCount": 17
+    },
+    {
+      "name": "Beef Specials",
+      "itemCount": 11
+    },
+    {
+      "name": "Chinese Cuisine",
+      "itemCount": 6
+    },
+    {
+      "name": "Noodles & Fried Rice",
+      "itemCount": 16
+    },
+    {
+      "name": "Wraps",
+      "itemCount": 6
+    },
+    {
+      "name": "Pasta",
+      "itemCount": 3
+    },
+    {
+      "name": "Sides & Fries",
+      "itemCount": 35
+    },
+    {
+      "name": "Fish Specials",
+      "itemCount": 6
+    },
+    {
+      "name": "Salads",
+      "itemCount": 14
+    },
+    {
+      "name": "Desserts",
+      "itemCount": 16
+    },
+    {
+      "name": "Sandwiches",
+      "itemCount": 3
+    },
+    {
+      "name": "Veg Specials",
+      "itemCount": 9
+    },
+    {
+      "name": "Milkshakes",
+      "itemCount": 29
+    },
+    {
+      "name": "Hot Beverages",
+      "itemCount": 14
+    },
+    {
+      "name": "Fresh Juices",
+      "itemCount": 45
+    }
+  ],
+  "items": [
+    {
+      "categoryName": "Suepr Combo",
+      "name": "Charcoal Chicken Combo",
+      "price": 40,
+      "isAvailable": true,
+      "imageUrl": "https://img-eu.mykeeta.net/sailorproductsa/fd84f4db91b7831a66753df097c8296f464743.jpg",
+      "description": " Full Charcoal Chicken + rice + soft drink",
+      "localImageUrl": "/menu-images/a2627fdb0c3d5426.jpg"
+    },
+    {
+      "categoryName": "Breakfast",
+      "name": "Chicken Curry .",
+      "price": 11,
+      "isAvailable": true,
+      "imageUrl": "https://img-eu.mykeeta.net/sailorproductsa/134a088ff6f99f6bc94a31c9a058b0651658101.png",
+      "description": "Authentic tender chicken slow-cooked in a fragrant, spiced curry gravy.",
+      "localImageUrl": "https://img-eu.mykeeta.net/sailorproductsa/134a088ff6f99f6bc94a31c9a058b0651658101.png"
+    },
+    {
+      "categoryName": "Breakfast",
+      "name": "vellappam",
+      "price": 1,
+      "isAvailable": true,
+      "imageUrl": "https://img-eu.mykeeta.net/sailorproductsa/6245d62a7f82df2a52dee993c906f1a31928316.png",
+      "description": "Soft, lacy rice pancake with a thin crispy edge — a classic Kerala breakfast.",
+      "localImageUrl": "/menu-images/fc19afb171136840.png"
+    },
+    {
+      "categoryName": "Breakfast",
+      "name": "Puttu",
+      "price": 1,
+      "isAvailable": true,
+      "imageUrl": "https://img-eu.mykeeta.net/sailorproductsa/f9c8e4a9b1078fa5d4a37cea41376ffa1966590.png",
+      "description": "Steamed rice flour cylinders layered with coconut — a wholesome Kerala classic.",
+      "localImageUrl": "/menu-images/497c9833ec6fa9de.png"
+    },
+    {
+      "categoryName": "Breakfast",
+      "name": "Chappati",
+      "price": 1,
+      "isAvailable": false,
+      "imageUrl": "https://img-eu.mykeeta.net/sailorproductsa/95209f969444e92b565701aa004f08971790799.png",
+      "description": "Soft, freshly made whole wheat flatbread — a staple of Indian cuisine.",
+      "localImageUrl": "/menu-images/2f2ba1c7e61f7afb.png"
+    },
+    {
+      "categoryName": "Breakfast",
+      "name": "porotta",
+      "price": 1,
+      "isAvailable": false,
+      "imageUrl": "https://img-eu.mykeeta.net/sailorproductsa/db34e095dc4afcd4e612017998c04af51935435.png",
+      "description": "Flaky, layered South Indian bread made with refined flour, perfect for scooping curries.",
+      "localImageUrl": "/menu-images/4738e1b35b3c867f.png"
+    },
+    {
+      "categoryName": "Breakfast",
+      "name": "Idiyappam",
+      "price": 1,
+      "isAvailable": false,
+      "imageUrl": "https://img-eu.mykeeta.net/sailorproductsa/c29a4af13db6b087c6716ff3dfe6b7ae1811746.png",
+      "description": "Delicate steamed rice noodle nests, light and perfect with curry or coconut milk.",
+      "localImageUrl": "https://img-eu.mykeeta.net/sailorproductsa/c29a4af13db6b087c6716ff3dfe6b7ae1811746.png"
+    },
+    {
+      "categoryName": "Breakfast",
+      "name": "Neypathil beef",
+      "price": 11,
+      "isAvailable": false,
+      "imageUrl": "https://img-eu.mykeeta.net/sailorproductsa/9028e235101f8fc137a4c8945ea5b4c12081915.png",
+      "description": "Tender beef slow-cooked in fragrant ghee with traditional South Indian spices.",
+      "localImageUrl": "/menu-images/7265cfaf3b9b1cf4.png"
+    },
+    {
+      "categoryName": "Breakfast",
+      "name": "Ghee Roast",
+      "price": 7,
+      "isAvailable": true,
+      "imageUrl": "https://img-eu.mykeeta.net/sailorproductsa/b1ca05496ff87c1d4559d74e3e1a45bc1905616.png",
+      "description": "Crispy dosa roasted with generous ghee — rich, aromatic, and deeply satisfying.",
+      "localImageUrl": "/menu-images/1a9627b35e2e2bc0.png"
+    },
+    {
+      "categoryName": "Breakfast",
+      "name": "Masala Dosa",
+      "price": 7,
+      "isAvailable": true,
+      "imageUrl": "https://img-eu.mykeeta.net/sailorproductsa/8534650bb4dd342eb6f2f543e9747c191915169.png",
+      "description": "Crispy rice crepe filled with spiced potato masala — a South Indian classic.",
+      "localImageUrl": "/menu-images/a5d9f6e2f01e59a2.png"
+    },
+    {
+      "categoryName": "Breakfast",
+      "name": "Poori Bhaji",
+      "price": 8,
+      "isAvailable": true,
+      "imageUrl": "https://img-eu.mykeeta.net/sailorproductsa/8be2dec6fbcb3fc23f2d468450814a8a1858323.png",
+      "description": "Deep-fried fluffy bread served with spiced potato curry — a beloved Indian breakfast.",
+      "localImageUrl": "/menu-images/18d53270f9e8adbd.png"
+    },
+    {
+      "categoryName": "Breakfast",
+      "name": "2 idly And 1 Vada",
+      "price": 6,
+      "isAvailable": true,
+      "imageUrl": "https://img-eu.mykeeta.net/sailorproductsa/ee5745b962eaa9c4ba430bf84e2942711817329.png",
+      "description": "Two soft steamed rice cakes paired with a crispy lentil fritter — a classic South Indian combo.",
+      "localImageUrl": "/menu-images/1ddae3be2adaaa9b.png"
+    },
+    {
+      "categoryName": "Breakfast",
+      "name": "Vada",
+      "price": 1,
+      "isAvailable": true,
+      "imageUrl": "https://img-eu.mykeeta.net/sailorproductsa/2115effd7e264300be034ac2d3f7d48c1961239.png",
+      "description": "Crispy golden lentil fritter seasoned with spices — crunchy outside, soft inside.",
+      "localImageUrl": "/menu-images/748d180c7045220b.png"
+    },
+    {
+      "categoryName": "Biryani",
+      "name": "Wings Biryani",
+      "price": 11,
+      "isAvailable": true,
+      "imageUrl": "http://img-eu.mykeeta.net/sailorproductsa/be61699d5d43d2e912561e0ca75aa670279180.jpg@style=keeta1",
+      "description": "Aromatic biryani layered with crispy chicken wings and fragrant spices.",
+      "localImageUrl": "/menu-images/c0919617eba3e0b2.jpg"
+    },
+    {
+      "categoryName": "Biryani",
+      "name": "Chennai Chicken Dum",
+      "price": 13,
+      "isAvailable": false,
+      "imageUrl": "https://img-eu.mykeeta.net/sailorproductsa/359021c8a16ca5e8abe9139bc3beff43155764.jpg",
+      "description": "Chennai-style dum biryani slow-cooked in a sealed pot with aromatic spices.",
+      "localImageUrl": "/menu-images/5827ce0254e159a6.jpg"
+    },
+    {
+      "categoryName": "Biryani",
+      "name": "Erachi Choru Beef",
+      "price": 15,
+      "isAvailable": false,
+      "imageUrl": "https://img-eu.mykeeta.net/sailorproductsa/e899a68c0dc42325abb4c274e417991e59034.jpg",
+      "description": "Traditional Kerala beef rice — fragrant rice cooked with spiced beef.",
+      "localImageUrl": "/menu-images/e306674c41c84b5b.jpg"
+    },
+    {
+      "categoryName": "Biryani",
+      "name": "BBQ Majboos",
+      "price": 22,
+      "isAvailable": false,
+      "imageUrl": "https://img-eu.mykeeta.net/sailorproductsa/b27891be134ba40c499948b532aa21ed274765.jpg@style=keeta1",
+      "description": "Qatari-style majboos with BBQ-flavored meat and fragrant spiced rice.",
+      "localImageUrl": "/menu-images/4cb97f5015cabf59.jpg"
+    },
+    {
+      "categoryName": "Biryani",
+      "name": "Mutton Majboos",
+      "price": 18,
+      "isAvailable": false,
+      "imageUrl": "https://img-eu.mykeeta.net/sailorproductsa/57caadeed765f4b879d282a2701f3344126090.jpg",
+      "description": "Traditional Gulf majboos with tender mutton and fragrant spiced rice.",
+      "localImageUrl": "/menu-images/b54b0ab48ec3a590.jpg"
+    },
+    {
+      "categoryName": "Biryani",
+      "name": "Beef Majboos",
+      "price": 16,
+      "isAvailable": false,
+      "imageUrl": "https://img-eu.mykeeta.net/sailorproductsa/57caadeed765f4b879d282a2701f3344126090.jpg",
+      "description": "Traditional Gulf majboos with tender beef and fragrant spiced rice.",
+      "localImageUrl": "/menu-images/b54b0ab48ec3a590.jpg"
+    },
+    {
+      "categoryName": "Biryani",
+      "name": "Chicken Majboos",
+      "price": 16,
+      "isAvailable": true,
+      "imageUrl": "https://img-eu.mykeeta.net/sailorproductsa/57caadeed765f4b879d282a2701f3344126090.jpg",
+      "description": "Traditional Gulf majboos with chicken and fragrant spiced rice.",
+      "localImageUrl": "/menu-images/b54b0ab48ec3a590.jpg"
+    },
+    {
+      "categoryName": "Biryani",
+      "name": "Broasted with Rice",
+      "price": 16,
+      "isAvailable": true,
+      "imageUrl": "https://img-eu.mykeeta.net/sailorproductsa/8ea27d757f62db13cd64459bf949b300137714.jpg",
+      "description": "Crispy broasted chicken served with aromatic seasoned rice.",
+      "localImageUrl": "/menu-images/1203231610c27b2a.jpg"
+    },
+    {
+      "categoryName": "Biryani",
+      "name": "Chicken 65 Biryani",
+      "price": 16,
+      "isAvailable": true,
+      "imageUrl": "https://img-eu.mykeeta.net/sailorproductsa/224c1b9b82c0fde8f86cdd2483a0a6ee257012.jpg",
+      "description": "Aromatic biryani topped with crispy, spicy Chicken 65 pieces.",
+      "localImageUrl": "/menu-images/a03a98916e49fac8.jpg"
+    },
+    {
+      "categoryName": "Biryani",
+      "name": "Prawns Biryani",
+      "price": 17,
+      "isAvailable": false,
+      "imageUrl": "http://img-eu.mykeeta.net/sailorproductsa/34461189635c2e8240c0bbd3d730e22f258033.jpg@style=keeta1",
+      "description": "Fragrant basmati rice layered with succulent prawns and aromatic spices.",
+      "localImageUrl": "/menu-images/dc68ef447c7b8723.jpg"
+    },
+    {
+      "categoryName": "Biryani",
+      "name": "Egg Biryani",
+      "price": 12,
+      "isAvailable": false,
+      "imageUrl": "https://img-eu.mykeeta.net/sailorproductsa/3264f0a279e3f90b0b4404605a8cebfd126655.jpg",
+      "description": "Aromatic biryani with boiled eggs nestled in fragrant spiced rice.",
+      "localImageUrl": "/menu-images/78603af6febe26c4.jpg"
+    },
+    {
+      "categoryName": "Biryani",
+      "name": "Mutton Pothi Biryani",
+      "price": 20,
+      "isAvailable": false,
+      "imageUrl": "https://img-eu.mykeeta.net/sailorproductsa/3264f0a279e3f90b0b4404605a8cebfd126655.jpg",
+      "description": "Biryani wrapped in banana leaf with tender mutton — aromatic and special.",
+      "localImageUrl": "/menu-images/78603af6febe26c4.jpg"
+    },
+    {
+      "categoryName": "Biryani",
+      "name": "Beef Pothi Biryani",
+      "price": 17,
+      "isAvailable": true,
+      "imageUrl": "https://img-eu.mykeeta.net/sailorproductsa/c4877d5d0b9339941986ce771caaa514222009.jpg",
+      "description": "Biryani wrapped in banana leaf with tender beef — aromatic and special.",
+      "localImageUrl": "/menu-images/2927e1d1531c963a.jpg"
+    },
+    {
+      "categoryName": "Biryani",
+      "name": "Chicken Pothi Biryani",
+      "price": 16,
+      "isAvailable": true,
+      "imageUrl": "https://img-eu.mykeeta.net/sailorproductsa/c16f7849f9354e115ad03a5a97d86bfe223114.jpg",
+      "description": "Biryani wrapped in banana leaf with chicken — aromatic and special.",
+      "localImageUrl": "/menu-images/4319dccf4214e471.jpg"
+    },
+    {
+      "categoryName": "Biryani",
+      "name": "Mutton Kizhi Biryani",
+      "price": 20,
+      "isAvailable": true,
+      "imageUrl": "https://img-eu.mykeeta.net/sailorproductsa/c4877d5d0b9339941986ce771caaa514222009.jpg",
+      "description": "Biryani bundled in a cloth pouch with mutton — a dramatic presentation.",
+      "localImageUrl": "/menu-images/2927e1d1531c963a.jpg"
+    },
+    {
+      "categoryName": "Biryani",
+      "name": "Beef Kizhi Biryani",
+      "price": 17,
+      "isAvailable": true,
+      "imageUrl": "https://img-eu.mykeeta.net/sailorproductsa/c4877d5d0b9339941986ce771caaa514222009.jpg",
+      "description": "Biryani bundled in a cloth pouch with beef — a dramatic presentation.",
+      "localImageUrl": "/menu-images/2927e1d1531c963a.jpg"
+    },
+    {
+      "categoryName": "Biryani",
+      "name": "Chicken Kizhi Biryani",
+      "price": 16,
+      "isAvailable": true,
+      "imageUrl": "https://img-eu.mykeeta.net/sailorproductsa/c16f7849f9354e115ad03a5a97d86bfe223114.jpg",
+      "description": "Biryani bundled in a cloth pouch with chicken — a dramatic presentation.",
+      "localImageUrl": "/menu-images/4319dccf4214e471.jpg"
+    },
+    {
+      "categoryName": "Biryani",
+      "name": "Mutton Dum Biryani",
+      "price": 15,
+      "isAvailable": true,
+      "imageUrl": "https://img-eu.mykeeta.net/sailorproductsa/3264f0a279e3f90b0b4404605a8cebfd126655.jpg",
+      "description": "Slow-cooked dum biryani with tender mutton, sealed and steamed to perfection.",
+      "localImageUrl": "/menu-images/78603af6febe26c4.jpg"
+    },
+    {
+      "categoryName": "Biryani",
+      "name": "Beef Dum Biryani",
+      "price": 14,
+      "isAvailable": true,
+      "imageUrl": "https://img-eu.mykeeta.net/sailorproductsa/3264f0a279e3f90b0b4404605a8cebfd126655.jpg",
+      "description": "Slow-cooked dum biryani with tender beef, sealed and steamed to perfection.",
+      "localImageUrl": "/menu-images/78603af6febe26c4.jpg"
+    },
+    {
+      "categoryName": "Biryani",
+      "name": "Chicken Dum Biryani",
+      "price": 12,
+      "isAvailable": false,
+      "imageUrl": "https://img-eu.mykeeta.net/sailorproductsa/3264f0a279e3f90b0b4404605a8cebfd126655.jpg",
+      "description": "Slow-cooked dum biryani with tender chicken, sealed and steamed to perfection.",
+      "localImageUrl": "/menu-images/78603af6febe26c4.jpg"
+    },
+    {
+      "categoryName": "Biryani",
+      "name": "Fish Dum Biryani",
+      "price": 14,
+      "isAvailable": true,
+      "imageUrl": "https://img-eu.mykeeta.net/sailorproductsa/3264f0a279e3f90b0b4404605a8cebfd126655.jpg",
+      "description": "Slow-cooked dum biryani with flaky fish and fragrant spices.",
+      "localImageUrl": "/menu-images/78603af6febe26c4.jpg"
+    },
+    {
+      "categoryName": "Biryani",
+      "name": "Veg Biryani",
+      "price": 11,
+      "isAvailable": false,
+      "imageUrl": "http://img-eu.mykeeta.net/sailorproductsa/34461189635c2e8240c0bbd3d730e22f258033.jpg@style=keeta1",
+      "description": "Fragrant basmati rice layered with spiced vegetables and aromatic herbs.",
+      "localImageUrl": "/menu-images/dc68ef447c7b8723.jpg"
+    },
+    {
+      "categoryName": "Biryani",
+      "name": "Charcoal Full Chicken",
+      "price": 35,
+      "isAvailable": true,
+      "imageUrl": "https://img-eu.mykeeta.net/sailorproductsa/2f5dbba0b485af2834300d8c91dd336a137764.jpg",
+      "description": "Whole chicken charcoal-grilled to smoky perfection — juicy and aromatic.",
+      "localImageUrl": "/menu-images/bef95d62b26c43a5.jpg"
+    },
+    {
+      "categoryName": "Biryani",
+      "name": "Charcoal Chicken Biryani",
+      "price": 20,
+      "isAvailable": false,
+      "imageUrl": "https://img-eu.mykeeta.net/sailorproductsa/f8216d3dddb3f97e780f48a019a26205267934.jpg",
+      "description": "Fragrant biryani made with charcoal-grilled chicken — smoky and aromatic.",
+      "localImageUrl": "/menu-images/8ffeeb9c2c4d5740.jpg"
+    },
+    {
+      "categoryName": "Rice Specials",
+      "name": "Chatti Choru (Mix)",
+      "price": 18,
+      "isAvailable": false,
+      "imageUrl": "https://img-eu.mykeeta.net/sailorproductsa/f688751823ca2dabb20ac8d8ee9ed974108830.jpg",
+      "description": "Traditional pot rice with a mix of meats and aromatic spices — Kerala comfort food.",
+      "localImageUrl": "/menu-images/ff062bd47e85afde.jpg"
+    },
+    {
+      "categoryName": "Rice Specials",
+      "name": "Erachi Choru Combo",
+      "price": 18,
+      "isAvailable": false,
+      "imageUrl": "https://img-eu.mykeeta.net/sailorproductsa/57caadeed765f4b879d282a2701f3344126090.jpg",
+      "description": "Kerala meat rice combo — fragrant rice cooked with spiced meat and sides.",
+      "localImageUrl": "/menu-images/b54b0ab48ec3a590.jpg"
+    },
+    {
+      "categoryName": "Rice Specials",
+      "name": "Ghee Rice Combo",
+      "price": 15,
+      "isAvailable": true,
+      "imageUrl": "https://img-eu.mykeeta.net/sailorproductsa/82ebeabb32e5c3f6fc0807495dc47828135772.jpg",
+      "description": "Fragrant ghee rice served with your choice of curry — simple and aromatic.",
+      "localImageUrl": "/menu-images/cea4025dbdc093c4.jpg"
+    },
+    {
+      "categoryName": "Shawarma",
+      "name": "Arabic Shawarma (Large)",
+      "price": 60,
+      "isAvailable": false,
+      "imageUrl": "https://img-eu.mykeeta.net/sailorproductsa/e7393d491c749b884bbc34d844d045c2261078.jpg",
+      "description": "Traditional Arabic-style grilled meat with tahini, pickles, and fresh bread.",
+      "localImageUrl": "/menu-images/5c73e485f436d3ee.jpg"
+    },
+    {
+      "categoryName": "Shawarma",
+      "name": "Arabic Shawarma (Medium)",
+      "price": 45,
+      "isAvailable": false,
+      "imageUrl": "https://img-eu.mykeeta.net/sailorproductsa/e7393d491c749b884bbc34d844d045c2261078.jpg",
+      "description": "Traditional Arabic-style grilled meat with tahini, pickles, and fresh bread.",
+      "localImageUrl": "/menu-images/5c73e485f436d3ee.jpg"
+    },
+    {
+      "categoryName": "Shawarma",
+      "name": "Arabic Shawarma (Small)",
+      "price": 25,
+      "isAvailable": false,
+      "imageUrl": "https://img-eu.mykeeta.net/sailorproductsa/e7393d491c749b884bbc34d844d045c2261078.jpg",
+      "description": "Traditional Arabic-style grilled meat with tahini, pickles, and fresh bread.",
+      "localImageUrl": "/menu-images/5c73e485f436d3ee.jpg"
+    },
+    {
+      "categoryName": "Shawarma",
+      "name": "Falafel Mix Mathar",
+      "price": 5,
+      "isAvailable": true,
+      "imageUrl": "http://img-eu.mykeeta.net/sailorproductsa/eff781774589578605a5e55a04b611bc282986.jpg@style=keeta1",
+      "description": "Mixed platter with crispy falafel, grilled items, and fresh bread.",
+      "localImageUrl": "/menu-images/7727cec7e6ab768b.jpg"
+    },
+    {
+      "categoryName": "Shawarma",
+      "name": "Grilled Beef Shawarma (Large)",
+      "price": 11,
+      "isAvailable": false,
+      "imageUrl": "https://img-eu.mykeeta.net/sailorproductsa/a73b1a27a89dd389e5b5043c4972000c79354.jpg",
+      "description": "Beef grilled over open flame, marinated in spices, served with bread and sauce.",
+      "localImageUrl": "/menu-images/9787dc7e0e0bf6de.jpg"
+    },
+    {
+      "categoryName": "Shawarma",
+      "name": "Grilled Beef Shawarma (Small)",
+      "price": 7,
+      "isAvailable": false,
+      "imageUrl": "https://img-eu.mykeeta.net/sailorproductsa/a73b1a27a89dd389e5b5043c4972000c79354.jpg",
+      "description": "Beef grilled over open flame, marinated in spices, served with bread and sauce.",
+      "localImageUrl": "/menu-images/9787dc7e0e0bf6de.jpg"
+    },
+    {
+      "categoryName": "Shawarma",
+      "name": "Grilled Chicken Shawarma (Large)",
+      "price": 11,
+      "isAvailable": false,
+      "imageUrl": "https://img-eu.mykeeta.net/sailorproductsa/1ef2ab543f7b9c98952acddd029bcbfb296247.jpg",
+      "description": "Chicken grilled over open flame with aromatic spices, served with bread.",
+      "localImageUrl": "/menu-images/ae3dc44f81f7ecee.jpg"
+    },
+    {
+      "categoryName": "Shawarma",
+      "name": "Grilled Chicken Shawarma (Small)",
+      "price": 7,
+      "isAvailable": false,
+      "imageUrl": "https://img-eu.mykeeta.net/sailorproductsa/1ef2ab543f7b9c98952acddd029bcbfb296247.jpg",
+      "description": "Chicken grilled over open flame with aromatic spices, served with bread.",
+      "localImageUrl": "/menu-images/ae3dc44f81f7ecee.jpg"
+    },
+    {
+      "categoryName": "Shawarma",
+      "name": "Beef Shawarma (Large)",
+      "price": 10,
+      "isAvailable": false,
+      "imageUrl": "https://img-eu.mykeeta.net/sailorproductsa/01e7f189dd83180c827d44818b5f827968999.jpg",
+      "description": "Sliced beef marinated in Middle Eastern spices, wrapped in warm bread.",
+      "localImageUrl": "/menu-images/a3054eeea42b71b1.jpg"
+    },
+    {
+      "categoryName": "Shawarma",
+      "name": "Beef Shawarma (Small)",
+      "price": 6,
+      "isAvailable": false,
+      "imageUrl": "https://img-eu.mykeeta.net/sailorproductsa/01e7f189dd83180c827d44818b5f827968999.jpg",
+      "description": "Sliced beef marinated in Middle Eastern spices, wrapped in warm bread.",
+      "localImageUrl": "/menu-images/a3054eeea42b71b1.jpg"
+    },
+    {
+      "categoryName": "Shawarma",
+      "name": "Chicken Shawarma (Large)",
+      "price": 10,
+      "isAvailable": false,
+      "imageUrl": "https://img-eu.mykeeta.net/sailorproductsa/39e0a75ef4a904d61875d6f166bf8cde120818.jpg",
+      "description": "Sliced chicken marinated in spices, wrapped in warm bread with garlic sauce.",
+      "localImageUrl": "/menu-images/9b7b1841f1717fe1.jpg"
+    },
+    {
+      "categoryName": "Shawarma",
+      "name": "Chicken Shawarma (Small)",
+      "price": 6,
+      "isAvailable": false,
+      "imageUrl": "https://img-eu.mykeeta.net/sailorproductsa/39e0a75ef4a904d61875d6f166bf8cde120818.jpg",
+      "description": "Sliced chicken marinated in spices, wrapped in warm bread with garlic sauce.",
+      "localImageUrl": "/menu-images/9b7b1841f1717fe1.jpg"
+    },
+    {
+      "categoryName": "Shawarma",
+      "name": "Tikka Sharookh",
+      "price": 8,
+      "isAvailable": true,
+      "imageUrl": "",
+      "description": "Grilled chicken tikka pieces marinated in yogurt and aromatic spices.",
+      "localImageUrl": null
+    },
+    {
+      "categoryName": "Shawarma",
+      "name": "Zinker Mathar (Large)",
+      "price": 10,
+      "isAvailable": true,
+      "imageUrl": "https://img-eu.mykeeta.net/sailorproductsa/da26d789164a2057c3112e1e8795488c137957.jpg",
+      "description": "Mixed platter with signature grilled meat and aromatic spices.",
+      "localImageUrl": "/menu-images/7072aa237bb73cf6.jpg"
+    },
+    {
+      "categoryName": "Shawarma",
+      "name": "Zinker Mathar (Small)",
+      "price": 6,
+      "isAvailable": true,
+      "imageUrl": "https://img-eu.mykeeta.net/sailorproductsa/da26d789164a2057c3112e1e8795488c137957.jpg",
+      "description": "Mixed platter with signature grilled meat and aromatic spices.",
+      "localImageUrl": "/menu-images/7072aa237bb73cf6.jpg"
+    },
+    {
+      "categoryName": "Shawarma",
+      "name": "Shawarma Plate (Large)",
+      "price": 40,
+      "isAvailable": false,
+      "imageUrl": "https://img-eu.mykeeta.net/sailorproductsa/de17c2829aee0d4356bd909e109f6be9381210.jpg",
+      "description": "Sliced grilled meat served with garlic sauce, pickles, and warm bread.",
+      "localImageUrl": "/menu-images/65b7f93486486a26.jpg"
+    },
+    {
+      "categoryName": "Shawarma",
+      "name": "Shawarma Plate (Medium)",
+      "price": 20,
+      "isAvailable": false,
+      "imageUrl": "https://img-eu.mykeeta.net/sailorproductsa/de17c2829aee0d4356bd909e109f6be9381210.jpg",
+      "description": "Sliced grilled meat served with garlic sauce, pickles, and warm bread.",
+      "localImageUrl": "/menu-images/65b7f93486486a26.jpg"
+    },
+    {
+      "categoryName": "Shawarma",
+      "name": "Shawarma Plate (Small)",
+      "price": 15,
+      "isAvailable": false,
+      "imageUrl": "https://img-eu.mykeeta.net/sailorproductsa/de17c2829aee0d4356bd909e109f6be9381210.jpg",
+      "description": "Sliced grilled meat served with garlic sauce, pickles, and warm bread.",
+      "localImageUrl": "/menu-images/65b7f93486486a26.jpg"
+    },
+    {
+      "categoryName": "Grilled Specials",
+      "name": "Honey Chilli Charcoal (Full)",
+      "price": 35,
+      "isAvailable": true,
+      "imageUrl": "https://img-eu.mykeeta.net/sailorproductsa/037768fa0e002effe9c09065e01b82ba2078271.png",
+      "description": "Charcoal-grilled chicken glazed with sweet honey and fiery chilli sauce.",
+      "localImageUrl": "/menu-images/f1bf7c6ce41774c2.png"
+    },
+    {
+      "categoryName": "Grilled Specials",
+      "name": "Honey Chilli Charcoal (Half)",
+      "price": 18,
+      "isAvailable": true,
+      "imageUrl": "https://img-eu.mykeeta.net/sailorproductsa/037768fa0e002effe9c09065e01b82ba2078271.png",
+      "description": "Charcoal-grilled chicken glazed with sweet honey and fiery chilli sauce.",
+      "localImageUrl": "/menu-images/f1bf7c6ce41774c2.png"
+    },
+    {
+      "categoryName": "Grilled Specials",
+      "name": "Peri Peri Charcoal (Full)",
+      "price": 30,
+      "isAvailable": true,
+      "imageUrl": "https://img-eu.mykeeta.net/sailorproductsa/4003dcb295b230a195bffb39be1cb4a21876471.png",
+      "description": "Charcoal-grilled chicken marinated in tangy, spicy peri peri sauce.",
+      "localImageUrl": "/menu-images/2c8808f700819a3a.png"
+    },
+    {
+      "categoryName": "Grilled Specials",
+      "name": "Peri Peri Charcoal (Half)",
+      "price": 15,
+      "isAvailable": true,
+      "imageUrl": "https://img-eu.mykeeta.net/sailorproductsa/4003dcb295b230a195bffb39be1cb4a21876471.png",
+      "description": "Charcoal-grilled chicken marinated in tangy, spicy peri peri sauce.",
+      "localImageUrl": "/menu-images/2c8808f700819a3a.png"
+    },
+    {
+      "categoryName": "Grilled Specials",
+      "name": "Pepper Charcoal (Full)",
+      "price": 28,
+      "isAvailable": true,
+      "imageUrl": "https://img-eu.mykeeta.net/sailorproductsa/76d61927b5e228f0030b09bf9b0251a31888128.png",
+      "description": "Charcoal-grilled chicken generously seasoned with cracked black pepper.",
+      "localImageUrl": "/menu-images/23dc3f4f928fb205.png"
+    },
+    {
+      "categoryName": "Grilled Specials",
+      "name": "Pepper Charcoal (Half)",
+      "price": 15,
+      "isAvailable": true,
+      "imageUrl": "https://img-eu.mykeeta.net/sailorproductsa/76d61927b5e228f0030b09bf9b0251a31888128.png",
+      "description": "Charcoal-grilled chicken generously seasoned with cracked black pepper.",
+      "localImageUrl": "/menu-images/23dc3f4f928fb205.png"
+    },
+    {
+      "categoryName": "Grilled Specials",
+      "name": "Green Chilli Charcoal (Full)",
+      "price": 30,
+      "isAvailable": true,
+      "imageUrl": "https://img-eu.mykeeta.net/sailorproductsa/b2b44be65f21a59e528dcf139ef3e0202000288.png",
+      "description": "Charcoal-grilled chicken with fresh green chillies — smoky with a spicy kick.",
+      "localImageUrl": "/menu-images/71f418e8e8492bef.png"
+    },
+    {
+      "categoryName": "Grilled Specials",
+      "name": "Green Chilli Charcoal (Half)",
+      "price": 16,
+      "isAvailable": true,
+      "imageUrl": "https://img-eu.mykeeta.net/sailorproductsa/b2b44be65f21a59e528dcf139ef3e0202000288.png",
+      "description": "Charcoal-grilled chicken with fresh green chillies — smoky with a spicy kick.",
+      "localImageUrl": "/menu-images/71f418e8e8492bef.png"
+    },
+    {
+      "categoryName": "Grilled Specials",
+      "name": "Charcoal Chicken Normal (Full)",
+      "price": 28,
+      "isAvailable": true,
+      "imageUrl": "https://img-eu.mykeeta.net/sailorproductsa/e2da05b784701f41b6525bccbc9af7841800747.png",
+      "description": "Classic charcoal-grilled chicken — smoky, juicy, and perfectly seasoned.",
+      "localImageUrl": "/menu-images/4edc66352676d417.png"
+    },
+    {
+      "categoryName": "Grilled Specials",
+      "name": "Charcoal Chicken Normal (Half)",
+      "price": 15,
+      "isAvailable": true,
+      "imageUrl": "https://img-eu.mykeeta.net/sailorproductsa/e2da05b784701f41b6525bccbc9af7841800747.png",
+      "description": "Classic charcoal-grilled chicken — smoky, juicy, and perfectly seasoned.",
+      "localImageUrl": "/menu-images/4edc66352676d417.png"
+    },
+    {
+      "categoryName": "Grilled Specials",
+      "name": "Pothi Charcoal (Full)",
+      "price": 30,
+      "isAvailable": false,
+      "imageUrl": "https://img-eu.mykeeta.net/sailorproductsa/f0c40be3397cf4ebbfe24cec957ca4c9129694.jpg",
+      "description": "Charcoal-grilled chicken marinated in traditional pothi spices — rich and aromatic.",
+      "localImageUrl": "/menu-images/0997d9f7953ca0bf.jpg"
+    },
+    {
+      "categoryName": "Grilled Specials",
+      "name": "Pothi Charcoal (Half)",
+      "price": 16,
+      "isAvailable": false,
+      "imageUrl": "https://img-eu.mykeeta.net/sailorproductsa/f0c40be3397cf4ebbfe24cec957ca4c9129694.jpg@style=keeta6",
+      "description": "Charcoal-grilled chicken marinated in traditional pothi spices — rich and aromatic.",
+      "localImageUrl": "/menu-images/0997d9f7953ca0bf.jpg"
+    },
+    {
+      "categoryName": "Grilled Specials",
+      "name": "Cheesy Charcoal (Full)",
+      "price": 30,
+      "isAvailable": true,
+      "imageUrl": "https://img-eu.mykeeta.net/sailorproductsa/9f6f58d6bb0e390bdaec5b0fc4c2a4a52003312.png",
+      "description": "Charcoal-grilled chicken smothered in melted cheese — smoky, gooey, and irresistible.",
+      "localImageUrl": "/menu-images/dacb3dd72fc3579b.png"
+    },
+    {
+      "categoryName": "Grilled Specials",
+      "name": "Cheesy Charcoal (Half)",
+      "price": 16,
+      "isAvailable": true,
+      "imageUrl": "https://img-eu.mykeeta.net/sailorproductsa/9f6f58d6bb0e390bdaec5b0fc4c2a4a52003312.png",
+      "description": "Charcoal-grilled chicken smothered in melted cheese — smoky, gooey, and irresistible.",
+      "localImageUrl": "/menu-images/dacb3dd72fc3579b.png"
+    },
+    {
+      "categoryName": "Burgers",
+      "name": "Dynamite Burger (Large)",
+      "price": 25,
+      "isAvailable": true,
+      "imageUrl": "http://img-eu.mykeeta.net/sailorproductsa/5400e7fe9dc3a80ed9b02ff214f90203322615.png@style=keeta1",
+      "description": "Fiery burger with dynamite sauce, crispy chicken, and fresh toppings.",
+      "localImageUrl": "/menu-images/33dd9c529e395674.png"
+    },
+    {
+      "categoryName": "Burgers",
+      "name": "Dynamite Burger (Small)",
+      "price": 22,
+      "isAvailable": true,
+      "imageUrl": "http://img-eu.mykeeta.net/sailorproductsa/c01e2080b2af54deeb86c9bdbab7867b53767.jpg@style=keeta1",
+      "description": "Fiery burger with dynamite sauce, crispy chicken, and fresh toppings.",
+      "localImageUrl": "/menu-images/a8f76fcdbee33e56.jpg"
+    },
+    {
+      "categoryName": "Burgers",
+      "name": "Grilled Burger",
+      "price": 15,
+      "isAvailable": false,
+      "imageUrl": "https://img-eu.mykeeta.net/sailorproductsa/70d169fe0d39b98e10f34a5bb93c7bef317174.jpg",
+      "description": "Chargrilled burger with smoky flavor, fresh vegetables, and sauce.",
+      "localImageUrl": "/menu-images/972d952a09d0d3f2.jpg"
+    },
+    {
+      "categoryName": "Burgers",
+      "name": "Grilled Double Burger",
+      "price": 20,
+      "isAvailable": false,
+      "imageUrl": "https://img-eu.mykeeta.net/sailorproductsa/60a4636ae44feb37865904b1f075474c112967.png",
+      "description": "Double-stacked grilled burger with two juicy patties and fresh toppings.",
+      "localImageUrl": "/menu-images/f479b7dcfdb4b27d.png"
+    },
+    {
+      "categoryName": "Burgers",
+      "name": "Signature Burger",
+      "price": 27,
+      "isAvailable": false,
+      "imageUrl": "https://img-eu.mykeeta.net/sailorproductsa/0a0e3cf0707eb0a3f99d9740fb78c9c2190661.jpg",
+      "description": "Our signature burger — premium patty with special sauce and fresh toppings.",
+      "localImageUrl": "/menu-images/81fdc8b24f9d0900.jpg"
+    },
+    {
+      "categoryName": "Burgers",
+      "name": "Fresh Double Burger",
+      "price": 25,
+      "isAvailable": true,
+      "imageUrl": "https://img-eu.mykeeta.net/sailorproductsa/60a4636ae44feb37865904b1f075474c112967.png",
+      "description": "Double burger with two juicy patties, fresh vegetables, and special sauce.",
+      "localImageUrl": "/menu-images/f479b7dcfdb4b27d.png"
+    },
+    {
+      "categoryName": "Chicken Specials",
+      "name": "Mushroom Masala",
+      "price": 15,
+      "isAvailable": true,
+      "imageUrl": "https://img-eu.mykeeta.net/sailorproductsa/6ed0a1f4fe05a143e8327e35f785023084802.jpg",
+      "description": "Fresh mushrooms cooked in a rich, spiced masala gravy.",
+      "localImageUrl": "/menu-images/206678b8689ab1a5.jpg"
+    },
+    {
+      "categoryName": "Chicken Specials",
+      "name": "Paneer Masala",
+      "price": 20,
+      "isAvailable": true,
+      "imageUrl": "https://img-eu.mykeeta.net/sailorproductsa/a6cd94e5aa8ff34459b04d257a43b2b0109858.jpg",
+      "description": "Soft paneer cubes in a rich, aromatic masala gravy.",
+      "localImageUrl": "/menu-images/3102ece1763803a5.jpg"
+    },
+    {
+      "categoryName": "Chicken Specials",
+      "name": "Chicken Varutharacha Curry",
+      "price": 10,
+      "isAvailable": true,
+      "imageUrl": "https://img-eu.mykeeta.net/sailorproductsa/98ed3688dd0b2ebcec996645ef793268132754.jpg",
+      "description": "Chicken curry with roasted coconut paste — rich and deeply flavorful.",
+      "localImageUrl": "/menu-images/58c2b51356b2f35c.jpg"
+    },
+    {
+      "categoryName": "Chicken Specials",
+      "name": "Chicken Varavu",
+      "price": 10,
+      "isAvailable": false,
+      "imageUrl": "https://img-eu.mykeeta.net/sailorproductsa/98ed3688dd0b2ebcec996645ef793268132754.jpg",
+      "description": "Chicken prepared Kerala Varavu-style — spiced, fried, and aromatic.",
+      "localImageUrl": "/menu-images/58c2b51356b2f35c.jpg"
+    },
+    {
+      "categoryName": "Chicken Specials",
+      "name": "Chicken Ketal Fry",
+      "price": 15,
+      "isAvailable": false,
+      "imageUrl": "https://img-eu.mykeeta.net/sailorproductsa/4d402dac2b7a7f9a8196ed037e4e9073370964.jpg",
+      "description": "Chicken dry-fried with a crispy coating and bold spices.",
+      "localImageUrl": "/menu-images/4d5567533e691698.jpg"
+    },
+    {
+      "categoryName": "Chicken Specials",
+      "name": "Chicken Kanthari Pollichathu",
+      "price": 15,
+      "isAvailable": false,
+      "imageUrl": "https://img-eu.mykeeta.net/sailorproductsa/b53ceeefa3b6fabfd555ba669a294435272031.jpg",
+      "description": "Chicken wrapped in banana leaf with bird's eye chillies — fiery.",
+      "localImageUrl": "/menu-images/8a88867ad3552782.jpg"
+    },
+    {
+      "categoryName": "Chicken Specials",
+      "name": "Chicken Curry",
+      "price": 8,
+      "isAvailable": true,
+      "imageUrl": "https://img-eu.mykeeta.net/sailorproductsa/73dce4e523a7be891a9fdaa6489f628873858.webp",
+      "description": "Classic Kerala chicken curry with coconut and aromatic spices.",
+      "localImageUrl": "/menu-images/b941f30e762aaa1f.webp"
+    },
+    {
+      "categoryName": "Chicken Specials",
+      "name": "Chicken Kadai",
+      "price": 15,
+      "isAvailable": true,
+      "imageUrl": "https://img-eu.mykeeta.net/sailorproductsa/321f27905fa2f1fdf49a803d06bfffc6266657.jpg",
+      "description": "Chicken prepared kadai-style with bell peppers and bold spices.",
+      "localImageUrl": "/menu-images/b7f1f9ebec12aa7f.jpg"
+    },
+    {
+      "categoryName": "Chicken Specials",
+      "name": "Chicken 65 (Full)",
+      "price": 20,
+      "isAvailable": true,
+      "imageUrl": "https://img-eu.mykeeta.net/sailorproductsa/224c1b9b82c0fde8f86cdd2483a0a6ee257012.jpg",
+      "description": "Crispy deep-fried chicken with spices and curry leaves — a beloved appetizer.",
+      "localImageUrl": "/menu-images/a03a98916e49fac8.jpg"
+    },
+    {
+      "categoryName": "Chicken Specials",
+      "name": "Chicken 65 (Half)",
+      "price": 15,
+      "isAvailable": true,
+      "imageUrl": "https://img-eu.mykeeta.net/sailorproductsa/224c1b9b82c0fde8f86cdd2483a0a6ee257012.jpg",
+      "description": "Crispy deep-fried chicken with spices and curry leaves — a beloved appetizer.",
+      "localImageUrl": "/menu-images/a03a98916e49fac8.jpg"
+    },
+    {
+      "categoryName": "Chicken Specials",
+      "name": "Chicken Kurma",
+      "price": 12,
+      "isAvailable": true,
+      "imageUrl": "https://img-eu.mykeeta.net/sailorproductsa/e9e816ba73cb4a3d49c702fe7e1cdcd293913.jpg",
+      "description": "Chicken in a creamy, mildly spiced korma sauce with cashews.",
+      "localImageUrl": "/menu-images/65095577ee90cd60.jpg"
+    },
+    {
+      "categoryName": "Chicken Specials",
+      "name": "Chicken Chukka",
+      "price": 8,
+      "isAvailable": true,
+      "imageUrl": "https://img-eu.mykeeta.net/sailorproductsa/b302ccc555d4a74e7f4ca7ab21f2c2bc165861.jpg",
+      "description": "Chicken dry-fried until crispy with onions and bold spices.",
+      "localImageUrl": "/menu-images/5b8640dc2633318e.jpg"
+    },
+    {
+      "categoryName": "Chicken Specials",
+      "name": "Chicken Pepper",
+      "price": 12,
+      "isAvailable": true,
+      "imageUrl": "https://img-eu.mykeeta.net/sailorproductsa/eaab25c4a126475f5c4ff8d6d7642308842316.png",
+      "description": "Chicken dry-fried with cracked black pepper and aromatic spices.",
+      "localImageUrl": "/menu-images/866276bd6b90b75e.png"
+    },
+    {
+      "categoryName": "Chicken Specials",
+      "name": "Chicken Masala",
+      "price": 10,
+      "isAvailable": true,
+      "imageUrl": "https://img-eu.mykeeta.net/sailorproductsa/73dce4e523a7be891a9fdaa6489f628873858.webp",
+      "description": "Chicken simmered in a rich, aromatic masala gravy.",
+      "localImageUrl": "/menu-images/b941f30e762aaa1f.webp"
+    },
+    {
+      "categoryName": "Chicken Specials",
+      "name": "Mugalai Chicken",
+      "price": 15,
+      "isAvailable": false,
+      "imageUrl": "https://img-eu.mykeeta.net/sailorproductsa/81b09982b08b56152a34f3d56977f3b0492754.jpg",
+      "description": "Mughlai-style chicken in a creamy, aromatic cashew and spice sauce.",
+      "localImageUrl": "/menu-images/248c9d23b7a92d9b.jpg"
+    },
+    {
+      "categoryName": "Chicken Specials",
+      "name": "Full Chicken Fry",
+      "price": 20,
+      "isAvailable": false,
+      "imageUrl": "https://img-eu.mykeeta.net/sailorproductsa/83f9935f974e0c9e0b8d50f579bee13c404338.jpg",
+      "description": "Whole chicken deep-fried until golden and crispy — a showstopper.",
+      "localImageUrl": "/menu-images/6c49b1cd82c47cfb.jpg"
+    },
+    {
+      "categoryName": "Chicken Specials",
+      "name": "Punjabi Chicken",
+      "price": 15,
+      "isAvailable": false,
+      "imageUrl": "https://img-eu.mykeeta.net/sailorproductsa/98d19f82bb1ec0880eb5dc48bfcc25e9136117.jpg",
+      "description": "North Indian Punjabi-style chicken in a rich tomato-onion gravy.",
+      "localImageUrl": "/menu-images/331a5365ae1e856e.jpg"
+    },
+    {
+      "categoryName": "Beef Specials",
+      "name": "Beef Chukka",
+      "price": 12,
+      "isAvailable": true,
+      "imageUrl": "https://img-eu.mykeeta.net/sailorproductsa/fd534de27c54fc63dcc5d6d03f09d5a8193635.jpg",
+      "description": "Beef dry-fried until crispy with onions and bold spices — intensely savory.",
+      "localImageUrl": "/menu-images/dd5cd30124d92bdd.jpg"
+    },
+    {
+      "categoryName": "Beef Specials",
+      "name": "Beef 65",
+      "price": 15,
+      "isAvailable": true,
+      "imageUrl": "https://img-eu.mykeeta.net/sailorproductsa/713a9838b4f8882dc94bb09fc1ca9d0172576.jpg",
+      "description": "Crispy deep-fried beef with spices and curry leaves — a spicy appetizer.",
+      "localImageUrl": "/menu-images/0f6695923c650cac.jpg"
+    },
+    {
+      "categoryName": "Beef Specials",
+      "name": "Beef Roast",
+      "price": 12,
+      "isAvailable": true,
+      "imageUrl": "https://img-eu.mykeeta.net/sailorproductsa/062cc1c101dc8ad8e64f338414cd431b147781.jpg",
+      "description": "Kerala beef roast — slow-cooked until tender, dry-fried with spices.",
+      "localImageUrl": "/menu-images/e0e581676c0b7ab8.jpg"
+    },
+    {
+      "categoryName": "Beef Specials",
+      "name": "Beef Curry",
+      "price": 10,
+      "isAvailable": true,
+      "imageUrl": "https://img-eu.mykeeta.net/sailorproductsa/01beaf8cb5c2e585ce0c6dd2d6990047115754.jpg",
+      "description": "Traditional Kerala beef curry with coconut and aromatic spices.",
+      "localImageUrl": "/menu-images/e4a6c496bdff24bf.jpg"
+    },
+    {
+      "categoryName": "Beef Specials",
+      "name": "Beef Varattu",
+      "price": 12,
+      "isAvailable": true,
+      "imageUrl": "https://img-eu.mykeeta.net/sailorproductsa/fd534de27c54fc63dcc5d6d03f09d5a8193635.jpg",
+      "description": "Kerala-style beef dry roast — slow-cooked until tender and richly spiced.",
+      "localImageUrl": "/menu-images/dd5cd30124d92bdd.jpg"
+    },
+    {
+      "categoryName": "Beef Specials",
+      "name": "Beef Wayanad",
+      "price": 15,
+      "isAvailable": true,
+      "imageUrl": "https://img-eu.mykeeta.net/sailorproductsa/1472c1ca2053815192940f3d4485ccc062394.jpg",
+      "description": "Beef prepared Wayanad-style with bold Kerala hill-country spices.",
+      "localImageUrl": "/menu-images/5f49abf0ada9ef03.jpg"
+    },
+    {
+      "categoryName": "Beef Specials",
+      "name": "Beef Pepper Fry",
+      "price": 10,
+      "isAvailable": true,
+      "imageUrl": "https://img-eu.mykeeta.net/sailorproductsa/ef418e34af5ddc09659ed63d6dae4fe4111755.jpg",
+      "description": "Beef dry-fried with cracked black pepper and curry leaves — aromatic and bold.",
+      "localImageUrl": "/menu-images/30b18013e0bf77d4.jpg"
+    },
+    {
+      "categoryName": "Beef Specials",
+      "name": "Beef Chilli",
+      "price": 12,
+      "isAvailable": true,
+      "imageUrl": "https://img-eu.mykeeta.net/sailorproductsa/b5efcd59fe457a153df3c5bb8b43e53e213725.jpg",
+      "description": "Wok-fried beef with bell peppers and onions in a bold chilli sauce.",
+      "localImageUrl": "/menu-images/cc09e90581c150be.jpg"
+    },
+    {
+      "categoryName": "Beef Specials",
+      "name": "Beef Kondattam",
+      "price": 15,
+      "isAvailable": true,
+      "imageUrl": "https://img-eu.mykeeta.net/sailorproductsa/fd534de27c54fc63dcc5d6d03f09d5a8193635.jpg",
+      "description": "Beef cooked dry with roasted coconut and bold spices — rich and intense.",
+      "localImageUrl": "/menu-images/dd5cd30124d92bdd.jpg"
+    },
+    {
+      "categoryName": "Beef Specials",
+      "name": "Beef Stew",
+      "price": 10,
+      "isAvailable": false,
+      "imageUrl": "https://img-eu.mykeeta.net/sailorproductsa/8a0b3e36cde4432ea50bd14304c5dd8b66347.jpg",
+      "description": "Tender beef in a light coconut milk stew with potatoes and mild spices.",
+      "localImageUrl": "/menu-images/42cdbe4b30124f8b.jpg"
+    },
+    {
+      "categoryName": "Beef Specials",
+      "name": "Beef Masala",
+      "price": 12,
+      "isAvailable": true,
+      "imageUrl": "https://img-eu.mykeeta.net/sailorproductsa/5da70e9bed1d226a57eabeb1b6e295d0116745.jpg",
+      "description": "Beef simmered in a rich, aromatic masala gravy — deeply flavorful.",
+      "localImageUrl": "/menu-images/b2b6be94f48f4d9a.jpg"
+    },
+    {
+      "categoryName": "Chinese Cuisine",
+      "name": "Chicken Manchurian (Full)",
+      "price": 20,
+      "isAvailable": true,
+      "imageUrl": "https://img-eu.mykeeta.net/sailorproductsa/ce9d2373ee20124285ebf031d7670675245143.jpg",
+      "description": "Tender chicken chunks tossed in a spicy, sweet-sour Manchurian sauce.",
+      "localImageUrl": "/menu-images/13bf59337fa4e2de.jpg"
+    },
+    {
+      "categoryName": "Chinese Cuisine",
+      "name": "Chicken Manchurian (Half)",
+      "price": 15,
+      "isAvailable": true,
+      "imageUrl": "https://img-eu.mykeeta.net/sailorproductsa/ce9d2373ee20124285ebf031d7670675245143.jpg",
+      "description": "Tender chicken chunks tossed in a spicy, sweet-sour Manchurian sauce.",
+      "localImageUrl": "/menu-images/13bf59337fa4e2de.jpg"
+    },
+    {
+      "categoryName": "Chinese Cuisine",
+      "name": "Hong Kong Chicken (Full)",
+      "price": 20,
+      "isAvailable": false,
+      "imageUrl": "https://img-eu.mykeeta.net/sailorproductsa/503590336d50bcb59732c9bb4878feb067066.jpg",
+      "description": "Chicken in a sweet and spicy Hong Kong-style sauce with peppers.",
+      "localImageUrl": "/menu-images/11aa4f9a88ebb89a.jpg"
+    },
+    {
+      "categoryName": "Chinese Cuisine",
+      "name": "Hong Kong Chicken (Half)",
+      "price": 15,
+      "isAvailable": false,
+      "imageUrl": "https://img-eu.mykeeta.net/sailorproductsa/503590336d50bcb59732c9bb4878feb067066.jpg",
+      "description": "Chicken in a sweet and spicy Hong Kong-style sauce with peppers.",
+      "localImageUrl": "/menu-images/11aa4f9a88ebb89a.jpg"
+    },
+    {
+      "categoryName": "Chinese Cuisine",
+      "name": "Lemon Chicken (Full)",
+      "price": 20,
+      "isAvailable": false,
+      "imageUrl": "https://img-eu.mykeeta.net/sailorproductsa/47e716aef92512e810cbaa9e9ca2c5a865298.jpg",
+      "description": "Wok-fried chicken with a zesty, tangy lemon sauce.",
+      "localImageUrl": "/menu-images/d7b7959d279e3cd1.jpg"
+    },
+    {
+      "categoryName": "Chinese Cuisine",
+      "name": "Lemon Chicken (Half)",
+      "price": 15,
+      "isAvailable": false,
+      "imageUrl": "https://img-eu.mykeeta.net/sailorproductsa/47e716aef92512e810cbaa9e9ca2c5a865298.jpg",
+      "description": "Wok-fried chicken with a zesty, tangy lemon sauce.",
+      "localImageUrl": "/menu-images/d7b7959d279e3cd1.jpg"
+    },
+    {
+      "categoryName": "Noodles & Fried Rice",
+      "name": "Schezwan Beef Fried Rice",
+      "price": 22,
+      "isAvailable": true,
+      "imageUrl": "https://img-eu.mykeeta.net/sailorproductsa/3fe866804ad75ef393ed3400262c54d7444992.jpg",
+      "description": "Wok-fried rice with tender beef and fiery Schezwan sauce — bold and satisfying.",
+      "localImageUrl": "/menu-images/d4dd992063ed5cc6.jpg"
+    },
+    {
+      "categoryName": "Noodles & Fried Rice",
+      "name": "Schezwan Chicken Fried Rice",
+      "price": 17,
+      "isAvailable": true,
+      "imageUrl": "https://img-eu.mykeeta.net/sailorproductsa/1fc95592ca442d7005fb239417f391f0271102.jpg",
+      "description": "Wok-fried rice with chicken and spicy Schezwan sauce — a fiery favorite.",
+      "localImageUrl": "/menu-images/716d16cb2d5f193d.jpg"
+    },
+    {
+      "categoryName": "Noodles & Fried Rice",
+      "name": "Prawns Fried Rice",
+      "price": 22,
+      "isAvailable": true,
+      "imageUrl": "https://img-eu.mykeeta.net/sailorproductsa/6f3b2f28ac4847403d7d6fe63e3dcbdf105452.jpg",
+      "description": "Wok-fried rice with succulent prawns and fresh vegetables.",
+      "localImageUrl": "/menu-images/fbc459d6c073d3a2.jpg"
+    },
+    {
+      "categoryName": "Noodles & Fried Rice",
+      "name": "Beef Fried Rice",
+      "price": 18,
+      "isAvailable": true,
+      "imageUrl": "https://img-eu.mykeeta.net/sailorproductsa/1fc95592ca442d7005fb239417f391f0271102.jpg",
+      "description": "Wok-fried rice with tender beef strips and crisp vegetables.",
+      "localImageUrl": "/menu-images/716d16cb2d5f193d.jpg"
+    },
+    {
+      "categoryName": "Noodles & Fried Rice",
+      "name": "Mixed Fried Rice",
+      "price": 20,
+      "isAvailable": true,
+      "imageUrl": "https://img-eu.mykeeta.net/sailorproductsa/706a3efe368296f583e01ca8a46d7c69206056.jpg",
+      "description": "Wok-fried rice with a mix of chicken, beef, prawns, and vegetables.",
+      "localImageUrl": "/menu-images/d37d19c34059f1c7.jpg"
+    },
+    {
+      "categoryName": "Noodles & Fried Rice",
+      "name": "Chicken Fried Rice",
+      "price": 16,
+      "isAvailable": true,
+      "imageUrl": "https://img-eu.mykeeta.net/sailorproductsa/054da3497901503fa085482886748783140310.webp",
+      "description": "Wok-fried rice with tender chicken and fresh vegetables — a classic.",
+      "localImageUrl": "/menu-images/65b4cd652beb5b7c.webp"
+    },
+    {
+      "categoryName": "Noodles & Fried Rice",
+      "name": "Veg Fried Rice",
+      "price": 13,
+      "isAvailable": true,
+      "imageUrl": "https://img-eu.mykeeta.net/sailorproductsa/5bda7cb45bcc4a8ab0c1e736fe6bd405259198.jpg",
+      "description": "Wok-fried rice with a colorful medley of fresh vegetables.",
+      "localImageUrl": "/menu-images/33170c731b7f6d77.jpg"
+    },
+    {
+      "categoryName": "Noodles & Fried Rice",
+      "name": "Egg Fried Rice",
+      "price": 13,
+      "isAvailable": true,
+      "imageUrl": "https://img-eu.mykeeta.net/sailorproductsa/8e61993666f263912f3335755ff3224f340505.jpg",
+      "description": "Classic fried rice with fluffy scrambled eggs and crisp vegetables.",
+      "localImageUrl": "/menu-images/fcb0f8e66bf4ac0c.jpg"
+    },
+    {
+      "categoryName": "Noodles & Fried Rice",
+      "name": "Schezwan Beef Noodles",
+      "price": 22,
+      "isAvailable": true,
+      "imageUrl": "https://img-eu.mykeeta.net/sailorproductsa/c25b9fcffa92eea91ac2a73d0b291aa7198408.jpg",
+      "description": "Wok-fried noodles with tender beef in a bold, spicy Schezwan sauce.",
+      "localImageUrl": "/menu-images/3087756c94798300.jpg"
+    },
+    {
+      "categoryName": "Noodles & Fried Rice",
+      "name": "Schezwan Chicken Noodles",
+      "price": 17,
+      "isAvailable": true,
+      "imageUrl": "https://img-eu.mykeeta.net/sailorproductsa/e06507e5cc25fcbaa1f4bc0f95f1251170279.jpg",
+      "description": "Wok-fried noodles with chicken in a fiery Schezwan sauce.",
+      "localImageUrl": "/menu-images/682d51093fcd3db5.jpg"
+    },
+    {
+      "categoryName": "Noodles & Fried Rice",
+      "name": "Prawns Noodles",
+      "price": 22,
+      "isAvailable": true,
+      "imageUrl": "https://img-eu.mykeeta.net/sailorproductsa/7d20fff2cec79a73e86d7e753ebd4d62187554.jpg",
+      "description": "Wok-fried noodles with succulent prawns and fresh vegetables.",
+      "localImageUrl": "/menu-images/7f323af5bc1ce727.jpg"
+    },
+    {
+      "categoryName": "Noodles & Fried Rice",
+      "name": "Beef Noodles",
+      "price": 18,
+      "isAvailable": true,
+      "imageUrl": "https://img-eu.mykeeta.net/sailorproductsa/04fc4bdb9be93360db13e4d781ecea4878460.jpg",
+      "description": "Wok-fried noodles with tender beef strips in a savory soy sauce.",
+      "localImageUrl": "/menu-images/b550a54839c4a777.jpg"
+    },
+    {
+      "categoryName": "Noodles & Fried Rice",
+      "name": "Mixed Noodles",
+      "price": 20,
+      "isAvailable": true,
+      "imageUrl": "https://img-eu.mykeeta.net/sailorproductsa/338085862fa18ff3f400d6ff947bda8428788.jpg",
+      "description": "Wok-fried noodles with a mix of chicken, beef, prawns, and vegetables.",
+      "localImageUrl": "/menu-images/968451daf3472b69.jpg"
+    },
+    {
+      "categoryName": "Noodles & Fried Rice",
+      "name": "Chicken Noodles",
+      "price": 16,
+      "isAvailable": true,
+      "imageUrl": "https://img-eu.mykeeta.net/sailorproductsa/36efc909a046797881a3d72db84d49ee187392.jpg",
+      "description": "Wok-fried noodles with tender chicken and crisp vegetables.",
+      "localImageUrl": "/menu-images/38aa6da65ccc7775.jpg"
+    },
+    {
+      "categoryName": "Noodles & Fried Rice",
+      "name": "Veg Noodles",
+      "price": 13,
+      "isAvailable": true,
+      "imageUrl": "https://img-eu.mykeeta.net/sailorproductsa/8814a833d51740906afb468e2bd45041207412.jpg",
+      "description": "Wok-fried noodles with a vibrant medley of fresh vegetables.",
+      "localImageUrl": "/menu-images/f3929671fb83b51a.jpg"
+    },
+    {
+      "categoryName": "Noodles & Fried Rice",
+      "name": "Egg Noodles",
+      "price": 13,
+      "isAvailable": false,
+      "imageUrl": "https://img-eu.mykeeta.net/sailorproductsa/ac3069fe26aa92937a5f3ebea13749ab54758.jpg",
+      "description": "Wok-fried noodles with scrambled eggs and vegetables in a light soy sauce.",
+      "localImageUrl": "/menu-images/7d3a7d2a8840f498.jpg"
+    },
+    {
+      "categoryName": "Wraps",
+      "name": "Cajun Wrap",
+      "price": 13,
+      "isAvailable": true,
+      "imageUrl": "https://img-eu.mykeeta.net/sailorproductsa/0551c5d64d133d671e4631ca20478388114357.jpg",
+      "description": "Spicy Cajun-seasoned chicken wrap with fresh vegetables.",
+      "localImageUrl": "/menu-images/36d70b74aa5a5e45.jpg"
+    },
+    {
+      "categoryName": "Wraps",
+      "name": "Nuggets Wrap",
+      "price": 13,
+      "isAvailable": true,
+      "imageUrl": "https://img-eu.mykeeta.net/sailorproductsa/bf1419041ac9d1aa29c6b60da950eeb5145245.jpg",
+      "description": "Crispy chicken nuggets wrapped with fresh vegetables and sauce.",
+      "localImageUrl": "/menu-images/4155f58a087bba03.jpg"
+    },
+    {
+      "categoryName": "Wraps",
+      "name": "Twister Wrap",
+      "price": 15,
+      "isAvailable": true,
+      "imageUrl": "https://img-eu.mykeeta.net/sailorproductsa/f23c2ae1e2b343fcc5db64210ae992ff135668.jpg",
+      "description": "Crispy chicken twister wrap with creamy sauce and fresh lettuce.",
+      "localImageUrl": "/menu-images/4c926f21cc759d3a.jpg"
+    },
+    {
+      "categoryName": "Wraps",
+      "name": "Tikka Wrap",
+      "price": 13,
+      "isAvailable": true,
+      "imageUrl": "https://img-eu.mykeeta.net/sailorproductsa/abdad4627ced9febdb67e0eb8687ed50229096.jpg",
+      "description": "Grilled chicken tikka wrap with spices, yogurt, and fresh vegetables.",
+      "localImageUrl": "/menu-images/52533af2672d53ee.jpg"
+    },
+    {
+      "categoryName": "Wraps",
+      "name": "Zinker Wrap",
+      "price": 15,
+      "isAvailable": true,
+      "imageUrl": "https://img-eu.mykeeta.net/sailorproductsa/53a2ce13c22e8cb8faeb4f2eb4fb124d143075.jpg",
+      "description": "Signature wrap with seasoned chicken and fresh toppings.",
+      "localImageUrl": "/menu-images/9829c63abeac3b23.jpg"
+    },
+    {
+      "categoryName": "Wraps",
+      "name": "Zinker Mathafi Wrap",
+      "price": 15,
+      "isAvailable": true,
+      "imageUrl": "https://img-eu.mykeeta.net/sailorproductsa/53a2ce13c22e8cb8faeb4f2eb4fb124d143075.jpg",
+      "description": "Signature Zinker Mathafi wrap with grilled meat and special seasonings.",
+      "localImageUrl": "/menu-images/9829c63abeac3b23.jpg"
+    },
+    {
+      "categoryName": "Pasta",
+      "name": "Pasta Alfredo",
+      "price": 25,
+      "isAvailable": false,
+      "imageUrl": "https://img-eu.mykeeta.net/sailorproductsa/7a828e289c35078835e51e69cd462036232930.jpg",
+      "description": "Creamy Alfredo pasta with a rich, velvety parmesan cheese sauce.",
+      "localImageUrl": "/menu-images/46d2cc55513825cf.jpg"
+    },
+    {
+      "categoryName": "Pasta",
+      "name": "Pasta White Sauce",
+      "price": 22,
+      "isAvailable": false,
+      "imageUrl": "https://img-eu.mykeeta.net/sailorproductsa/aabbb6379e444619e9c57ace34960bae194300.jpg",
+      "description": "Pasta in a smooth, creamy white sauce — comforting and classic.",
+      "localImageUrl": "/menu-images/e3f2122116a1f264.jpg"
+    },
+    {
+      "categoryName": "Pasta",
+      "name": "Pasta Red Sauce",
+      "price": 22,
+      "isAvailable": false,
+      "imageUrl": "https://img-eu.mykeeta.net/sailorproductsa/8cc5acdc96fa716ffa0000e4d8237e2c227296.jpg",
+      "description": "Pasta in a tangy, herb-infused tomato red sauce — vibrant and flavorful.",
+      "localImageUrl": "/menu-images/86bb846552f2bef7.jpg"
+    },
+    {
+      "categoryName": "Sides & Fries",
+      "name": "Falafel Plate",
+      "price": 11,
+      "isAvailable": true,
+      "imageUrl": "https://img-eu.mykeeta.net/sailorproductsa/eff781774589578605a5e55a04b611bc282986.jpg",
+      "description": "Crispy golden falafel balls made from chickpeas and fresh herbs.",
+      "localImageUrl": "/menu-images/95852aace6884f65.jpg"
+    },
+    {
+      "categoryName": "Sides & Fries",
+      "name": "Potato Smiley",
+      "price": 15,
+      "isAvailable": true,
+      "imageUrl": "https://img-eu.mykeeta.net/sailorproductsa/242d96fd4411ff3a26422ab38a5b9c48405032.jpg",
+      "description": "Fun smiley-shaped potato bites, golden-fried and crispy — kids' favorite!",
+      "localImageUrl": "/menu-images/111768875e4749c2.jpg"
+    },
+    {
+      "categoryName": "Sides & Fries",
+      "name": "Samosa Plate",
+      "price": 10,
+      "isAvailable": true,
+      "imageUrl": "https://img-eu.mykeeta.net/sailorproductsa/dc067fd8d8d565b1491ab05b574b6b96272848.jpg",
+      "description": "Crispy fried pastry triangles filled with spiced potatoes and peas.",
+      "localImageUrl": "/menu-images/f2ca3548d81b2950.jpg"
+    },
+    {
+      "categoryName": "Sides & Fries",
+      "name": "Dynamite Samosa",
+      "price": 12,
+      "isAvailable": true,
+      "imageUrl": "",
+      "description": "Crispy samosa with a fiery dynamite spice filling — bold and explosive.",
+      "localImageUrl": null
+    },
+    {
+      "categoryName": "Sides & Fries",
+      "name": "Popcorn Plate (Large)",
+      "price": 20,
+      "isAvailable": true,
+      "imageUrl": "https://img-eu.mykeeta.net/sailorproductsa/0298cde43bd80b12117c47977bac294848426.jpg",
+      "description": "Bite-sized popcorn chicken pieces, crispy-fried and seasoned to perfection.",
+      "localImageUrl": "/menu-images/54445d467b98afa3.jpg"
+    },
+    {
+      "categoryName": "Sides & Fries",
+      "name": "Popcorn Plate (Medium)",
+      "price": 15,
+      "isAvailable": true,
+      "imageUrl": "https://img-eu.mykeeta.net/sailorproductsa/34c489dd97473814779e979f0b217e05146263.jpg",
+      "description": "Bite-sized popcorn chicken pieces, crispy-fried and seasoned to perfection.",
+      "localImageUrl": "/menu-images/78c5c93769023706.jpg"
+    },
+    {
+      "categoryName": "Sides & Fries",
+      "name": "Popcorn Plate (Small)",
+      "price": 10,
+      "isAvailable": true,
+      "imageUrl": "https://img-eu.mykeeta.net/sailorproductsa/0298cde43bd80b12117c47977bac294848426.jpg",
+      "description": "Bite-sized popcorn chicken pieces, crispy-fried and seasoned to perfection.",
+      "localImageUrl": "/menu-images/54445d467b98afa3.jpg"
+    },
+    {
+      "categoryName": "Sides & Fries",
+      "name": "Spring Roll",
+      "price": 16,
+      "isAvailable": true,
+      "imageUrl": "https://img-eu.mykeeta.net/sailorproductsa/d897413bf054a651f4a648f13d050b32231458.jpg",
+      "description": "Crispy fried spring rolls stuffed with seasoned vegetables — crunchy and savory.",
+      "localImageUrl": "/menu-images/f4d41f8c295eed49.jpg"
+    },
+    {
+      "categoryName": "Sides & Fries",
+      "name": "French Fries (Large)",
+      "price": 20,
+      "isAvailable": true,
+      "imageUrl": "https://img-eu.mykeeta.net/sailorproductsa/c215bb6975ac3c437652e8344446ff0365429.jpg",
+      "description": "Golden, crispy french fries — perfectly salted and irresistibly crunchy.",
+      "localImageUrl": "/menu-images/c440c65c7297bafc.jpg"
+    },
+    {
+      "categoryName": "Sides & Fries",
+      "name": "French Fries (Medium)",
+      "price": 15,
+      "isAvailable": true,
+      "imageUrl": "https://img-eu.mykeeta.net/sailorproductsa/4ff612d6d41f97f05e6af70cd9c002ac68797.jpg",
+      "description": "Golden, crispy french fries — perfectly salted and irresistibly crunchy.",
+      "localImageUrl": "/menu-images/13bb7e630b984c41.jpg"
+    },
+    {
+      "categoryName": "Sides & Fries",
+      "name": "French Fries (Small)",
+      "price": 10,
+      "isAvailable": true,
+      "imageUrl": "https://img-eu.mykeeta.net/sailorproductsa/c215bb6975ac3c437652e8344446ff0365429.jpg",
+      "description": "Golden, crispy french fries — perfectly salted and irresistibly crunchy.",
+      "localImageUrl": "/menu-images/c440c65c7297bafc.jpg"
+    },
+    {
+      "categoryName": "Sides & Fries",
+      "name": "Potato Wedges (Large)",
+      "price": 15,
+      "isAvailable": true,
+      "imageUrl": "https://img-eu.mykeeta.net/sailorproductsa/a03162e3bb86a0173deb7ae48adb1340179652.webp",
+      "description": "Thick-cut potato wedges, crispy outside and fluffy inside, with seasoning.",
+      "localImageUrl": "/menu-images/68cd884279f5a774.webp"
+    },
+    {
+      "categoryName": "Sides & Fries",
+      "name": "Potato Wedges (Small)",
+      "price": 10,
+      "isAvailable": true,
+      "imageUrl": "https://img-eu.mykeeta.net/sailorproductsa/a03162e3bb86a0173deb7ae48adb1340179652.webp",
+      "description": "Thick-cut potato wedges, crispy outside and fluffy inside, with seasoning.",
+      "localImageUrl": "/menu-images/68cd884279f5a774.webp"
+    },
+    {
+      "categoryName": "Sides & Fries",
+      "name": "Potato Net (Large)",
+      "price": 15,
+      "isAvailable": true,
+      "imageUrl": "https://img-eu.mykeeta.net/sailorproductsa/1cba8081132bc5c4604eb5562ce4299a471460.jpg",
+      "description": "Lacy, crispy potato net fries — light, crunchy, and uniquely delicious.",
+      "localImageUrl": "/menu-images/c0b379f361b0612b.jpg"
+    },
+    {
+      "categoryName": "Sides & Fries",
+      "name": "Potato Net (Small)",
+      "price": 10,
+      "isAvailable": true,
+      "imageUrl": "https://img-eu.mykeeta.net/sailorproductsa/1cba8081132bc5c4604eb5562ce4299a471460.jpg",
+      "description": "Lacy, crispy potato net fries — light, crunchy, and uniquely delicious.",
+      "localImageUrl": "/menu-images/c0b379f361b0612b.jpg"
+    },
+    {
+      "categoryName": "Sides & Fries",
+      "name": "Potato Ring (Large)",
+      "price": 15,
+      "isAvailable": true,
+      "imageUrl": "https://img-eu.mykeeta.net/sailorproductsa/5be565a2043a151c26b01e86926eba94212234.jpg",
+      "description": "Crispy potato rings, golden-fried and perfectly seasoned.",
+      "localImageUrl": "/menu-images/6bff724f4a34f75b.jpg"
+    },
+    {
+      "categoryName": "Sides & Fries",
+      "name": "Potato Ring (Small)",
+      "price": 10,
+      "isAvailable": true,
+      "imageUrl": "https://img-eu.mykeeta.net/sailorproductsa/5be565a2043a151c26b01e86926eba94212234.jpg",
+      "description": "Crispy potato rings, golden-fried and perfectly seasoned.",
+      "localImageUrl": "/menu-images/6bff724f4a34f75b.jpg"
+    },
+    {
+      "categoryName": "Sides & Fries",
+      "name": "Chicken Nuggets (Large)",
+      "price": 20,
+      "isAvailable": true,
+      "imageUrl": "https://img-eu.mykeeta.net/sailorproductsa/999d0ec82871518b413a7e690d28f47516620.webp",
+      "description": "Tender chicken nuggets with a crispy golden coating — a classic favorite.",
+      "localImageUrl": "/menu-images/6f28646c04a804b1.webp"
+    },
+    {
+      "categoryName": "Sides & Fries",
+      "name": "Chicken Nuggets (Small)",
+      "price": 15,
+      "isAvailable": true,
+      "imageUrl": "https://img-eu.mykeeta.net/sailorproductsa/999d0ec82871518b413a7e690d28f47516620.webp",
+      "description": "Tender chicken nuggets with a crispy golden coating — a classic favorite.",
+      "localImageUrl": "/menu-images/6f28646c04a804b1.webp"
+    },
+    {
+      "categoryName": "Sides & Fries",
+      "name": "Onion Ring (Large)",
+      "price": 15,
+      "isAvailable": true,
+      "imageUrl": "https://img-eu.mykeeta.net/sailorproductsa/ea6dade28facb8e545dbb33b04d0870b96373.jpg",
+      "description": "Crispy battered onion rings, golden-fried to crunchy perfection.",
+      "localImageUrl": "/menu-images/e148df0b2acce456.jpg"
+    },
+    {
+      "categoryName": "Sides & Fries",
+      "name": "Onion Ring (Small)",
+      "price": 10,
+      "isAvailable": true,
+      "imageUrl": "https://img-eu.mykeeta.net/sailorproductsa/8f7011edf6e7d55728b3f2fd344569cb389881.jpg",
+      "description": "Crispy battered onion rings, golden-fried to crunchy perfection.",
+      "localImageUrl": "/menu-images/0470b674ec634a3a.jpg"
+    },
+    {
+      "categoryName": "Sides & Fries",
+      "name": "Kids Meal",
+      "price": 20,
+      "isAvailable": true,
+      "imageUrl": "",
+      "description": "Fun-sized kids meal with chicken, fries, and a drink — perfect for little ones.",
+      "localImageUrl": null
+    },
+    {
+      "categoryName": "Sides & Fries",
+      "name": "Crunchy Chicken with Rice",
+      "price": 25,
+      "isAvailable": false,
+      "imageUrl": "https://img-eu.mykeeta.net/sailorproductsa/16a0906be89e29842b45455d17be14aa249635.jpg",
+      "description": "Crispy fried chicken served on a bed of aromatic rice.",
+      "localImageUrl": "/menu-images/0d321ccb0b8533ff.jpg"
+    },
+    {
+      "categoryName": "Sides & Fries",
+      "name": "Crunchy Chicken with Fries",
+      "price": 25,
+      "isAvailable": false,
+      "imageUrl": "https://img-eu.mykeeta.net/sailorproductsa/16a0906be89e29842b45455d17be14aa249635.jpg",
+      "description": "Crispy fried chicken served with golden french fries.",
+      "localImageUrl": "/menu-images/0d321ccb0b8533ff.jpg"
+    },
+    {
+      "categoryName": "Sides & Fries",
+      "name": "Crispy Chicken Sauce",
+      "price": 19,
+      "isAvailable": false,
+      "imageUrl": "https://img-eu.mykeeta.net/sailorproductsa/12347bccf6c2682df5d9998c619c2f4e86820.jpg",
+      "description": "Crispy fried chicken drizzled with a savory signature sauce.",
+      "localImageUrl": "/menu-images/4a81424ab3bd564a.jpg"
+    },
+    {
+      "categoryName": "Sides & Fries",
+      "name": "Volcano Fries",
+      "price": 23,
+      "isAvailable": false,
+      "imageUrl": "",
+      "description": "Fries loaded with spicy sauce, cheese, and fiery toppings — erupting with flavor!",
+      "localImageUrl": null
+    },
+    {
+      "categoryName": "Sides & Fries",
+      "name": "Potato Cheese Jalapeno",
+      "price": 18,
+      "isAvailable": false,
+      "imageUrl": "",
+      "description": "Crispy potato bites loaded with melted cheese and spicy jalapeños.",
+      "localImageUrl": null
+    },
+    {
+      "categoryName": "Sides & Fries",
+      "name": "Potato Cheese",
+      "price": 15,
+      "isAvailable": true,
+      "imageUrl": "",
+      "description": "Golden potato bites smothered in rich, melted cheese.",
+      "localImageUrl": null
+    },
+    {
+      "categoryName": "Sides & Fries",
+      "name": "Ring Potato Cheese",
+      "price": 15,
+      "isAvailable": false,
+      "imageUrl": "",
+      "description": "Crispy potato rings topped with melted cheese — crunchy and gooey.",
+      "localImageUrl": null
+    },
+    {
+      "categoryName": "Sides & Fries",
+      "name": "Potato Cheetos",
+      "price": 15,
+      "isAvailable": false,
+      "imageUrl": "",
+      "description": "Crispy potato bites coated with Cheetos crunch — fun and flavorful.",
+      "localImageUrl": null
+    },
+    {
+      "categoryName": "Sides & Fries",
+      "name": "Dynamite Popcorn (Large)",
+      "price": 22,
+      "isAvailable": true,
+      "imageUrl": "",
+      "description": "Bite-sized popcorn chicken coated in spicy dynamite seasoning — fiery and crispy.",
+      "localImageUrl": null
+    },
+    {
+      "categoryName": "Sides & Fries",
+      "name": "Dynamite Popcorn (Small)",
+      "price": 16,
+      "isAvailable": true,
+      "imageUrl": "",
+      "description": "Bite-sized popcorn chicken coated in spicy dynamite seasoning — fiery and crispy.",
+      "localImageUrl": null
+    },
+    {
+      "categoryName": "Sides & Fries",
+      "name": "Dynamite Shrimps",
+      "price": 25,
+      "isAvailable": false,
+      "imageUrl": "",
+      "description": "Crispy shrimps tossed in a fiery dynamite sauce — spicy, crunchy, and addictive.",
+      "localImageUrl": null
+    },
+    {
+      "categoryName": "Sides & Fries",
+      "name": "Dynamite Chicken",
+      "price": 20,
+      "isAvailable": true,
+      "imageUrl": "",
+      "description": "Crispy chicken pieces tossed in an explosive dynamite sauce — bold and fiery.",
+      "localImageUrl": null
+    },
+    {
+      "categoryName": "Sides & Fries",
+      "name": "Loaded Fries",
+      "price": 19,
+      "isAvailable": true,
+      "imageUrl": "",
+      "description": "Fries loaded with cheese, sauce, and savory toppings — the ultimate indulgence.",
+      "localImageUrl": null
+    },
+    {
+      "categoryName": "Fish Specials",
+      "name": "Fish Mango Curry",
+      "price": 15,
+      "isAvailable": false,
+      "imageUrl": "",
+      "description": "Fish simmered in a tangy raw mango curry — a Kerala coastal specialty.",
+      "localImageUrl": null
+    },
+    {
+      "categoryName": "Fish Specials",
+      "name": "Fish Mulakittathu",
+      "price": 15,
+      "isAvailable": true,
+      "imageUrl": "",
+      "description": "Fish in a fiery red chilli-tamarind gravy — bold Kerala-style.",
+      "localImageUrl": null
+    },
+    {
+      "categoryName": "Fish Specials",
+      "name": "Sherry Pollichathu",
+      "price": 22,
+      "isAvailable": false,
+      "imageUrl": "",
+      "description": "Fish wrapped in banana leaf and pan-fried with spices — a Kerala delicacy.",
+      "localImageUrl": null
+    },
+    {
+      "categoryName": "Fish Specials",
+      "name": "Fish Malabar",
+      "price": 15,
+      "isAvailable": false,
+      "imageUrl": "",
+      "description": "Fish in a rich Malabar coconut curry with aromatic spices.",
+      "localImageUrl": null
+    },
+    {
+      "categoryName": "Fish Specials",
+      "name": "Fish Masala",
+      "price": 12,
+      "isAvailable": true,
+      "imageUrl": "https://img-eu.mykeeta.net/sailorproductsa/98115caa6f4516f99138c9713f0b05d4235874.jpg",
+      "description": "Fish cooked in a rich, spiced masala gravy — aromatic and satisfying.",
+      "localImageUrl": "/menu-images/3746b6bea9cbe9d7.jpg"
+    },
+    {
+      "categoryName": "Fish Specials",
+      "name": "Fish Curry",
+      "price": 15,
+      "isAvailable": true,
+      "imageUrl": "https://img-eu.mykeeta.net/sailorproductsa/494601cc15d75c7f2f322c43de913b14253915.jpg",
+      "description": "Traditional Kerala fish curry with coconut and tangy tamarind.",
+      "localImageUrl": "/menu-images/310b1b27866c4bff.jpg"
+    },
+    {
+      "categoryName": "Salads",
+      "name": "Hummus (Large)",
+      "price": 15,
+      "isAvailable": false,
+      "imageUrl": "",
+      "description": "Smooth, creamy hummus made from chickpeas, tahini, and lemon — a Middle Eastern classic.",
+      "localImageUrl": null
+    },
+    {
+      "categoryName": "Salads",
+      "name": "Hummus (Small)",
+      "price": 10,
+      "isAvailable": false,
+      "imageUrl": "http://img-eu.mykeeta.net/sailorproductsa/12e2d67916ba7a20f1d36fa6bf7d9205238303.jpg@style=keeta1",
+      "description": "Smooth, creamy hummus made from chickpeas, tahini, and lemon — a Middle Eastern classic.",
+      "localImageUrl": "/menu-images/0757ee0b87c54764.jpg"
+    },
+    {
+      "categoryName": "Salads",
+      "name": "Tabbouleh (Large)",
+      "price": 15,
+      "isAvailable": true,
+      "imageUrl": "https://img-eu.mykeeta.net/sailorproductsa/5caf1fc6863ae681c20dcdc732f9d316131854.jpg",
+      "description": "Classic tabbouleh with finely chopped parsley, bulgur, tomatoes, and lemon juice.",
+      "localImageUrl": "/menu-images/e6e97f91c6ccb0e1.jpg"
+    },
+    {
+      "categoryName": "Salads",
+      "name": "Tabbouleh (Small)",
+      "price": 10,
+      "isAvailable": true,
+      "imageUrl": "https://img-eu.mykeeta.net/sailorproductsa/5caf1fc6863ae681c20dcdc732f9d316131854.jpg",
+      "description": "Classic tabbouleh with finely chopped parsley, bulgur, tomatoes, and lemon juice.",
+      "localImageUrl": "/menu-images/e6e97f91c6ccb0e1.jpg"
+    },
+    {
+      "categoryName": "Salads",
+      "name": "Arabic Salad (Large)",
+      "price": 15,
+      "isAvailable": true,
+      "imageUrl": "https://img-eu.mykeeta.net/sailorproductsa/b0d3db90f687c3a38a616e7a98f9208f95529.jpg",
+      "description": "Fresh Arabic salad with diced tomatoes, cucumbers, and a zesty lemon dressing.",
+      "localImageUrl": "/menu-images/274d4f094ff70b89.jpg"
+    },
+    {
+      "categoryName": "Salads",
+      "name": "Arabic Salad (Small)",
+      "price": 10,
+      "isAvailable": true,
+      "imageUrl": "https://img-eu.mykeeta.net/sailorproductsa/b0d3db90f687c3a38a616e7a98f9208f95529.jpg",
+      "description": "Fresh Arabic salad with diced tomatoes, cucumbers, and a zesty lemon dressing.",
+      "localImageUrl": "/menu-images/274d4f094ff70b89.jpg"
+    },
+    {
+      "categoryName": "Salads",
+      "name": "Green Salad (Large)",
+      "price": 15,
+      "isAvailable": true,
+      "imageUrl": "https://img-eu.mykeeta.net/sailorproductsa/b26411b8c9f8edd5c2d9cbf73b4b1bde54292.jpg",
+      "description": "Fresh green salad with mixed leaves, cucumbers, and a light dressing.",
+      "localImageUrl": "/menu-images/0c9152089f140ca8.jpg"
+    },
+    {
+      "categoryName": "Salads",
+      "name": "Green Salad (Small)",
+      "price": 10,
+      "isAvailable": true,
+      "imageUrl": "https://img-eu.mykeeta.net/sailorproductsa/b26411b8c9f8edd5c2d9cbf73b4b1bde54292.jpg",
+      "description": "Fresh green salad with mixed leaves, cucumbers, and a light dressing.",
+      "localImageUrl": "/menu-images/0c9152089f140ca8.jpg"
+    },
+    {
+      "categoryName": "Salads",
+      "name": "Fattoush Salad (Large)",
+      "price": 15,
+      "isAvailable": false,
+      "imageUrl": "https://img-eu.mykeeta.net/sailorproductsa/9f0bdcbb1dcac3809b95cf36061ebce7274139.jpg",
+      "description": "Crunchy fattoush salad with toasted pita chips, fresh vegetables, and sumac dressing.",
+      "localImageUrl": "/menu-images/5e89338e91fb5b30.jpg"
+    },
+    {
+      "categoryName": "Salads",
+      "name": "Fattoush Salad (Small)",
+      "price": 10,
+      "isAvailable": false,
+      "imageUrl": "https://img-eu.mykeeta.net/sailorproductsa/9f0bdcbb1dcac3809b95cf36061ebce7274139.jpg",
+      "description": "Crunchy fattoush salad with toasted pita chips, fresh vegetables, and sumac dressing.",
+      "localImageUrl": "/menu-images/5e89338e91fb5b30.jpg"
+    },
+    {
+      "categoryName": "Salads",
+      "name": "Coleslaw (Large)",
+      "price": 10,
+      "isAvailable": true,
+      "imageUrl": "https://img-eu.mykeeta.net/sailorproductsa/688a6469a8c728f8c53c9eb5f12d24ad250839.jpg",
+      "description": "Crisp, creamy coleslaw with shredded cabbage and carrots in a tangy dressing.",
+      "localImageUrl": "/menu-images/5e4edcc379208552.jpg"
+    },
+    {
+      "categoryName": "Salads",
+      "name": "Coleslaw (Small)",
+      "price": 6,
+      "isAvailable": true,
+      "imageUrl": "https://img-eu.mykeeta.net/sailorproductsa/688a6469a8c728f8c53c9eb5f12d24ad250839.jpg",
+      "description": "Crisp, creamy coleslaw with shredded cabbage and carrots in a tangy dressing.",
+      "localImageUrl": "/menu-images/5e4edcc379208552.jpg"
+    },
+    {
+      "categoryName": "Salads",
+      "name": "Chicken Caesar Salad (Large)",
+      "price": 15,
+      "isAvailable": false,
+      "imageUrl": "https://img-eu.mykeeta.net/sailorproductsa/84a66420cd2e8060d39f196e87f7c926252309.jpg",
+      "description": "Grilled chicken on crisp romaine lettuce with parmesan and Caesar dressing.",
+      "localImageUrl": "/menu-images/9e24b157e2395ba9.jpg"
+    },
+    {
+      "categoryName": "Salads",
+      "name": "Chicken Caesar Salad (Small)",
+      "price": 10,
+      "isAvailable": false,
+      "imageUrl": "https://img-eu.mykeeta.net/sailorproductsa/84a66420cd2e8060d39f196e87f7c926252309.jpg",
+      "description": "Grilled chicken on crisp romaine lettuce with parmesan and Caesar dressing.",
+      "localImageUrl": "/menu-images/9e24b157e2395ba9.jpg"
+    },
+    {
+      "categoryName": "Desserts",
+      "name": "Mahalabia",
+      "price": 7,
+      "isAvailable": false,
+      "imageUrl": "https://img-eu.mykeeta.net/sailorproductsa/faf36944ad13fe8cc0b9a37c52ae5771143552.jpg",
+      "description": "Silky milk pudding perfumed with rose water and topped with crushed pistachios.",
+      "localImageUrl": "/menu-images/daf0974d445e3280.jpg"
+    },
+    {
+      "categoryName": "Desserts",
+      "name": "Mix Crepe",
+      "price": 16,
+      "isAvailable": false,
+      "imageUrl": "http://img-eu.mykeeta.net/sailorproductsa/648c717eb4b0cd7e2f83d0f675d5a5f684067.jpg",
+      "description": "Warm crepe loaded with a mix of chocolate, fruits, and cream.",
+      "localImageUrl": "/menu-images/11d2769c62ca9929.jpg"
+    },
+    {
+      "categoryName": "Desserts",
+      "name": "Nutella Crepe",
+      "price": 14,
+      "isAvailable": false,
+      "imageUrl": "http://img-eu.mykeeta.net/sailorproductsa/5fe505de2a46abe3dad0f9428f126eeb407830.jpg",
+      "description": "Warm, thin crepe generously filled with Nutella chocolate hazelnut spread.",
+      "localImageUrl": "/menu-images/d9f9b84e3f783440.jpg"
+    },
+    {
+      "categoryName": "Desserts",
+      "name": "Banana Kinder Crepe",
+      "price": 15,
+      "isAvailable": false,
+      "imageUrl": "http://img-eu.mykeeta.net/sailorproductsa/5fe505de2a46abe3dad0f9428f126eeb407830.jpg",
+      "description": "Warm crepe with fresh banana slices and Kinder chocolate — sweet and playful.",
+      "localImageUrl": "/menu-images/d9f9b84e3f783440.jpg"
+    },
+    {
+      "categoryName": "Desserts",
+      "name": "Strawberry Crepe",
+      "price": 15,
+      "isAvailable": false,
+      "imageUrl": "http://img-eu.mykeeta.net/sailorproductsa/41550a2ed6e267baf91be62a8ce5b86e569444.jpg",
+      "description": "Warm crepe filled with fresh strawberries and sweet cream.",
+      "localImageUrl": "/menu-images/b5546343d6c30b6b.jpg"
+    },
+    {
+      "categoryName": "Desserts",
+      "name": "Banana Crepe",
+      "price": 15,
+      "isAvailable": false,
+      "imageUrl": "http://img-eu.mykeeta.net/sailorproductsa/72b8b809b92d0039d6b4a00202a0fd01346079.jpg",
+      "description": "Warm crepe with fresh banana slices and a drizzle of sweet sauce.",
+      "localImageUrl": "/menu-images/758445448776d683.jpg"
+    },
+    {
+      "categoryName": "Desserts",
+      "name": "Mango Falooda (Large)",
+      "price": 17,
+      "isAvailable": true,
+      "imageUrl": "http://img-eu.mykeeta.net/sailorproductsa/e01a641d0dbbb731ffce323fb2afaa23203621.jpg",
+      "description": "Chilled mango falooda with vermicelli, basil seeds, and ice cream — a royal Indian dessert.",
+      "localImageUrl": "/menu-images/b454668d889598ee.jpg"
+    },
+    {
+      "categoryName": "Desserts",
+      "name": "Mango Falooda (Small)",
+      "price": 12,
+      "isAvailable": true,
+      "imageUrl": "http://img-eu.mykeeta.net/sailorproductsa/e01a641d0dbbb731ffce323fb2afaa23203621.jpg",
+      "description": "Chilled mango falooda with vermicelli, basil seeds, and ice cream — a royal Indian dessert.",
+      "localImageUrl": "/menu-images/b454668d889598ee.jpg"
+    },
+    {
+      "categoryName": "Desserts",
+      "name": "Falooda (Large)",
+      "price": 17,
+      "isAvailable": true,
+      "imageUrl": "",
+      "description": "Classic Indian falooda with rose syrup, vermicelli, basil seeds, and ice cream.",
+      "localImageUrl": null
+    },
+    {
+      "categoryName": "Desserts",
+      "name": "Falooda (Small)",
+      "price": 12,
+      "isAvailable": true,
+      "imageUrl": "",
+      "description": "Classic Indian falooda with rose syrup, vermicelli, basil seeds, and ice cream.",
+      "localImageUrl": null
+    },
+    {
+      "categoryName": "Desserts",
+      "name": "Mix Fruit Bricks (Large)",
+      "price": 22,
+      "isAvailable": true,
+      "imageUrl": "https://img-eu.mykeeta.net/sailorproductsa/e94c67146924aab3cbff5be35ba0291a155897.jpg",
+      "description": "Frozen fruit popsicle with a colorful blend of mixed fruits — cool and refreshing.",
+      "localImageUrl": "/menu-images/ce47ba1934402278.jpg"
+    },
+    {
+      "categoryName": "Desserts",
+      "name": "Mix Fruit Bricks (Small)",
+      "price": 17,
+      "isAvailable": true,
+      "imageUrl": "https://img-eu.mykeeta.net/sailorproductsa/e94c67146924aab3cbff5be35ba0291a155897.jpg",
+      "description": "Frozen fruit popsicle with a colorful blend of mixed fruits — cool and refreshing.",
+      "localImageUrl": "/menu-images/ce47ba1934402278.jpg"
+    },
+    {
+      "categoryName": "Desserts",
+      "name": "Ruman Bricks (Small)",
+      "price": 17,
+      "isAvailable": true,
+      "imageUrl": "https://img-eu.mykeeta.net/sailorproductsa/c56d7827f5be9343f63bc00f5291c87e129326.jpg",
+      "description": "Frozen pomegranate popsicle — tangy, sweet, and refreshingly icy.",
+      "localImageUrl": "/menu-images/e6595fb67861b169.jpg"
+    },
+    {
+      "categoryName": "Desserts",
+      "name": "Watermelon Bricks (Small)",
+      "price": 17,
+      "isAvailable": true,
+      "imageUrl": "https://img-eu.mykeeta.net/sailorproductsa/34e232fce2764aa095306392073a85cf72274.jpg",
+      "description": "Frozen watermelon popsicle — cool, sweet, and perfect for hot days.",
+      "localImageUrl": "/menu-images/672bff3cff760f9f.jpg"
+    },
+    {
+      "categoryName": "Desserts",
+      "name": "Mango Bricks (Large)",
+      "price": 22,
+      "isAvailable": true,
+      "imageUrl": "https://img-eu.mykeeta.net/sailorproductsa/14d989272a5d6ffb80da309c63c5f6d6192850.jpg",
+      "description": "Frozen mango popsicle — tropical, sweet, and bursting with mango flavor.",
+      "localImageUrl": "/menu-images/e8d885c7d5084c75.jpg"
+    },
+    {
+      "categoryName": "Desserts",
+      "name": "Mango Bricks (Small)",
+      "price": 17,
+      "isAvailable": true,
+      "imageUrl": "https://img-eu.mykeeta.net/sailorproductsa/14d989272a5d6ffb80da309c63c5f6d6192850.jpg",
+      "description": "Frozen mango popsicle — tropical, sweet, and bursting with mango flavor.",
+      "localImageUrl": "/menu-images/e8d885c7d5084c75.jpg"
+    },
+    {
+      "categoryName": "Sandwiches",
+      "name": "Chicken Sandwich",
+      "price": 8,
+      "isAvailable": true,
+      "imageUrl": "https://img-eu.mykeeta.net/sailorproductsa/e66652ec2ea8724cdb288259a78d4d6898248.jpg",
+      "description": "Classic chicken sandwich with tender chicken, lettuce, and sauce.",
+      "localImageUrl": "/menu-images/eacb5019677f12e5.jpg"
+    },
+    {
+      "categoryName": "Sandwiches",
+      "name": "Calzoni (Small)",
+      "price": 15,
+      "isAvailable": true,
+      "imageUrl": "https://img-eu.mykeeta.net/sailorproductsa/f67f332a9bf79017ab17a8505851d125325553.jpg",
+      "description": "Stuffed folded bread with savory fillings, baked golden — Italian-inspired.",
+      "localImageUrl": "/menu-images/fdcfdf6c2e18c0eb.jpg"
+    },
+    {
+      "categoryName": "Sandwiches",
+      "name": "Zinker Double Sandwich",
+      "price": 18,
+      "isAvailable": true,
+      "imageUrl": "https://img-eu.mykeeta.net/sailorproductsa/180b6a4d0524088b4998752db4b5e426139866.jpg",
+      "description": "Double-stacked Zinker sandwich with extra chicken and toppings.",
+      "localImageUrl": "/menu-images/07d4640627d56348.jpg"
+    },
+    {
+      "categoryName": "Veg Specials",
+      "name": "Egg Roast",
+      "price": 5,
+      "isAvailable": true,
+      "imageUrl": "https://img-eu.mykeeta.net/sailorproductsa/cec7837b5a1182a9411ef9942d3b188b95517.jpg",
+      "description": "Kerala-style egg roast with boiled eggs in a rich, spiced onion-tomato gravy.",
+      "localImageUrl": "/menu-images/16f7ca0a43c6beed.jpg"
+    },
+    {
+      "categoryName": "Veg Specials",
+      "name": "Egg Stew",
+      "price": 5,
+      "isAvailable": false,
+      "imageUrl": "https://img-eu.mykeeta.net/sailorproductsa/2900d88c1c7d5ef1ae1ca275e017d9e871675.jpg",
+      "description": "Soft boiled eggs in a light coconut milk stew with mild spices.",
+      "localImageUrl": "/menu-images/8884e0e314007362.jpg"
+    },
+    {
+      "categoryName": "Veg Specials",
+      "name": "Egg Kurma",
+      "price": 5,
+      "isAvailable": true,
+      "imageUrl": "https://img-eu.mykeeta.net/sailorproductsa/c8803661d8852a813542c58ad7b38e9f80553.jpg",
+      "description": "Boiled eggs simmered in a creamy, aromatic korma sauce.",
+      "localImageUrl": "/menu-images/da2298c125caa99a.jpg"
+    },
+    {
+      "categoryName": "Veg Specials",
+      "name": "Mushroom Masala (Veg)",
+      "price": 10,
+      "isAvailable": true,
+      "imageUrl": "https://img-eu.mykeeta.net/sailorproductsa/b5726233861aec313f9467b154195725155366.jpg",
+      "description": "Fresh mushrooms cooked in a rich, spiced masala gravy — vegetarian delight.",
+      "localImageUrl": "/menu-images/7b87dd08b8ad3526.jpg"
+    },
+    {
+      "categoryName": "Veg Specials",
+      "name": "Tomato Fry",
+      "price": 10,
+      "isAvailable": false,
+      "imageUrl": "https://img-eu.mykeeta.net/sailorproductsa/fc858a3d9b2b083fa4d851e66960f38e159483.jpg",
+      "description": "Tangy tomato stir-fry with spices — a simple, flavorful South Indian side.",
+      "localImageUrl": "/menu-images/75d88efabf8426b5.jpg"
+    },
+    {
+      "categoryName": "Veg Specials",
+      "name": "Keema",
+      "price": 5,
+      "isAvailable": false,
+      "imageUrl": "https://img-eu.mykeeta.net/sailorproductsa/7fa7b47d299335b19625d16282f0c950412031.jpg",
+      "description": "Spiced minced meat cooked with onions, peas, and aromatic spices.",
+      "localImageUrl": "/menu-images/b71193531c2997b9.jpg"
+    },
+    {
+      "categoryName": "Veg Specials",
+      "name": "Green Peas Curry",
+      "price": 4,
+      "isAvailable": true,
+      "imageUrl": "https://img-eu.mykeeta.net/sailorproductsa/9882333bd5ac3596fcc4fcd9a1c39a8c1822677.png",
+      "description": "Green peas simmered in a mild, creamy curry sauce.",
+      "localImageUrl": "/menu-images/8dd2f7fdd5cbefb2.png"
+    },
+    {
+      "categoryName": "Veg Specials",
+      "name": "Mix Veg Stew",
+      "price": 4,
+      "isAvailable": true,
+      "imageUrl": "https://img-eu.mykeeta.net/sailorproductsa/194e6124231272bcc5076242f62a081d97580.webp",
+      "description": "Mixed vegetables in a light, fragrant coconut milk stew.",
+      "localImageUrl": "/menu-images/180c9c85674eb4d2.webp"
+    },
+    {
+      "categoryName": "Veg Specials",
+      "name": "Paneer Butter Masala",
+      "price": 15,
+      "isAvailable": true,
+      "imageUrl": "https://img-eu.mykeeta.net/sailorproductsa/8ad017bcb2e692a5ee880fc23c78130b235534.jpg",
+      "description": "Soft paneer cubes in a rich, creamy tomato-butter sauce — a North Indian classic.",
+      "localImageUrl": "/menu-images/d68199ac6eb4fd11.jpg"
+    },
+    {
+      "categoryName": "Milkshakes",
+      "name": "Pistachio Shake (Large)",
+      "price": 20,
+      "isAvailable": false,
+      "imageUrl": "http://img-eu.mykeeta.net/sailorproductsa/54202458bc37d727161f2d0659da6da1170757.jpg",
+      "description": "Creamy pistachio milkshake with real pistachios — nutty, rich, and indulgent.",
+      "localImageUrl": "/menu-images/0b51cf35c4900797.jpg"
+    },
+    {
+      "categoryName": "Milkshakes",
+      "name": "Pistachio Shake (Small)",
+      "price": 15,
+      "isAvailable": false,
+      "imageUrl": "http://img-eu.mykeeta.net/sailorproductsa/54202458bc37d727161f2d0659da6da1170757.jpg",
+      "description": "Creamy pistachio milkshake with real pistachios — nutty, rich, and indulgent.",
+      "localImageUrl": "/menu-images/0b51cf35c4900797.jpg"
+    },
+    {
+      "categoryName": "Milkshakes",
+      "name": "Ferrero Rocher Milkshake",
+      "price": 20,
+      "isAvailable": true,
+      "imageUrl": "https://img-eu.mykeeta.net/sailorproductsa/f6d0df5a2b32d777e2f3842d05e62bbd1676785.png",
+      "description": "Decadent milkshake inspired by Ferrero Rocher — chocolate, hazelnut, and pure bliss.",
+      "localImageUrl": "/menu-images/296ad4c8b8287df0.png"
+    },
+    {
+      "categoryName": "Milkshakes",
+      "name": "Oreo Milkshake (Large)",
+      "price": 20,
+      "isAvailable": true,
+      "imageUrl": "https://img-eu.mykeeta.net/sailorproductsa/5182dc0637d4c3c959feff55336795821664937.png",
+      "description": "Creamy milkshake blended with crushed Oreo cookies — a cookies-and-cream dream.",
+      "localImageUrl": "/menu-images/c79619740bebe71e.png"
+    },
+    {
+      "categoryName": "Milkshakes",
+      "name": "Oreo Milkshake (Small)",
+      "price": 15,
+      "isAvailable": true,
+      "imageUrl": "https://img-eu.mykeeta.net/sailorproductsa/5182dc0637d4c3c959feff55336795821664937.png",
+      "description": "Creamy milkshake blended with crushed Oreo cookies — a cookies-and-cream dream.",
+      "localImageUrl": "/menu-images/c79619740bebe71e.png"
+    },
+    {
+      "categoryName": "Milkshakes",
+      "name": "Lotus Milkshake (Large)",
+      "price": 20,
+      "isAvailable": true,
+      "imageUrl": "https://img-eu.mykeeta.net/sailorproductsa/89e110ffd92233afd88ae349321ef2101671741.png",
+      "description": "Creamy milkshake with the caramelized, spiced flavor of Lotus Biscoff.",
+      "localImageUrl": "/menu-images/ac73f0aafc19bf53.png"
+    },
+    {
+      "categoryName": "Milkshakes",
+      "name": "Lotus Milkshake (Small)",
+      "price": 15,
+      "isAvailable": true,
+      "imageUrl": "https://img-eu.mykeeta.net/sailorproductsa/89e110ffd92233afd88ae349321ef2101671741.png",
+      "description": "Creamy milkshake with the caramelized, spiced flavor of Lotus Biscoff.",
+      "localImageUrl": "/menu-images/ac73f0aafc19bf53.png"
+    },
+    {
+      "categoryName": "Milkshakes",
+      "name": "Kitkat Milkshake (Large)",
+      "price": 20,
+      "isAvailable": true,
+      "imageUrl": "https://img-eu.mykeeta.net/sailorproductsa/1486f4bac75547f0e6aee8c404619c1f1700840.png",
+      "description": "Indulgent milkshake blended with KitKat chocolate — crunchy, creamy, irresistible.",
+      "localImageUrl": "/menu-images/31d3884dd337a1c1.png"
+    },
+    {
+      "categoryName": "Milkshakes",
+      "name": "Kitkat Milkshake (Small)",
+      "price": 15,
+      "isAvailable": true,
+      "imageUrl": "https://img-eu.mykeeta.net/sailorproductsa/1486f4bac75547f0e6aee8c404619c1f1700840.png",
+      "description": "Indulgent milkshake blended with KitKat chocolate — crunchy, creamy, irresistible.",
+      "localImageUrl": "/menu-images/31d3884dd337a1c1.png"
+    },
+    {
+      "categoryName": "Milkshakes",
+      "name": "Snickers Milkshake (Large)",
+      "price": 20,
+      "isAvailable": true,
+      "imageUrl": "https://img-eu.mykeeta.net/sailorproductsa/a3a222acc751a3217b9a93154485260d1508604.png",
+      "description": "Rich milkshake blended with Snickers — peanuts, caramel, chocolate, and cream.",
+      "localImageUrl": "/menu-images/9953d985743bf941.png"
+    },
+    {
+      "categoryName": "Milkshakes",
+      "name": "Snickers Milkshake (Small)",
+      "price": 15,
+      "isAvailable": true,
+      "imageUrl": "https://img-eu.mykeeta.net/sailorproductsa/a3a222acc751a3217b9a93154485260d1508604.png",
+      "description": "Rich milkshake blended with Snickers — peanuts, caramel, chocolate, and cream.",
+      "localImageUrl": "/menu-images/9953d985743bf941.png"
+    },
+    {
+      "categoryName": "Milkshakes",
+      "name": "Nutella Milkshake (Large)",
+      "price": 20,
+      "isAvailable": true,
+      "imageUrl": "https://img-eu.mykeeta.net/sailorproductsa/e52054003c61e75bad17c4c248fd22e01686605.png",
+      "description": "Velvety milkshake with Nutella hazelnut spread — chocolatey and irresistible.",
+      "localImageUrl": "/menu-images/03c8dc4cde45c813.png"
+    },
+    {
+      "categoryName": "Milkshakes",
+      "name": "Nutella Milkshake (Small)",
+      "price": 15,
+      "isAvailable": true,
+      "imageUrl": "https://img-eu.mykeeta.net/sailorproductsa/e52054003c61e75bad17c4c248fd22e01686605.png",
+      "description": "Velvety milkshake with Nutella hazelnut spread — chocolatey and irresistible.",
+      "localImageUrl": "/menu-images/03c8dc4cde45c813.png"
+    },
+    {
+      "categoryName": "Milkshakes",
+      "name": "Twix Milkshake (Large)",
+      "price": 20,
+      "isAvailable": true,
+      "imageUrl": "https://img-eu.mykeeta.net/sailorproductsa/af8705dd7554505c1705f0c8f983fbaf1662261.png",
+      "description": "Creamy milkshake blended with Twix — caramel, cookie crunch, and chocolate.",
+      "localImageUrl": "/menu-images/ec37d8f48cba77b5.png"
+    },
+    {
+      "categoryName": "Milkshakes",
+      "name": "Twix Milkshake (Small)",
+      "price": 15,
+      "isAvailable": true,
+      "imageUrl": "https://img-eu.mykeeta.net/sailorproductsa/af8705dd7554505c1705f0c8f983fbaf1662261.png",
+      "description": "Creamy milkshake blended with Twix — caramel, cookie crunch, and chocolate.",
+      "localImageUrl": "/menu-images/ec37d8f48cba77b5.png"
+    },
+    {
+      "categoryName": "Milkshakes",
+      "name": "Apple Milkshake (Large)",
+      "price": 14,
+      "isAvailable": true,
+      "imageUrl": "http://img-eu.mykeeta.net/sailorproductsa/cdc22bfb203f313799978c3bb1f3df1e151851.jpg",
+      "description": "Fresh apple milkshake blended smooth — naturally sweet and refreshing.",
+      "localImageUrl": "/menu-images/91297d065c32d343.jpg"
+    },
+    {
+      "categoryName": "Milkshakes",
+      "name": "Apple Milkshake (Small)",
+      "price": 12,
+      "isAvailable": true,
+      "imageUrl": "http://img-eu.mykeeta.net/sailorproductsa/cdc22bfb203f313799978c3bb1f3df1e151851.jpg",
+      "description": "Fresh apple milkshake blended smooth — naturally sweet and refreshing.",
+      "localImageUrl": "/menu-images/91297d065c32d343.jpg"
+    },
+    {
+      "categoryName": "Milkshakes",
+      "name": "Mango Milkshake (Large)",
+      "price": 14,
+      "isAvailable": true,
+      "imageUrl": "https://img-eu.mykeeta.net/sailorproductsa/4c3f244f3d9b1adb79f697a3dd21a239201003.jpg",
+      "description": "Tropical mango milkshake blended creamy — a luscious summer treat.",
+      "localImageUrl": "/menu-images/238515dab0f5ff9f.jpg"
+    },
+    {
+      "categoryName": "Milkshakes",
+      "name": "Mango Milkshake (Small)",
+      "price": 12,
+      "isAvailable": true,
+      "imageUrl": "https://img-eu.mykeeta.net/sailorproductsa/4c3f244f3d9b1adb79f697a3dd21a239201003.jpg",
+      "description": "Tropical mango milkshake blended creamy — a luscious summer treat.",
+      "localImageUrl": "/menu-images/238515dab0f5ff9f.jpg"
+    },
+    {
+      "categoryName": "Milkshakes",
+      "name": "Badam Milkshake (Large)",
+      "price": 14,
+      "isAvailable": false,
+      "imageUrl": "https://img-eu.mykeeta.net/sailorproductsa/32b814748123a0ac76e7b2679a7b77a31683816.png",
+      "description": "Rich almond milkshake with aromatic cardamom — a traditional Indian favorite.",
+      "localImageUrl": "/menu-images/a73ffa2543ca24d6.png"
+    },
+    {
+      "categoryName": "Milkshakes",
+      "name": "Badam Milkshake (Small)",
+      "price": 12,
+      "isAvailable": false,
+      "imageUrl": "https://img-eu.mykeeta.net/sailorproductsa/32b814748123a0ac76e7b2679a7b77a31683816.png",
+      "description": "Rich almond milkshake with aromatic cardamom — a traditional Indian favorite.",
+      "localImageUrl": "/menu-images/a73ffa2543ca24d6.png"
+    },
+    {
+      "categoryName": "Milkshakes",
+      "name": "Vanilla Milkshake (Large)",
+      "price": 14,
+      "isAvailable": true,
+      "imageUrl": "https://img-eu.mykeeta.net/sailorproductsa/956f378b095940d5467ac0c084c5ba2e254283.jpg",
+      "description": "Classic vanilla milkshake — smooth, creamy, and timelessly delicious.",
+      "localImageUrl": "/menu-images/e3d1fa6a61b2d2d9.jpg"
+    },
+    {
+      "categoryName": "Milkshakes",
+      "name": "Vanilla Milkshake (Small)",
+      "price": 12,
+      "isAvailable": true,
+      "imageUrl": "https://img-eu.mykeeta.net/sailorproductsa/956f378b095940d5467ac0c084c5ba2e254283.jpg",
+      "description": "Classic vanilla milkshake — smooth, creamy, and timelessly delicious.",
+      "localImageUrl": "/menu-images/e3d1fa6a61b2d2d9.jpg"
+    },
+    {
+      "categoryName": "Milkshakes",
+      "name": "Strawberry Milkshake (Large)",
+      "price": 14,
+      "isAvailable": true,
+      "imageUrl": "http://img-eu.mykeeta.net/sailorproductsa/e2e5a7bfe640df4a222a7eacc612279b66332.jpg",
+      "description": "Sweet strawberry milkshake blended creamy — fruity and delightful.",
+      "localImageUrl": "/menu-images/9279849ed2d3b0c5.jpg"
+    },
+    {
+      "categoryName": "Milkshakes",
+      "name": "Strawberry Milkshake (Small)",
+      "price": 12,
+      "isAvailable": true,
+      "imageUrl": "http://img-eu.mykeeta.net/sailorproductsa/e2e5a7bfe640df4a222a7eacc612279b66332.jpg",
+      "description": "Sweet strawberry milkshake blended creamy — fruity and delightful.",
+      "localImageUrl": "/menu-images/9279849ed2d3b0c5.jpg"
+    },
+    {
+      "categoryName": "Milkshakes",
+      "name": "Pista Milkshake (Large)",
+      "price": 14,
+      "isAvailable": true,
+      "imageUrl": "http://img-eu.mykeeta.net/sailorproductsa/84bdd4740a6a8d2717836dff42e44510114171.jpg",
+      "description": "Creamy pistachio milkshake — nutty, sweet, and refreshing.",
+      "localImageUrl": "/menu-images/46a628b8510b6ac0.jpg"
+    },
+    {
+      "categoryName": "Milkshakes",
+      "name": "Pista Milkshake (Small)",
+      "price": 12,
+      "isAvailable": true,
+      "imageUrl": "http://img-eu.mykeeta.net/sailorproductsa/84bdd4740a6a8d2717836dff42e44510114171.jpg",
+      "description": "Creamy pistachio milkshake — nutty, sweet, and refreshing.",
+      "localImageUrl": "/menu-images/46a628b8510b6ac0.jpg"
+    },
+    {
+      "categoryName": "Milkshakes",
+      "name": "Chocolate Milkshake (Large)",
+      "price": 14,
+      "isAvailable": true,
+      "imageUrl": "http://img-eu.mykeeta.net/sailorproductsa/ebf69ccca1ab383e49ab9cd2b34a0ddb238203.jpg",
+      "description": "Rich chocolate milkshake blended smooth — a timeless cocoa indulgence.",
+      "localImageUrl": "/menu-images/60b7df159280596e.jpg"
+    },
+    {
+      "categoryName": "Milkshakes",
+      "name": "Chocolate Milkshake (Small)",
+      "price": 12,
+      "isAvailable": true,
+      "imageUrl": "http://img-eu.mykeeta.net/sailorproductsa/ebf69ccca1ab383e49ab9cd2b34a0ddb238203.jpg",
+      "description": "Rich chocolate milkshake blended smooth — a timeless cocoa indulgence.",
+      "localImageUrl": "/menu-images/60b7df159280596e.jpg"
+    },
+    {
+      "categoryName": "Hot Beverages",
+      "name": "Masala Tea",
+      "price": 4,
+      "isAvailable": false,
+      "imageUrl": "http://img-eu.mykeeta.net/sailorproductsa/c4ae2ba67534fa5476c4c945556eaca4148064.jpg",
+      "description": "Aromatic Indian tea brewed with a blend of warm spices and fresh milk.",
+      "localImageUrl": "/menu-images/f30ab5ac14b15966.jpg"
+    },
+    {
+      "categoryName": "Hot Beverages",
+      "name": "Black Tea",
+      "price": 3,
+      "isAvailable": true,
+      "imageUrl": "https://img-eu.mykeeta.net/sailorproductsa/a6fd0f405910f35e18d6c8e3c1440bd61605726.png",
+      "description": "Classic black tea brewed strong and smooth — simple and refreshing.",
+      "localImageUrl": "/menu-images/2a31571393945880.png"
+    },
+    {
+      "categoryName": "Hot Beverages",
+      "name": "Green Tea",
+      "price": 5,
+      "isAvailable": true,
+      "imageUrl": "https://img-eu.mykeeta.net/sailorproductsa/2187773972b3b85682f5b6387743f14c1728460.png",
+      "description": "Light and refreshing green tea packed with natural antioxidants.",
+      "localImageUrl": "/menu-images/bc7a3afd51cceafb.png"
+    },
+    {
+      "categoryName": "Hot Beverages",
+      "name": "Karak Tea (Large)",
+      "price": 5,
+      "isAvailable": true,
+      "imageUrl": "https://img-eu.mykeeta.net/sailorproductsa/8e5f411331da9d579a1276531d0368201711365.png",
+      "description": "Bold, creamy karak tea brewed with cardamom and evaporated milk — a Gulf favorite.",
+      "localImageUrl": "/menu-images/2036b5d025c735ce.png"
+    },
+    {
+      "categoryName": "Hot Beverages",
+      "name": "Karak Tea (Small)",
+      "price": 3,
+      "isAvailable": true,
+      "imageUrl": "https://img-eu.mykeeta.net/sailorproductsa/8e5f411331da9d579a1276531d0368201711365.png",
+      "description": "Bold, creamy karak tea brewed with cardamom and evaporated milk — a Gulf favorite.",
+      "localImageUrl": "/menu-images/2036b5d025c735ce.png"
+    },
+    {
+      "categoryName": "Hot Beverages",
+      "name": "Hot Chocolate (Large)",
+      "price": 8,
+      "isAvailable": false,
+      "imageUrl": "http://img-eu.mykeeta.net/sailorproductsa/5beeb354d14ac1bd26a36703594881a255323.jpg",
+      "description": "Rich, velvety hot chocolate made with real cocoa — warm and indulgent.",
+      "localImageUrl": "/menu-images/042c6ed75ec0a183.jpg"
+    },
+    {
+      "categoryName": "Hot Beverages",
+      "name": "Hot Chocolate (Small)",
+      "price": 5,
+      "isAvailable": false,
+      "imageUrl": "http://img-eu.mykeeta.net/sailorproductsa/5beeb354d14ac1bd26a36703594881a255323.jpg",
+      "description": "Rich, velvety hot chocolate made with real cocoa — warm and indulgent.",
+      "localImageUrl": "/menu-images/042c6ed75ec0a183.jpg"
+    },
+    {
+      "categoryName": "Hot Beverages",
+      "name": "Cappuccino Caramel (Large)",
+      "price": 10,
+      "isAvailable": false,
+      "imageUrl": "http://img-eu.mykeeta.net/sailorproductsa/8c694820d84a5a3ffb0c535d75c23dec361181.jpg",
+      "description": "Smooth espresso topped with steamed milk and a drizzle of sweet caramel.",
+      "localImageUrl": "/menu-images/3d5000978e2415e3.jpg"
+    },
+    {
+      "categoryName": "Hot Beverages",
+      "name": "Cappuccino Caramel (Small)",
+      "price": 6,
+      "isAvailable": false,
+      "imageUrl": "http://img-eu.mykeeta.net/sailorproductsa/8c694820d84a5a3ffb0c535d75c23dec361181.jpg",
+      "description": "Smooth espresso topped with steamed milk and a drizzle of sweet caramel.",
+      "localImageUrl": "/menu-images/3d5000978e2415e3.jpg"
+    },
+    {
+      "categoryName": "Hot Beverages",
+      "name": "Cappuccino (Large)",
+      "price": 12,
+      "isAvailable": true,
+      "imageUrl": "https://img-eu.mykeeta.net/sailorproductsa/d6c3e56951f29fdc1165b32c2ecc1a921852220.png",
+      "description": "Classic cappuccino with rich espresso and creamy frothed milk.",
+      "localImageUrl": "/menu-images/7d0ba0e147de4e86.png"
+    },
+    {
+      "categoryName": "Hot Beverages",
+      "name": "Cappuccino (Medium)",
+      "price": 8,
+      "isAvailable": true,
+      "imageUrl": "https://img-eu.mykeeta.net/sailorproductsa/d6c3e56951f29fdc1165b32c2ecc1a921852220.png",
+      "description": "Classic cappuccino with rich espresso and creamy frothed milk.",
+      "localImageUrl": "/menu-images/7d0ba0e147de4e86.png"
+    },
+    {
+      "categoryName": "Hot Beverages",
+      "name": "Cappuccino (Small)",
+      "price": 5,
+      "isAvailable": true,
+      "imageUrl": "https://img-eu.mykeeta.net/sailorproductsa/d6c3e56951f29fdc1165b32c2ecc1a921852220.png",
+      "description": "Classic cappuccino with rich espresso and creamy frothed milk.",
+      "localImageUrl": "/menu-images/7d0ba0e147de4e86.png"
+    },
+    {
+      "categoryName": "Hot Beverages",
+      "name": "Fresh Milk Nescafe (Large)",
+      "price": 8,
+      "isAvailable": true,
+      "imageUrl": "https://img-eu.mykeeta.net/sailorproductsa/75b3d75ffa29f7f005b562bfc7b7406d1709646.png",
+      "description": "Instant coffee brewed with fresh milk for a smooth, comforting cup.",
+      "localImageUrl": "/menu-images/8e18616be7e1ead3.png"
+    },
+    {
+      "categoryName": "Hot Beverages",
+      "name": "Fresh Milk Nescafe (Small)",
+      "price": 5,
+      "isAvailable": true,
+      "imageUrl": "https://img-eu.mykeeta.net/sailorproductsa/75b3d75ffa29f7f005b562bfc7b7406d1709646.png",
+      "description": "Instant coffee brewed with fresh milk for a smooth, comforting cup.",
+      "localImageUrl": "/menu-images/8e18616be7e1ead3.png"
+    },
+    {
+      "categoryName": "Fresh Juices",
+      "name": "Papaya Juice (Large)",
+      "price": 20,
+      "isAvailable": true,
+      "imageUrl": "https://img-eu.mykeeta.net/sailorproductsa/47088c9447c64c5383d0359c46106d161697823.png",
+      "description": "Freshly blended papaya juice — naturally sweet and full of tropical goodness.",
+      "localImageUrl": "/menu-images/3fb0415d69290ead.png"
+    },
+    {
+      "categoryName": "Fresh Juices",
+      "name": "Papaya Juice (Medium)",
+      "price": 14,
+      "isAvailable": true,
+      "imageUrl": "https://img-eu.mykeeta.net/sailorproductsa/47088c9447c64c5383d0359c46106d161697823.png",
+      "description": "Freshly blended papaya juice — naturally sweet and full of tropical goodness.",
+      "localImageUrl": "/menu-images/3fb0415d69290ead.png"
+    },
+    {
+      "categoryName": "Fresh Juices",
+      "name": "Papaya Juice (Small)",
+      "price": 8,
+      "isAvailable": true,
+      "imageUrl": "https://img-eu.mykeeta.net/sailorproductsa/47088c9447c64c5383d0359c46106d161697823.png",
+      "description": "Freshly blended papaya juice — naturally sweet and full of tropical goodness.",
+      "localImageUrl": "/menu-images/3fb0415d69290ead.png"
+    },
+    {
+      "categoryName": "Fresh Juices",
+      "name": "Apple Juice (Large)",
+      "price": 20,
+      "isAvailable": true,
+      "imageUrl": "https://img-eu.mykeeta.net/sailorproductsa/20f235238a7260e356632c2e228390bb1756646.png",
+      "description": "Crisp, freshly squeezed apple juice — naturally sweet and refreshing.",
+      "localImageUrl": "/menu-images/9dcc17a6731b5bf6.png"
+    },
+    {
+      "categoryName": "Fresh Juices",
+      "name": "Apple Juice (Medium)",
+      "price": 14,
+      "isAvailable": true,
+      "imageUrl": "https://img-eu.mykeeta.net/sailorproductsa/20f235238a7260e356632c2e228390bb1756646.png",
+      "description": "Crisp, freshly squeezed apple juice — naturally sweet and refreshing.",
+      "localImageUrl": "/menu-images/9dcc17a6731b5bf6.png"
+    },
+    {
+      "categoryName": "Fresh Juices",
+      "name": "Apple Juice (Small)",
+      "price": 8,
+      "isAvailable": true,
+      "imageUrl": "https://img-eu.mykeeta.net/sailorproductsa/20f235238a7260e356632c2e228390bb1756646.png",
+      "description": "Crisp, freshly squeezed apple juice — naturally sweet and refreshing.",
+      "localImageUrl": "/menu-images/9dcc17a6731b5bf6.png"
+    },
+    {
+      "categoryName": "Fresh Juices",
+      "name": "Pineapple Juice (Large)",
+      "price": 20,
+      "isAvailable": true,
+      "imageUrl": "https://img-eu.mykeeta.net/sailorproductsa/287b7d4cde0c27a0bd11d80f4881ef961832072.png",
+      "description": "Tropical pineapple juice blended fresh — sweet, tangy, and refreshing.",
+      "localImageUrl": "/menu-images/5c498435504c6027.png"
+    },
+    {
+      "categoryName": "Fresh Juices",
+      "name": "Pineapple Juice (Medium)",
+      "price": 14,
+      "isAvailable": true,
+      "imageUrl": "https://img-eu.mykeeta.net/sailorproductsa/287b7d4cde0c27a0bd11d80f4881ef961832072.png",
+      "description": "Tropical pineapple juice blended fresh — sweet, tangy, and refreshing.",
+      "localImageUrl": "/menu-images/5c498435504c6027.png"
+    },
+    {
+      "categoryName": "Fresh Juices",
+      "name": "Pineapple Juice (Small)",
+      "price": 8,
+      "isAvailable": true,
+      "imageUrl": "https://img-eu.mykeeta.net/sailorproductsa/287b7d4cde0c27a0bd11d80f4881ef961832072.png",
+      "description": "Tropical pineapple juice blended fresh — sweet, tangy, and refreshing.",
+      "localImageUrl": "/menu-images/5c498435504c6027.png"
+    },
+    {
+      "categoryName": "Fresh Juices",
+      "name": "Kiwi Juice (Large)",
+      "price": 18,
+      "isAvailable": false,
+      "imageUrl": "https://img-eu.mykeeta.net/sailorproductsa/45a0bd68c9f0b8d261cc4353b4ca00c858407.jpg",
+      "description": "Tangy kiwi juice blended fresh — vibrant, zesty, and full of vitamin C.",
+      "localImageUrl": "/menu-images/b36651b3f1502197.jpg"
+    },
+    {
+      "categoryName": "Fresh Juices",
+      "name": "Kiwi Juice (Medium)",
+      "price": 12,
+      "isAvailable": false,
+      "imageUrl": "https://img-eu.mykeeta.net/sailorproductsa/45a0bd68c9f0b8d261cc4353b4ca00c858407.jpg",
+      "description": "Tangy kiwi juice blended fresh — vibrant, zesty, and full of vitamin C.",
+      "localImageUrl": "/menu-images/b36651b3f1502197.jpg"
+    },
+    {
+      "categoryName": "Fresh Juices",
+      "name": "Kiwi Juice (Small)",
+      "price": 7,
+      "isAvailable": false,
+      "imageUrl": "https://img-eu.mykeeta.net/sailorproductsa/45a0bd68c9f0b8d261cc4353b4ca00c858407.jpg",
+      "description": "Tangy kiwi juice blended fresh — vibrant, zesty, and full of vitamin C.",
+      "localImageUrl": "/menu-images/b36651b3f1502197.jpg"
+    },
+    {
+      "categoryName": "Fresh Juices",
+      "name": "Grape Juice (Large)",
+      "price": 20,
+      "isAvailable": false,
+      "imageUrl": "https://img-eu.mykeeta.net/sailorproductsa/7a9a68d40a093754c65039e91eecb2a237253.jpg",
+      "description": "Sweet grape juice blended fresh — rich in flavor and naturally refreshing.",
+      "localImageUrl": "/menu-images/538edab4e2003f13.jpg"
+    },
+    {
+      "categoryName": "Fresh Juices",
+      "name": "Grape Juice (Medium)",
+      "price": 14,
+      "isAvailable": false,
+      "imageUrl": "https://img-eu.mykeeta.net/sailorproductsa/7a9a68d40a093754c65039e91eecb2a237253.jpg",
+      "description": "Sweet grape juice blended fresh — rich in flavor and naturally refreshing.",
+      "localImageUrl": "/menu-images/538edab4e2003f13.jpg"
+    },
+    {
+      "categoryName": "Fresh Juices",
+      "name": "Grape Juice (Small)",
+      "price": 8,
+      "isAvailable": false,
+      "imageUrl": "https://img-eu.mykeeta.net/sailorproductsa/7a9a68d40a093754c65039e91eecb2a237253.jpg",
+      "description": "Sweet grape juice blended fresh — rich in flavor and naturally refreshing.",
+      "localImageUrl": "/menu-images/538edab4e2003f13.jpg"
+    },
+    {
+      "categoryName": "Fresh Juices",
+      "name": "Carrot Juice (Large)",
+      "price": 20,
+      "isAvailable": true,
+      "imageUrl": "https://img-eu.mykeeta.net/sailorproductsa/0bd381c16761ae3fae8c66314dfa2c9f1891185.png",
+      "description": "Fresh carrot juice — naturally sweet, vibrant, and packed with nutrients.",
+      "localImageUrl": "/menu-images/db3c80a1a5c37d3f.png"
+    },
+    {
+      "categoryName": "Fresh Juices",
+      "name": "Carrot Juice (Medium)",
+      "price": 14,
+      "isAvailable": true,
+      "imageUrl": "https://img-eu.mykeeta.net/sailorproductsa/0bd381c16761ae3fae8c66314dfa2c9f1891185.png",
+      "description": "Fresh carrot juice — naturally sweet, vibrant, and packed with nutrients.",
+      "localImageUrl": "/menu-images/db3c80a1a5c37d3f.png"
+    },
+    {
+      "categoryName": "Fresh Juices",
+      "name": "Carrot Juice (Small)",
+      "price": 8,
+      "isAvailable": true,
+      "imageUrl": "https://img-eu.mykeeta.net/sailorproductsa/0bd381c16761ae3fae8c66314dfa2c9f1891185.png",
+      "description": "Fresh carrot juice — naturally sweet, vibrant, and packed with nutrients.",
+      "localImageUrl": "/menu-images/db3c80a1a5c37d3f.png"
+    },
+    {
+      "categoryName": "Fresh Juices",
+      "name": "Pomegranate Juice (Large)",
+      "price": 20,
+      "isAvailable": true,
+      "imageUrl": "https://img-eu.mykeeta.net/sailorproductsa/0d382af2c68a20207c75c134d91c04b51914907.png",
+      "description": "Ruby-red pomegranate juice freshly squeezed — rich in antioxidants and flavor.",
+      "localImageUrl": "/menu-images/f26940b8b37cf588.png"
+    },
+    {
+      "categoryName": "Fresh Juices",
+      "name": "Pomegranate Juice (Medium)",
+      "price": 14,
+      "isAvailable": true,
+      "imageUrl": "https://img-eu.mykeeta.net/sailorproductsa/0d382af2c68a20207c75c134d91c04b51914907.png",
+      "description": "Ruby-red pomegranate juice freshly squeezed — rich in antioxidants and flavor.",
+      "localImageUrl": "/menu-images/f26940b8b37cf588.png"
+    },
+    {
+      "categoryName": "Fresh Juices",
+      "name": "Pomegranate Juice (Small)",
+      "price": 8,
+      "isAvailable": true,
+      "imageUrl": "https://img-eu.mykeeta.net/sailorproductsa/0d382af2c68a20207c75c134d91c04b51914907.png",
+      "description": "Ruby-red pomegranate juice freshly squeezed — rich in antioxidants and flavor.",
+      "localImageUrl": "/menu-images/f26940b8b37cf588.png"
+    },
+    {
+      "categoryName": "Fresh Juices",
+      "name": "Orange Juice (Large)",
+      "price": 20,
+      "isAvailable": true,
+      "imageUrl": "https://img-eu.mykeeta.net/sailorproductsa/ac4a9156d86373a731b1ea4063ff7bea1921750.png",
+      "description": "Freshly squeezed orange juice — bright, citrusy, and naturally energizing.",
+      "localImageUrl": "/menu-images/c29272ea9122222a.png"
+    },
+    {
+      "categoryName": "Fresh Juices",
+      "name": "Orange Juice (Medium)",
+      "price": 14,
+      "isAvailable": true,
+      "imageUrl": "https://img-eu.mykeeta.net/sailorproductsa/ac4a9156d86373a731b1ea4063ff7bea1921750.png",
+      "description": "Freshly squeezed orange juice — bright, citrusy, and naturally energizing.",
+      "localImageUrl": "/menu-images/c29272ea9122222a.png"
+    },
+    {
+      "categoryName": "Fresh Juices",
+      "name": "Orange Juice (Small)",
+      "price": 8,
+      "isAvailable": true,
+      "imageUrl": "https://img-eu.mykeeta.net/sailorproductsa/ac4a9156d86373a731b1ea4063ff7bea1921750.png",
+      "description": "Freshly squeezed orange juice — bright, citrusy, and naturally energizing.",
+      "localImageUrl": "/menu-images/c29272ea9122222a.png"
+    },
+    {
+      "categoryName": "Fresh Juices",
+      "name": "Lemon Mint (Large)",
+      "price": 12,
+      "isAvailable": true,
+      "imageUrl": "https://img-eu.mykeeta.net/sailorproductsa/594630354c8b2806b1e7a217a7a07fa01986079.png",
+      "description": "Zesty lemon blended with fresh mint — cool, tangy, and incredibly refreshing.",
+      "localImageUrl": "/menu-images/b21b11986cd3c8b6.png"
+    },
+    {
+      "categoryName": "Fresh Juices",
+      "name": "Lemon Mint (Medium)",
+      "price": 8,
+      "isAvailable": true,
+      "imageUrl": "https://img-eu.mykeeta.net/sailorproductsa/594630354c8b2806b1e7a217a7a07fa01986079.png",
+      "description": "Zesty lemon blended with fresh mint — cool, tangy, and incredibly refreshing.",
+      "localImageUrl": "/menu-images/b21b11986cd3c8b6.png"
+    },
+    {
+      "categoryName": "Fresh Juices",
+      "name": "Lemon Mint (Small)",
+      "price": 4,
+      "isAvailable": true,
+      "imageUrl": "https://img-eu.mykeeta.net/sailorproductsa/594630354c8b2806b1e7a217a7a07fa01986079.png",
+      "description": "Zesty lemon blended with fresh mint — cool, tangy, and incredibly refreshing.",
+      "localImageUrl": "/menu-images/b21b11986cd3c8b6.png"
+    },
+    {
+      "categoryName": "Fresh Juices",
+      "name": "Strawberry Juice (Large)",
+      "price": 20,
+      "isAvailable": true,
+      "imageUrl": "https://img-eu.mykeeta.net/sailorproductsa/63600a554060685ae1d8cf9fc70bd12a2018164.png",
+      "description": "Sweet strawberry juice blended fresh — fruity, vibrant, and delightful.",
+      "localImageUrl": "/menu-images/4e3f025a6eea06cd.png"
+    },
+    {
+      "categoryName": "Fresh Juices",
+      "name": "Strawberry Juice (Medium)",
+      "price": 14,
+      "isAvailable": true,
+      "imageUrl": "https://img-eu.mykeeta.net/sailorproductsa/63600a554060685ae1d8cf9fc70bd12a2018164.png",
+      "description": "Sweet strawberry juice blended fresh — fruity, vibrant, and delightful.",
+      "localImageUrl": "/menu-images/4e3f025a6eea06cd.png"
+    },
+    {
+      "categoryName": "Fresh Juices",
+      "name": "Strawberry Juice (Small)",
+      "price": 8,
+      "isAvailable": true,
+      "imageUrl": "https://img-eu.mykeeta.net/sailorproductsa/63600a554060685ae1d8cf9fc70bd12a2018164.png",
+      "description": "Sweet strawberry juice blended fresh — fruity, vibrant, and delightful.",
+      "localImageUrl": "/menu-images/4e3f025a6eea06cd.png"
+    },
+    {
+      "categoryName": "Fresh Juices",
+      "name": "Banana Juice (Large)",
+      "price": 12,
+      "isAvailable": true,
+      "imageUrl": "https://img-eu.mykeeta.net/sailorproductsa/99c29a122311cf2a57834b4b6326b2e62017347.png",
+      "description": "Creamy banana juice blended smooth — naturally sweet and filling.",
+      "localImageUrl": "/menu-images/812e2227f0cfb9fe.png"
+    },
+    {
+      "categoryName": "Fresh Juices",
+      "name": "Banana Juice (Medium)",
+      "price": 8,
+      "isAvailable": true,
+      "imageUrl": "https://img-eu.mykeeta.net/sailorproductsa/99c29a122311cf2a57834b4b6326b2e62017347.png",
+      "description": "Creamy banana juice blended smooth — naturally sweet and filling.",
+      "localImageUrl": "/menu-images/812e2227f0cfb9fe.png"
+    },
+    {
+      "categoryName": "Fresh Juices",
+      "name": "Banana Juice (Small)",
+      "price": 4,
+      "isAvailable": true,
+      "imageUrl": "https://img-eu.mykeeta.net/sailorproductsa/99c29a122311cf2a57834b4b6326b2e62017347.png",
+      "description": "Creamy banana juice blended smooth — naturally sweet and filling.",
+      "localImageUrl": "/menu-images/812e2227f0cfb9fe.png"
+    },
+    {
+      "categoryName": "Fresh Juices",
+      "name": "Mango Juice (Large)",
+      "price": 20,
+      "isAvailable": true,
+      "imageUrl": "https://img-eu.mykeeta.net/sailorproductsa/0c90776fb06fb9a8ab7be800f39f3bed1985207.png",
+      "description": "Luscious mango juice blended fresh — the king of tropical flavors.",
+      "localImageUrl": "/menu-images/3ed69ab54af05e64.png"
+    },
+    {
+      "categoryName": "Fresh Juices",
+      "name": "Mango Juice (Medium)",
+      "price": 14,
+      "isAvailable": true,
+      "imageUrl": "https://img-eu.mykeeta.net/sailorproductsa/0c90776fb06fb9a8ab7be800f39f3bed1985207.png",
+      "description": "Luscious mango juice blended fresh — the king of tropical flavors.",
+      "localImageUrl": "/menu-images/3ed69ab54af05e64.png"
+    },
+    {
+      "categoryName": "Fresh Juices",
+      "name": "Mango Juice (Small)",
+      "price": 8,
+      "isAvailable": true,
+      "imageUrl": "https://img-eu.mykeeta.net/sailorproductsa/0c90776fb06fb9a8ab7be800f39f3bed1985207.png",
+      "description": "Luscious mango juice blended fresh — the king of tropical flavors.",
+      "localImageUrl": "/menu-images/3ed69ab54af05e64.png"
+    },
+    {
+      "categoryName": "Fresh Juices",
+      "name": "Cocktail Juice (Large)",
+      "price": 20,
+      "isAvailable": true,
+      "imageUrl": "https://img-eu.mykeeta.net/sailorproductsa/7308268b2ec6f32b8b374871463b53b41946365.png",
+      "description": "A vibrant mix of seasonal fruits blended together for a refreshing tropical cocktail.",
+      "localImageUrl": "/menu-images/7e75bc28ee331e89.png"
+    },
+    {
+      "categoryName": "Fresh Juices",
+      "name": "Cocktail Juice (Medium)",
+      "price": 14,
+      "isAvailable": true,
+      "imageUrl": "https://img-eu.mykeeta.net/sailorproductsa/7308268b2ec6f32b8b374871463b53b41946365.png",
+      "description": "A vibrant mix of seasonal fruits blended together for a refreshing tropical cocktail.",
+      "localImageUrl": "/menu-images/7e75bc28ee331e89.png"
+    },
+    {
+      "categoryName": "Fresh Juices",
+      "name": "Cocktail Juice (Small)",
+      "price": 8,
+      "isAvailable": true,
+      "imageUrl": "https://img-eu.mykeeta.net/sailorproductsa/0c90776fb06fb9a8ab7be800f39f3bed1985207.png",
+      "description": "A vibrant mix of seasonal fruits blended together for a refreshing tropical cocktail.",
+      "localImageUrl": "/menu-images/3ed69ab54af05e64.png"
+    },
+    {
+      "categoryName": "Fresh Juices",
+      "name": "Watermelon Juice (Large)",
+      "price": 15,
+      "isAvailable": true,
+      "imageUrl": "https://img-eu.mykeeta.net/sailorproductsa/f28a8a6ac4421f07cf99d4fea10de69b2027398.png",
+      "description": "Cool, refreshing watermelon juice — perfect for beating the heat.",
+      "localImageUrl": "/menu-images/ae882621a6d2fc18.png"
+    },
+    {
+      "categoryName": "Fresh Juices",
+      "name": "Watermelon Juice (Medium)",
+      "price": 10,
+      "isAvailable": true,
+      "imageUrl": "https://img-eu.mykeeta.net/sailorproductsa/f28a8a6ac4421f07cf99d4fea10de69b2027398.png",
+      "description": "Cool, refreshing watermelon juice — perfect for beating the heat.",
+      "localImageUrl": "/menu-images/ae882621a6d2fc18.png"
+    },
+    {
+      "categoryName": "Fresh Juices",
+      "name": "Watermelon Juice (Small)",
+      "price": 6,
+      "isAvailable": true,
+      "imageUrl": "https://img-eu.mykeeta.net/sailorproductsa/f28a8a6ac4421f07cf99d4fea10de69b2027398.png",
+      "description": "Cool, refreshing watermelon juice — perfect for beating the heat.",
+      "localImageUrl": "/menu-images/ae882621a6d2fc18.png"
+    },
+    {
+      "categoryName": "Fresh Juices",
+      "name": "Avocado Juice (Large)",
+      "price": 20,
+      "isAvailable": true,
+      "imageUrl": "https://img-eu.mykeeta.net/sailorproductsa/cb6530a55db8d91930ea8ca6e9b032e22088449.png",
+      "description": "Creamy avocado juice blended smooth — rich, nutritious, and satisfying.",
+      "localImageUrl": "/menu-images/8d7fffb5fe41d1b0.png"
+    },
+    {
+      "categoryName": "Fresh Juices",
+      "name": "Avocado Juice (Medium)",
+      "price": 14,
+      "isAvailable": true,
+      "imageUrl": "https://img-eu.mykeeta.net/sailorproductsa/cb6530a55db8d91930ea8ca6e9b032e22088449.png",
+      "description": "Creamy avocado juice blended smooth — rich, nutritious, and satisfying.",
+      "localImageUrl": "/menu-images/8d7fffb5fe41d1b0.png"
+    },
+    {
+      "categoryName": "Fresh Juices",
+      "name": "Avocado Juice (Small)",
+      "price": 8,
+      "isAvailable": true,
+      "imageUrl": "https://img-eu.mykeeta.net/sailorproductsa/cb6530a55db8d91930ea8ca6e9b032e22088449.png",
+      "description": "Creamy avocado juice blended smooth — rich, nutritious, and satisfying.",
+      "localImageUrl": "/menu-images/8d7fffb5fe41d1b0.png"
+    }
+  ]
+}

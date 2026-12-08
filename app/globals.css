@@ -1,0 +1,43 @@
+@import "tailwindcss";
+
+@layer base {
+  :root {
+    --bg-primary: #101010;
+    --bg-sidebar: #141414;
+    --bg-main: #171717;
+    --bg-header: #181818;
+    --bg-card: #1c1c1c;
+    --bg-elevated: #222222;
+
+    --text-primary: #eaeaea;
+    --text-secondary: #a3a3a3;
+    --text-muted: #737373;
+
+    /* Signature Gold / Cream Accent from Ramillette ERP */
+    --gold-primary: #faedcd;
+    --gold-hover: #ebd59f;
+    --gold-border: #ecdec1;
+
+    --border-color: #2a2a2a;
+    --border-subtle: #222222;
+    --radius: 6px;
+  }
+
+  * {
+    border-color: var(--border-color);
+  }
+
+  body {
+    background-color: var(--bg-primary);
+    color: var(--text-primary);
+    font-family: var(--font-body), var(--font-arabic), -apple-system, BlinkMacSystemFont, sans-serif;
+    font-size: 14px;
+    line-height: 1.5;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    font-family: var(--font-heading), var(--font-arabic), sans-serif;
+    letter-spacing: -0.01em;
+  }
+}
