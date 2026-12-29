@@ -6,13 +6,14 @@ import {
   Truck,
   Wallet,
   Utensils,
-  FolderTree,
   BarChart3,
   ArrowRight,
   PlusCircle,
+  FileSpreadsheet,
 } from "lucide-react";
 import prisma from "@/lib/db/prisma";
 import { getActiveBranch, getSessionUser } from "@/lib/auth";
+import { computeLiveBalances } from "@/lib/balances";
 import { generateFinancialReport, resolveReportBounds } from "@/lib/reports";
 import {
   formatCurrency,
@@ -21,6 +22,7 @@ import {
   ORDER_TYPE_LABELS,
   PURCHASE_CATEGORY_LABELS,
 } from "@/lib/format";
+import { LiveTodaySaleTile } from "@/components/erp/LiveTodaySaleTile";
 
 export const dynamic = "force-dynamic";
 
@@ -32,8 +34,9 @@ export default async function ErpDashboardPage() {
   const todayBounds = resolveReportBounds({ range: "daily" });
   const weekBounds = resolveReportBounds({ range: "weekly" });
 
-  const [todayReport, weekReport, recentOrders, recentPurchases] =
+  const [liveStats, todayReport, weekReport, recentOrders, recentPurchases] =
     await Promise.all([
+      computeLiveBalances(branch?.id),
       generateFinancialReport(todayBounds),
       generateFinancialReport(weekBounds),
       prisma.order.findMany({
@@ -56,7 +59,7 @@ export default async function ErpDashboardPage() {
         <div>
           <div className="flex items-center gap-2 mb-1">
             <span className="text-xs font-mono font-bold text-[#faedcd] uppercase tracking-wider">
-              {branch?.name ?? "Wateen Restaurant • Main Kitchen"}
+              {branch?.name ?? "Wateen Restaurant"}
             </span>
             <span className="text-[10px] font-mono px-2 py-0.5 rounded bg-[#faedcd]/15 text-[#faedcd] border border-[#faedcd]/30 font-bold">
               {branch?.code ?? "WTN-01"}
@@ -66,7 +69,7 @@ export default async function ErpDashboardPage() {
             Wateen Restaurant ERP
           </h1>
           <p className="text-xs text-neutral-400 mt-1">
-            Live overview of today&apos;s POS sales, shop purchases, operational expenses, and net profit.
+            Live POS sales, 4-daypart tracking, purchases with camera bill scan, staff loans, and monthly summary.
           </p>
         </div>
 
@@ -92,20 +95,31 @@ export default async function ErpDashboardPage() {
         </div>
       </div>
 
+      {/* Real-Time Today's Sale & Live Balances Tile (#15) */}
+      <LiveTodaySaleTile
+        initialData={{
+          ...liveStats,
+          today: {
+            ...liveStats.today,
+            updatedAt: liveStats.today.updatedAt,
+          },
+        }}
+      />
+
       {/* Primary KPI Metrics */}
       <div className="grid grid-cols-2 lg:grid-cols-4 gap-3.5 md:gap-4">
         <div className="bg-[#1c1c1c] border border-[#2c2c2c] rounded-[8px] p-4 shadow-sm hover:border-[#3d3d3d] transition-colors">
           <div className="flex items-center justify-between text-neutral-400 mb-2">
             <span className="text-[11px] font-bold uppercase tracking-wider">
-              Today&apos;s Sales
+              Today&apos;s Income
             </span>
             <TrendingUp size={16} className="text-emerald-400" />
           </div>
           <div className="text-xl md:text-2xl font-black text-emerald-400 font-mono">
-            {formatCurrency(summary.totalSales, currency)}
+            {formatCurrency(summary.totalIncome, currency)}
           </div>
           <div className="text-[10px] text-neutral-500 mt-1">
-            {summary.orderCount} completed bill(s) today
+            Sales + Other Income ({summary.orderCount} bills)
           </div>
         </div>
 
@@ -127,15 +141,18 @@ export default async function ErpDashboardPage() {
         <div className="bg-[#1c1c1c] border border-[#2c2c2c] rounded-[8px] p-4 shadow-sm hover:border-[#3d3d3d] transition-colors">
           <div className="flex items-center justify-between text-neutral-400 mb-2">
             <span className="text-[11px] font-bold uppercase tracking-wider">
-              Other Expenses
+              Expenses &amp; Salaries
             </span>
             <Wallet size={16} className="text-red-400" />
           </div>
           <div className="text-xl md:text-2xl font-black text-red-400 font-mono">
-            {formatCurrency(summary.totalExpenses, currency)}
+            {formatCurrency(
+              summary.totalExpenses + summary.totalSalaries + summary.totalDeductions,
+              currency
+            )}
           </div>
           <div className="text-[10px] text-neutral-500 mt-1">
-            {summary.expenseCount} expense entry(s) today
+            Expenses, payroll &amp; deductions
           </div>
         </div>
 
@@ -154,7 +171,7 @@ export default async function ErpDashboardPage() {
             {formatCurrency(summary.netProfit, currency)}
           </div>
           <div className="text-[10px] text-neutral-500 mt-1">
-            Margin: {summary.profitMarginPct}% • Sales − Outflow
+            Margin: {summary.profitMarginPct}% • Income − Outflow
           </div>
         </div>
       </div>
@@ -162,18 +179,18 @@ export default async function ErpDashboardPage() {
       {/* Fast Action Shortcuts */}
       <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
         <Link
-          href="/erp/menu/categories"
+          href="/erp/reports/monthly-summary"
           className="p-3.5 rounded-[8px] bg-[#202020] border border-[#2e2e2e] hover:border-[#faedcd] hover:bg-[#252525] transition-all flex items-center gap-3 group"
         >
           <div className="w-9 h-9 rounded-full bg-[#faedcd]/10 text-[#faedcd] flex items-center justify-center shrink-0 group-hover:bg-[#faedcd] group-hover:text-[#1c1c1c] transition-colors">
-            <FolderTree size={17} />
+            <FileSpreadsheet size={17} />
           </div>
           <div>
             <span className="text-xs font-bold text-white block">
-              Categories
+              Monthly Summary
             </span>
             <span className="text-[10px] text-neutral-400">
-              Bread, Soup, Starters, Curry
+              Wateen daily sheet &amp; Excel
             </span>
           </div>
         </Link>
@@ -187,10 +204,10 @@ export default async function ErpDashboardPage() {
           </div>
           <div>
             <span className="text-xs font-bold text-white block">
-              Menu Items
+              Menu Items (308)
             </span>
             <span className="text-[10px] text-neutral-400">
-              Dishes, pricing &amp; availability
+              Dishes, photos &amp; pricing
             </span>
           </div>
         </Link>
@@ -204,16 +221,16 @@ export default async function ErpDashboardPage() {
           </div>
           <div>
             <span className="text-xs font-bold text-white block">
-              Purchases &amp; Bills
+              Purchases &amp; Scan
             </span>
             <span className="text-[10px] text-neutral-400">
-              Log veggies, meat &amp; invoices
+              Camera bills &amp; ZIP export
             </span>
           </div>
         </Link>
 
         <Link
-          href="/erp/reports"
+          href="/erp/payroll"
           className="p-3.5 rounded-[8px] bg-[#202020] border border-[#2e2e2e] hover:border-[#faedcd] hover:bg-[#252525] transition-all flex items-center gap-3 group"
         >
           <div className="w-9 h-9 rounded-full bg-blue-500/10 text-blue-400 flex items-center justify-center shrink-0 group-hover:bg-blue-500 group-hover:text-white transition-colors">
@@ -221,10 +238,10 @@ export default async function ErpDashboardPage() {
           </div>
           <div>
             <span className="text-xs font-bold text-white block">
-              P&amp;L Reports
+              Payroll &amp; Loans
             </span>
             <span className="text-[10px] text-neutral-400">
-              Daily, weekly &amp; monthly
+              Salary, advances &amp; ledger
             </span>
           </div>
         </Link>
@@ -232,7 +249,6 @@ export default async function ErpDashboardPage() {
 
       {/* Live Overview Panels */}
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
-        {/* Recent Orders */}
         <div className="lg:col-span-2 bg-[#1c1c1c] border border-[#2a2a2a] rounded-[8px] p-5 shadow-sm space-y-4">
           <div className="flex items-center justify-between pb-3 border-b border-[#2a2a2a]">
             <div>
@@ -240,7 +256,7 @@ export default async function ErpDashboardPage() {
                 Recent POS Orders &amp; Bills
               </h2>
               <p className="text-[11px] text-neutral-400">
-                Latest dine-in, takeaway, and delivery bills
+                Latest Dining, Takeaway, and Delivery bills
               </p>
             </div>
             <Link
@@ -271,11 +287,9 @@ export default async function ErpDashboardPage() {
                       <span className="px-1.5 py-0.2 rounded bg-[#242424] text-[10px] text-neutral-300">
                         {ORDER_TYPE_LABELS[order.orderType] || order.orderType}
                       </span>
-                      {order.tableNumber && (
-                        <span className="text-[10px] font-mono text-neutral-400">
-                          {order.tableNumber}
-                        </span>
-                      )}
+                      <span className="px-1.5 py-0.2 rounded bg-[#181818] border border-[#2e2e2e] text-[10px] font-mono text-neutral-400">
+                        {order.paymentMethod}
+                      </span>
                     </div>
                     <div className="text-[11px] text-neutral-400 truncate mt-0.5">
                       {order.items
@@ -297,7 +311,6 @@ export default async function ErpDashboardPage() {
           )}
         </div>
 
-        {/* Top Selling Dishes (7 Days) */}
         <div className="bg-[#1c1c1c] border border-[#2a2a2a] rounded-[8px] p-5 shadow-sm space-y-3">
           <div className="border-b border-[#2a2a2a] pb-2 flex items-center justify-between">
             <div>

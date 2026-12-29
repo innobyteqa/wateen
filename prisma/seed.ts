@@ -18,40 +18,54 @@ async function main() {
   // 1. Default Branch
   const branch = await prisma.branch.upsert({
     where: { code: "WTN-01" },
-    update: {},
+    update: {
+      address: "Furoosiya Street, Muaither\nDoha - Qatar",
+      phone: "66614470",
+    },
     create: {
       code: "WTN-01",
-      name: "Wateen Main Kitchen & Dine-In",
+      name: "Wateen Restaurant",
       currency: "QAR",
       taxRate: 0,
-      address: "Al Sadd Street, Building 42, Doha, Qatar",
-      phone: "+974 4412 8890",
+      address: "Furoosiya Street, Muaither\nDoha - Qatar",
+      phone: "66614470",
       active: true,
     },
   });
 
-  // 2. Staff Users
+  // 2. Staff Users (with individual User IDs)
   const usersData = [
     {
       email: "admin@wateen.qa",
+      userCode: "ADM-001",
       name: "Wateen Admin",
       role: StaffRole.ADMIN,
       pass: "admin123",
     },
     {
       email: "manager@wateen.qa",
+      userCode: "MGR-001",
       name: "Tariq Al-Mansoor",
       role: StaffRole.MANAGER,
       pass: "manager123",
     },
     {
       email: "cashier@wateen.qa",
+      userCode: "CSH-001",
       name: "Sara Cashier",
       role: StaffRole.CASHIER,
       pass: "cashier123",
     },
     {
+      email: "cashier2@wateen.qa",
+      userCode: "CSH-002",
+      name: "Nabil Cashier",
+      role: StaffRole.CASHIER,
+      pass: "cashier123",
+    },
+    {
       email: "accountant@wateen.qa",
+      userCode: "ACC-001",
       name: "Khalid Accountant",
       role: StaffRole.ACCOUNTANT,
       pass: "accountant123",
@@ -62,9 +76,16 @@ async function main() {
     const passwordHash = await bcrypt.hash(u.pass, 10);
     await prisma.user.upsert({
       where: { email: u.email },
-      update: { name: u.name, role: u.role, branchId: branch.id, active: true },
+      update: {
+        name: u.name,
+        userCode: u.userCode,
+        role: u.role,
+        branchId: branch.id,
+        active: true,
+      },
       create: {
         email: u.email,
+        userCode: u.userCode,
         name: u.name,
         role: u.role,
         passwordHash,
@@ -74,7 +95,65 @@ async function main() {
     });
   }
 
-  // 3. Menu Categories & Subcategories
+  // Ensure at least one open shift session exists
+  const shiftCount = await prisma.shiftSession.count();
+  if (shiftCount === 0) {
+    await prisma.shiftSession.create({
+      data: {
+        shiftNumber: 1,
+        status: "OPEN",
+        openingCash: 0,
+        openedByUserCode: "ADM-001",
+        notes: "Initial Shift 1",
+        branchId: branch.id,
+      },
+    });
+  }
+
+  // Seed default staff payroll profiles if empty
+  const staffProfileCount = await prisma.staffProfile.count();
+  if (staffProfileCount === 0) {
+    await prisma.staffProfile.createMany({
+      data: [
+        {
+          name: "Rahim",
+          phone: "+974 5511 2201",
+          designation: "Senior Grill & Biryani Chef",
+          monthlySalary: 3200,
+          branchId: branch.id,
+        },
+        {
+          name: "Imran",
+          phone: "+974 5544 3310",
+          designation: "Delivery Driver",
+          monthlySalary: 2200,
+          branchId: branch.id,
+        },
+        {
+          name: "Nabil",
+          phone: "+974 5577 8892",
+          designation: "Delivery Driver",
+          monthlySalary: 2200,
+          branchId: branch.id,
+        },
+        {
+          name: "Sara Cashier",
+          phone: "+974 5590 1122",
+          designation: "Front Counter Cashier",
+          monthlySalary: 2600,
+          branchId: branch.id,
+        },
+      ],
+    });
+  }
+
+  // 3. Menu Categories & Subcategories (only if menu is completely empty)
+  const existingCatCount = await prisma.menuCategory.count();
+  const categoryMap: Record<string, string> = {};
+  const subcategoryMap: Record<string, string> = {};
+  const menuItemMap: Record<string, { id: string; name: string; price: number }> = {};
+
+  if (existingCatCount === 0) {
   const categoriesConfig = [
     {
       name: "Bread",
@@ -257,6 +336,7 @@ async function main() {
     });
     menuItemMap[item.sku] = { id: saved.id, name: saved.name, price: item.price };
   }
+  } // end if existingCatCount === 0
 
   // 5. Suppliers
   const existingSuppliers = await prisma.supplier.findMany();
@@ -484,7 +564,7 @@ async function main() {
   }
 
   const orderCount = await prisma.order.count();
-  if (orderCount === 0) {
+  if (orderCount === 0 && Object.keys(menuItemMap).length > 0) {
     const sampleOrders = [
       {
         orderNumber: "WTN-1001",

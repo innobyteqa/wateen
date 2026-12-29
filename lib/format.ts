@@ -60,6 +60,13 @@ export const PURCHASE_CATEGORY_LABELS: Record<string, string> = {
   OTHER: "Other",
 };
 
+export const PURCHASE_EXPENSE_TYPE_LABELS: Record<string, string> = {
+  DAILY_PURCHASE: "Daily Purchase",
+  EXTRA_EXPENSE: "Extra Expense",
+  MONTHLY_EXPENSE: "Monthly Expense",
+  SALARY: "Salary",
+};
+
 export const EXPENSE_CATEGORY_LABELS: Record<string, string> = {
   RENT: "Rent",
   UTILITIES: "Utilities",
@@ -74,13 +81,15 @@ export const EXPENSE_CATEGORY_LABELS: Record<string, string> = {
 export const PAYMENT_METHOD_LABELS: Record<string, string> = {
   CASH: "Cash",
   CARD: "Card",
+  FAWRAN: "Fawran",
+  KEETA: "Keeta",
   BANK_TRANSFER: "Bank Transfer",
   ONLINE: "Online",
   SPLIT: "Split (Cash + Card)",
 };
 
 export const ORDER_TYPE_LABELS: Record<string, string> = {
-  DINE_IN: "Dine-In",
+  DINE_IN: "Dining",
   TAKEAWAY: "Takeaway",
   DELIVERY: "Delivery",
 };
@@ -103,4 +112,25 @@ export const STAFF_ROLE_LABELS: Record<string, string> = {
   MANAGER: "Manager",
   CASHIER: "Cashier",
   ACCOUNTANT: "Accountant",
+};
+
+export const DAYPART_LABELS: Record<string, string> = {
+  BREAKFAST: "Breakfast",
+  LUNCH: "Lunch",
+  EVENING_TEA: "Evening Tea",
+  DINNER: "Dinner",
+};
+
+export const SALARY_TYPE_LABELS: Record<string, string> = {
+  NORMAL_SALARY: "Normal Salary",
+  ADVANCE: "Advance",
+  LOAN: "Loan",
+};
+
+export const OTHER_INCOME_SOURCE_LABELS: Record<string, string> = {
+  LOAN_REPAYMENT: "Loan Recovery / Repayment",
+  SCRAP_SALE: "Scrap / Carton Sale",
+  CATERING: "Catering Advance",
+  REBATE: "Vendor Rebate",
+  MISC: "Other / Misc",
 };

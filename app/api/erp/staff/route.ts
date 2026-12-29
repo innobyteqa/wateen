@@ -4,8 +4,10 @@ import bcrypt from "bcryptjs";
 import { StaffRole } from "@prisma/client";
 import prisma from "@/lib/db/prisma";
 import { getActiveBranch, requireApiSession } from "@/lib/auth";
+import { recordAuditLog } from "@/lib/audit";
 
 const createStaffSchema = z.object({
+  userCode: z.string().min(2).max(20).optional(),
   name: z.string().min(1).max(100),
   email: z.string().email(),
   password: z.string().min(6),
@@ -21,6 +23,7 @@ export async function GET() {
     orderBy: [{ role: "asc" }, { name: "asc" }],
     select: {
       id: true,
+      userCode: true,
       email: true,
       name: true,
       role: true,
@@ -57,11 +60,26 @@ export async function POST(req: NextRequest) {
       );
     }
 
+    const count = await prisma.user.count();
+    const prefix = parsed.data.role === "CASHIER" ? "CSH" : parsed.data.role.slice(0, 3);
+    const userCode =
+      parsed.data.userCode?.trim().toUpperCase() ||
+      `${prefix}-${String(count + 1).padStart(3, "0")}`;
+
+    const dupCode = await prisma.user.findUnique({ where: { userCode } });
+    if (dupCode) {
+      return NextResponse.json(
+        { error: `User ID "${userCode}" is already taken.` },
+        { status: 409 }
+      );
+    }
+
     const branch = await getActiveBranch(session.branchId);
     const passwordHash = await bcrypt.hash(parsed.data.password, 10);
 
     const created = await prisma.user.create({
       data: {
+        userCode,
         name: parsed.data.name.trim(),
         email,
         passwordHash,
@@ -71,6 +89,7 @@ export async function POST(req: NextRequest) {
       },
       select: {
         id: true,
+        userCode: true,
         email: true,
         name: true,
         role: true,
@@ -79,6 +98,14 @@ export async function POST(req: NextRequest) {
         createdAt: true,
         branch: { select: { name: true, code: true } },
       },
+    });
+
+    await recordAuditLog({
+      session,
+      action: "CREATE",
+      entityType: "USER",
+      entityId: created.id,
+      summary: `Created staff account ${created.name} (${created.userCode}, ${created.role})`,
     });
 
     return NextResponse.json({ staff: created }, { status: 201 });

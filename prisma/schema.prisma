@@ -30,6 +30,8 @@ enum OrderStatus {
 enum PaymentMethod {
   CASH
   CARD
+  FAWRAN
+  KEETA
   BANK_TRANSFER
   ONLINE
   SPLIT
@@ -50,6 +52,13 @@ enum PurchaseCategory {
   OTHER
 }
 
+enum PurchaseExpenseType {
+  DAILY_PURCHASE
+  EXTRA_EXPENSE
+  MONTHLY_EXPENSE
+  SALARY
+}
+
 enum ExpenseCategory {
   RENT
   UTILITIES
@@ -67,25 +76,74 @@ enum PaymentStatus {
   PARTIAL
 }
 
+enum DaypartSection {
+  BREAKFAST
+  LUNCH
+  EVENING_TEA
+  DINNER
+}
+
+enum SalaryType {
+  NORMAL_SALARY
+  ADVANCE
+  LOAN
+}
+
+enum OtherIncomeSource {
+  LOAN_REPAYMENT
+  SCRAP_SALE
+  CATERING
+  REBATE
+  MISC
+}
+
+enum PlatformChannel {
+  CARD
+  KEETA
+}
+
+enum ShiftStatus {
+  OPEN
+  CLOSED
+}
+
 model Branch {
-  id           String         @id @default(cuid())
-  code         String         @unique
-  name         String
-  currency     String         @default("QAR")
-  taxRate      Decimal        @default(0) @db.Decimal(5, 2)
-  address      String?
-  phone        String?
-  active       Boolean        @default(true)
-  createdAt    DateTime       @default(now())
-  updatedAt    DateTime       @updatedAt
-  users        User[]
-  orders       Order[]
-  purchases    PurchaseBill[]
-  expenses     Expense[]
+  id                  String               @id @default(cuid())
+  code                String               @unique
+  name                String
+  currency            String               @default("QAR")
+  taxRate             Decimal              @default(0) @db.Decimal(5, 2)
+  address             String?
+  phone               String?
+  active              Boolean              @default(true)
+  breakfastStart      String               @default("05:00")
+  breakfastEnd        String               @default("11:30")
+  lunchStart          String               @default("11:30")
+  lunchEnd            String               @default("15:30")
+  eveningTeaStart     String               @default("15:30")
+  eveningTeaEnd       String               @default("19:00")
+  dinnerStart         String               @default("19:00")
+  dinnerEnd           String               @default("05:00")
+  activeShiftNumber   Int                  @default(1)
+  lastSettledAt       DateTime?
+  createdAt           DateTime             @default(now())
+  updatedAt           DateTime             @updatedAt
+  users               User[]
+  orders              Order[]
+  purchases           PurchaseBill[]
+  expenses            Expense[]
+  otherIncomes        OtherIncome[]
+  staffProfiles       StaffProfile[]
+  staffPayouts        StaffPayout[]
+  loanRepayments      LoanRepayment[]
+  platformSettlements PlatformSettlement[]
+  shiftSessions       ShiftSession[]
+  settlementPeriods   SettlementPeriod[]
 }
 
 model User {
   id           String    @id @default(cuid())
+  userCode     String?   @unique
   email        String    @unique
   passwordHash String
   name         String
@@ -160,25 +218,30 @@ model Supplier {
 }
 
 model PurchaseBill {
-  id            String             @id @default(cuid())
-  billNumber    String
-  billDate      DateTime           @default(now())
-  category      PurchaseCategory   @default(VEGETABLES)
-  supplierId    String?
-  supplier      Supplier?          @relation(fields: [supplierId], references: [id], onDelete: SetNull)
-  supplierName  String?
-  branchId      String?
-  branch        Branch?            @relation(fields: [branchId], references: [id], onDelete: SetNull)
-  subtotal      Decimal            @db.Decimal(12, 2)
-  taxAmount     Decimal            @default(0) @db.Decimal(12, 2)
-  totalAmount   Decimal            @db.Decimal(12, 2)
-  paymentStatus PaymentStatus      @default(PAID)
-  paymentMethod PaymentMethod      @default(CASH)
-  receiptUrl    String?
-  notes         String?
-  items         PurchaseBillItem[]
-  createdAt     DateTime           @default(now())
-  updatedAt     DateTime           @updatedAt
+  id                String              @id @default(cuid())
+  billNumber        String
+  billDate          DateTime            @default(now())
+  expenseType       PurchaseExpenseType @default(DAILY_PURCHASE)
+  category          PurchaseCategory    @default(VEGETABLES)
+  supplierId        String?
+  supplier          Supplier?           @relation(fields: [supplierId], references: [id], onDelete: SetNull)
+  supplierName      String?
+  branchId          String?
+  branch            Branch?             @relation(fields: [branchId], references: [id], onDelete: SetNull)
+  subtotal          Decimal             @db.Decimal(12, 2)
+  taxAmount         Decimal             @default(0) @db.Decimal(12, 2)
+  totalAmount       Decimal             @db.Decimal(12, 2)
+  paymentStatus     PaymentStatus       @default(PAID)
+  paymentMethod     PaymentMethod       @default(CASH)
+  receiptUrl        String?
+  notes             String?
+  createdById       String?
+  createdByUserCode String?
+  shiftNumber       Int                 @default(1)
+  items             PurchaseBillItem[]
+  images            PurchaseBillImage[]
+  createdAt         DateTime            @default(now())
+  updatedAt         DateTime            @updatedAt
 }
 
 model PurchaseBillItem {
@@ -192,44 +255,66 @@ model PurchaseBillItem {
   totalPrice     Decimal      @db.Decimal(12, 2)
 }
 
+model PurchaseBillImage {
+  id             String       @id @default(cuid())
+  purchaseBillId String
+  purchaseBill   PurchaseBill @relation(fields: [purchaseBillId], references: [id], onDelete: Cascade)
+  pageOrder      Int          @default(1)
+  fileName       String
+  mimeType       String       @default("image/jpeg")
+  sizeBytes      Int          @default(0)
+  imageData      String
+  createdAt      DateTime     @default(now())
+}
+
 model Expense {
-  id            String          @id @default(cuid())
-  title         String
-  category      ExpenseCategory @default(MISC)
-  amount        Decimal         @db.Decimal(12, 2)
-  expenseDate   DateTime        @default(now())
-  paymentMethod PaymentMethod   @default(CASH)
-  referenceNo   String?
-  notes         String?
-  branchId      String?
-  branch        Branch?         @relation(fields: [branchId], references: [id], onDelete: SetNull)
-  createdAt     DateTime        @default(now())
-  updatedAt     DateTime        @updatedAt
+  id                String          @id @default(cuid())
+  title             String
+  category          ExpenseCategory @default(MISC)
+  amount            Decimal         @db.Decimal(12, 2)
+  expenseDate       DateTime        @default(now())
+  paymentMethod     PaymentMethod   @default(CASH)
+  referenceNo       String?
+  notes             String?
+  branchId          String?
+  branch            Branch?         @relation(fields: [branchId], references: [id], onDelete: SetNull)
+  createdById       String?
+  createdByUserCode String?
+  shiftNumber       Int             @default(1)
+  createdAt         DateTime        @default(now())
+  updatedAt         DateTime        @updatedAt
 }
 
 model Order {
-  id            String        @id @default(cuid())
-  orderNumber   String        @unique
-  orderType     OrderType     @default(DINE_IN)
-  tableNumber   String?
-  customerName  String?
-  customerPhone String?
-  status        OrderStatus   @default(COMPLETED)
-  paymentMethod PaymentMethod @default(CASH)
-  subtotal      Decimal       @db.Decimal(12, 2)
-  discount      Decimal       @default(0) @db.Decimal(12, 2)
-  tax           Decimal       @default(0) @db.Decimal(12, 2)
-  total         Decimal       @db.Decimal(12, 2)
-  cashTendered  Decimal       @default(0) @db.Decimal(12, 2)
-  changeAmount  Decimal       @default(0) @db.Decimal(12, 2)
-  cashAmount    Decimal       @default(0) @db.Decimal(12, 2)
-  cardAmount    Decimal       @default(0) @db.Decimal(12, 2)
-  notes         String?
-  branchId      String?
-  branch        Branch?       @relation(fields: [branchId], references: [id], onDelete: SetNull)
-  items         OrderItem[]
-  createdAt     DateTime      @default(now())
-  updatedAt     DateTime      @updatedAt
+  id                String         @id @default(cuid())
+  orderNumber       String         @unique
+  orderType         OrderType      @default(DINE_IN)
+  tableNumber       String?
+  customerName      String?
+  customerPhone     String?
+  deliveryLocation  String?
+  driverName        String?
+  status            OrderStatus    @default(COMPLETED)
+  paymentMethod     PaymentMethod  @default(CASH)
+  daypart           DaypartSection @default(LUNCH)
+  shiftNumber       Int            @default(1)
+  subtotal          Decimal        @db.Decimal(12, 2)
+  discount          Decimal        @default(0) @db.Decimal(12, 2)
+  tax               Decimal        @default(0) @db.Decimal(12, 2)
+  deliveryCharge    Decimal        @default(0) @db.Decimal(12, 2)
+  total             Decimal        @db.Decimal(12, 2)
+  cashTendered      Decimal        @default(0) @db.Decimal(12, 2)
+  changeAmount      Decimal        @default(0) @db.Decimal(12, 2)
+  cashAmount        Decimal        @default(0) @db.Decimal(12, 2)
+  cardAmount        Decimal        @default(0) @db.Decimal(12, 2)
+  notes             String?
+  branchId          String?
+  branch            Branch?        @relation(fields: [branchId], references: [id], onDelete: SetNull)
+  createdById       String?
+  createdByUserCode String?
+  items             OrderItem[]
+  createdAt         DateTime       @default(now())
+  updatedAt         DateTime       @updatedAt
 }
 
 model OrderItem {
@@ -242,4 +327,146 @@ model OrderItem {
   quantity   Int
   unitPrice  Decimal   @db.Decimal(10, 2)
   total      Decimal   @db.Decimal(12, 2)
+}
+
+model OtherIncome {
+  id                String            @id @default(cuid())
+  title             String
+  source            OtherIncomeSource @default(MISC)
+  amount            Decimal           @db.Decimal(12, 2)
+  incomeDate        DateTime          @default(now())
+  paymentMethod     PaymentMethod     @default(CASH)
+  referenceNo       String?
+  notes             String?
+  branchId          String?
+  branch            Branch?           @relation(fields: [branchId], references: [id], onDelete: SetNull)
+  createdById       String?
+  createdByUserCode String?
+  shiftNumber       Int               @default(1)
+  loanRepayment     LoanRepayment?
+  createdAt         DateTime          @default(now())
+  updatedAt         DateTime          @updatedAt
+}
+
+model StaffProfile {
+  id            String          @id @default(cuid())
+  name          String
+  phone         String?
+  designation   String?
+  monthlySalary Decimal         @default(0) @db.Decimal(12, 2)
+  active        Boolean         @default(true)
+  branchId      String?
+  branch        Branch?         @relation(fields: [branchId], references: [id], onDelete: SetNull)
+  payouts       StaffPayout[]
+  repayments    LoanRepayment[]
+  createdAt     DateTime        @default(now())
+  updatedAt     DateTime        @updatedAt
+}
+
+model StaffPayout {
+  id                String       @id @default(cuid())
+  staffId           String
+  staff             StaffProfile @relation(fields: [staffId], references: [id], onDelete: Cascade)
+  staffName         String
+  salaryType        SalaryType   @default(NORMAL_SALARY)
+  amount            Decimal      @db.Decimal(12, 2)
+  payoutDate        DateTime     @default(now())
+  paymentMethod     PaymentMethod @default(CASH)
+  notes             String?
+  branchId          String?
+  branch            Branch?      @relation(fields: [branchId], references: [id], onDelete: SetNull)
+  createdById       String?
+  createdByUserCode String?
+  shiftNumber       Int          @default(1)
+  createdAt         DateTime     @default(now())
+  updatedAt         DateTime     @updatedAt
+}
+
+model LoanRepayment {
+  id                String        @id @default(cuid())
+  staffId           String
+  staff             StaffProfile  @relation(fields: [staffId], references: [id], onDelete: Cascade)
+  amount            Decimal       @db.Decimal(12, 2)
+  repaymentDate     DateTime      @default(now())
+  paymentMethod     PaymentMethod @default(CASH)
+  notes             String?
+  otherIncomeId     String?       @unique
+  otherIncome       OtherIncome?  @relation(fields: [otherIncomeId], references: [id], onDelete: SetNull)
+  branchId          String?
+  branch            Branch?       @relation(fields: [branchId], references: [id], onDelete: SetNull)
+  createdById       String?
+  createdByUserCode String?
+  shiftNumber       Int           @default(1)
+  createdAt         DateTime      @default(now())
+  updatedAt         DateTime      @updatedAt
+}
+
+model PlatformSettlement {
+  id                String          @id @default(cuid())
+  settlementDate    DateTime        @default(now())
+  channel           PlatformChannel
+  grossSales        Decimal         @db.Decimal(12, 2)
+  settledAmount     Decimal         @db.Decimal(12, 2)
+  deductionAmount   Decimal         @db.Decimal(12, 2)
+  deductionPct      Decimal         @default(0) @db.Decimal(5, 2)
+  notes             String?
+  branchId          String?
+  branch            Branch?         @relation(fields: [branchId], references: [id], onDelete: SetNull)
+  createdById       String?
+  createdByUserCode String?
+  shiftNumber       Int             @default(1)
+  createdAt         DateTime        @default(now())
+  updatedAt         DateTime        @updatedAt
+}
+
+model ShiftSession {
+  id               String      @id @default(cuid())
+  shiftNumber      Int         @default(1)
+  status           ShiftStatus @default(OPEN)
+  openingCash      Decimal     @default(0) @db.Decimal(12, 2)
+  closingCash      Decimal?    @db.Decimal(12, 2)
+  openedAt         DateTime    @default(now())
+  closedAt         DateTime?
+  openedById       String?
+  openedByUserCode String?
+  closedById       String?
+  closedByUserCode String?
+  notes            String?
+  branchId         String?
+  branch           Branch?     @relation(fields: [branchId], references: [id], onDelete: SetNull)
+}
+
+model SettlementPeriod {
+  id                String   @id @default(cuid())
+  settledAt         DateTime @default(now())
+  settledById       String?
+  settledByUserCode String?
+  periodStart       DateTime
+  periodEnd         DateTime
+  cashBalance       Decimal  @db.Decimal(12, 2)
+  cardBalance       Decimal  @db.Decimal(12, 2)
+  fawranBalance     Decimal  @db.Decimal(12, 2)
+  keetaBalance      Decimal  @db.Decimal(12, 2)
+  otherIncomeTotal  Decimal  @default(0) @db.Decimal(12, 2)
+  cashOutflowTotal  Decimal  @default(0) @db.Decimal(12, 2)
+  notes             String?
+  branchId          String?
+  branch            Branch?  @relation(fields: [branchId], references: [id], onDelete: SetNull)
+}
+
+model AuditLog {
+  id            String   @id @default(cuid())
+  userId        String?
+  userCode      String?
+  userName      String
+  userRole      String
+  shiftNumber   Int      @default(1)
+  action        String
+  entityType    String
+  entityId      String?
+  summary       String
+  amount        Decimal? @db.Decimal(12, 2)
+  paymentMethod String?
+  details       String?
+  createdAt     DateTime @default(now())
 }

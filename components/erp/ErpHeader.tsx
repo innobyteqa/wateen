@@ -11,6 +11,7 @@ import {
   LogOut,
   Menu,
   X,
+  Clock,
 } from "lucide-react";
 import { ErpSidebar } from "./ErpSidebar";
 
@@ -20,14 +21,18 @@ interface ErpHeaderProps {
   currency?: string;
   userName?: string;
   userRole?: string;
+  userCode?: string;
+  activeShiftNumber?: number;
 }
 
 export function ErpHeader({
-  branchName = "Wateen Main Kitchen & Dine-In",
+  branchName = "Wateen Restaurant",
   branchCode = "WTN-01",
   currency = "QAR",
   userName = "Wateen Admin",
   userRole = "MANAGER",
+  userCode = "ADM-001",
+  activeShiftNumber = 1,
 }: ErpHeaderProps) {
   const router = useRouter();
   const [isOnline, setIsOnline] = useState(true);
@@ -63,7 +68,6 @@ export function ErpHeader({
   return (
     <>
       <header className="h-16 bg-[#181818] border-b border-[#2a2a2a] text-white px-4 md:px-6 flex items-center justify-between sticky top-0 z-40 shadow-md print:hidden">
-        {/* Left: Mobile Menu + Restaurant Branch Context */}
         <div className="flex items-center gap-3 min-w-0">
           <button
             type="button"
@@ -86,13 +90,21 @@ export function ErpHeader({
                 </span>
               </div>
               <span className="text-[10px] text-neutral-400 block truncate">
-                Restaurant Operations • Currency ({currency})
+                Operations • Currency ({currency})
               </span>
             </div>
           </div>
 
-          {/* Live Sync Status Indicator */}
-          <div className="hidden sm:flex items-center gap-1.5 px-2.5 py-1 rounded-[5px] bg-[#222222] border border-[#303030] text-[10px] font-semibold">
+          <Link
+            href="/erp/shifts"
+            className="hidden sm:flex items-center gap-1.5 px-2.5 py-1 rounded-[5px] bg-[#222222] hover:bg-[#2a2a2a] border border-[#303030] text-[10px] font-mono font-bold text-[#faedcd]"
+            title="Switch Shift or Check Balances"
+          >
+            <Clock size={12} />
+            <span>Shift {activeShiftNumber}</span>
+          </Link>
+
+          <div className="hidden lg:flex items-center gap-1.5 px-2.5 py-1 rounded-[5px] bg-[#222222] border border-[#303030] text-[10px] font-semibold">
             {isOnline ? (
               <>
                 <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse" />
@@ -107,7 +119,6 @@ export function ErpHeader({
           </div>
         </div>
 
-        {/* Right: Quick Actions & Staff Identity */}
         <div className="flex items-center gap-2.5">
           <Link
             href="/erp/purchases"
@@ -129,14 +140,13 @@ export function ErpHeader({
           </Link>
 
           <Link
-            href="/erp/reports"
+            href="/erp/reports/monthly-summary"
             className="p-2 rounded-[5px] bg-[#242424] hover:bg-[#2c2c2c] border border-[#333333] text-neutral-300 hover:text-white transition-colors"
-            title="Profit & Loss Reports"
+            title="Monthly Summary Sheet"
           >
             <Receipt size={16} />
           </Link>
 
-          {/* Staff Identity */}
           <div className="flex items-center gap-2 pl-2 border-l border-[#303030]">
             <div className="w-7 h-7 rounded-full bg-[#faedcd] text-[#1c1c1c] flex items-center justify-center font-extrabold text-xs">
               {userName.slice(0, 1).toUpperCase()}
@@ -146,7 +156,7 @@ export function ErpHeader({
                 {userName}
               </span>
               <span className="text-[9px] font-mono font-bold text-[#faedcd] uppercase tracking-wider block">
-                {userRole}
+                {userCode} • {userRole}
               </span>
             </div>
             <button
@@ -161,7 +171,6 @@ export function ErpHeader({
         </div>
       </header>
 
-      {/* Mobile Drawer */}
       {mobileMenuOpen && (
         <div className="fixed inset-0 z-50 md:hidden flex print:hidden">
           <div

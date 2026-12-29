@@ -4,8 +4,10 @@ import bcrypt from "bcryptjs";
 import { StaffRole } from "@prisma/client";
 import prisma from "@/lib/db/prisma";
 import { requireApiSession } from "@/lib/auth";
+import { recordAuditLog } from "@/lib/audit";
 
 const updateSchema = z.object({
+  userCode: z.string().min(2).max(20).optional(),
   name: z.string().min(1).max(100).optional(),
   role: z.nativeEnum(StaffRole).optional(),
   active: z.boolean().optional(),
@@ -16,8 +18,8 @@ export async function PATCH(
   req: NextRequest,
   { params }: { params: Promise<{ id: string }> }
 ) {
-  const { errorResponse } = await requireApiSession();
-  if (errorResponse) return errorResponse;
+  const { session, errorResponse } = await requireApiSession();
+  if (errorResponse || !session) return errorResponse!;
 
   const { id } = await params;
   try {
@@ -31,6 +33,9 @@ export async function PATCH(
     }
 
     const data: Record<string, unknown> = {};
+    if (parsed.data.userCode !== undefined) {
+      data.userCode = parsed.data.userCode.trim().toUpperCase();
+    }
     if (parsed.data.name !== undefined) data.name = parsed.data.name.trim();
     if (parsed.data.role !== undefined) data.role = parsed.data.role;
     if (parsed.data.active !== undefined) data.active = parsed.data.active;
@@ -43,6 +48,7 @@ export async function PATCH(
       data,
       select: {
         id: true,
+        userCode: true,
         email: true,
         name: true,
         role: true,
@@ -51,6 +57,14 @@ export async function PATCH(
         createdAt: true,
         branch: { select: { name: true, code: true } },
       },
+    });
+
+    await recordAuditLog({
+      session,
+      action: "UPDATE",
+      entityType: "USER",
+      entityId: updated.id,
+      summary: `Updated staff account ${updated.name} (${updated.userCode})`,
     });
 
     return NextResponse.json({ staff: updated });
@@ -76,7 +90,17 @@ export async function DELETE(
   }
 
   try {
+    const existing = await prisma.user.findUnique({ where: { id } });
     await prisma.user.delete({ where: { id } });
+
+    await recordAuditLog({
+      session,
+      action: "DELETE",
+      entityType: "USER",
+      entityId: id,
+      summary: `Deleted staff account ${existing?.name || id} (${existing?.userCode || ""})`,
+    });
+
     return NextResponse.json({ ok: true });
   } catch (err) {
     console.error("Delete staff error:", err);

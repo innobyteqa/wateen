@@ -3,6 +3,7 @@ import { z } from "zod";
 import { ExpenseCategory, PaymentMethod } from "@prisma/client";
 import prisma from "@/lib/db/prisma";
 import { getActiveBranch, requireApiSession } from "@/lib/auth";
+import { recordAuditLog } from "@/lib/audit";
 
 const expenseSchema = z.object({
   title: z.string().min(1).max(140),
@@ -65,6 +66,7 @@ export async function POST(req: NextRequest) {
     }
 
     const branch = await getActiveBranch(session.branchId);
+    const shiftNumber = branch?.activeShiftNumber ?? 1;
     const created = await prisma.expense.create({
       data: {
         title: parsed.data.title.trim(),
@@ -77,7 +79,21 @@ export async function POST(req: NextRequest) {
         referenceNo: parsed.data.referenceNo?.trim() || null,
         notes: parsed.data.notes?.trim() || null,
         branchId: branch?.id ?? null,
+        createdById: session.userId,
+        createdByUserCode: session.userCode,
+        shiftNumber,
       },
+    });
+
+    await recordAuditLog({
+      session,
+      shiftNumber,
+      action: "CREATE",
+      entityType: "EXPENSE",
+      entityId: created.id,
+      summary: `Recorded expense "${created.title}" (${created.category})`,
+      amount: Number(created.amount),
+      paymentMethod: created.paymentMethod,
     });
 
     return NextResponse.json(

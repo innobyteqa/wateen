@@ -3,9 +3,11 @@ import bcrypt from "bcryptjs";
 import { z } from "zod";
 import prisma from "@/lib/db/prisma";
 import { SESSION_COOKIE_NAME, signSessionToken } from "@/lib/auth";
+import { recordAuditLog } from "@/lib/audit";
 
 const loginSchema = z.object({
-  email: z.string().email(),
+  identifier: z.string().min(1).optional(),
+  email: z.string().min(1).optional(),
   password: z.string().min(1),
 });
 
@@ -15,20 +17,32 @@ export async function POST(req: NextRequest) {
     const parsed = loginSchema.safeParse(body);
     if (!parsed.success) {
       return NextResponse.json(
-        { error: "Please enter a valid email and password." },
+        { error: "Please enter your email or User ID and password." },
         { status: 400 }
       );
     }
 
-    const email = parsed.data.email.trim().toLowerCase();
-    const user = await prisma.user.findUnique({
-      where: { email },
+    const rawId = (parsed.data.identifier || parsed.data.email || "").trim();
+    if (!rawId) {
+      return NextResponse.json(
+        { error: "Email or User ID is required." },
+        { status: 400 }
+      );
+    }
+
+    const user = await prisma.user.findFirst({
+      where: {
+        OR: [
+          { email: rawId.toLowerCase() },
+          { userCode: rawId.toUpperCase() },
+        ],
+      },
       include: { branch: true },
     });
 
     if (!user || !user.active) {
       return NextResponse.json(
-        { error: "Invalid email or password." },
+        { error: "Invalid credentials." },
         { status: 401 }
       );
     }
@@ -36,22 +50,37 @@ export async function POST(req: NextRequest) {
     const valid = await bcrypt.compare(parsed.data.password, user.passwordHash);
     if (!valid) {
       return NextResponse.json(
-        { error: "Invalid email or password." },
+        { error: "Invalid credentials." },
         { status: 401 }
       );
     }
 
+    const userCode = user.userCode || `USR-${user.id.slice(-4).toUpperCase()}`;
+
     const token = await signSessionToken({
       userId: user.id,
+      userCode,
       email: user.email,
       name: user.name,
       role: user.role,
       branchId: user.branchId,
     });
 
+    await recordAuditLog({
+      userId: user.id,
+      userCode,
+      userName: user.name,
+      userRole: user.role,
+      action: "LOGIN",
+      entityType: "USER",
+      entityId: user.id,
+      summary: `Staff ${user.name} (${userCode}) signed in`,
+    });
+
     const response = NextResponse.json({
       user: {
         id: user.id,
+        userCode,
         email: user.email,
         name: user.name,
         role: user.role,

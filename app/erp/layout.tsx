@@ -25,11 +25,13 @@ export default async function ErpLayout({
   return (
     <div className="min-h-screen bg-[#101010] text-[#eaeaea] flex flex-col font-sans selection:bg-[#faedcd] selection:text-[#1c1c1c] print:block print:min-h-0 print:bg-white print:text-black">
       <ErpHeader
-        branchName={branch?.name ?? "Wateen Main Kitchen & Dine-In"}
+        branchName={branch?.name ?? "Wateen Restaurant"}
         branchCode={branch?.code ?? "WTN-01"}
         currency={branch?.currency ?? "QAR"}
         userName={session.name}
         userRole={session.role}
+        userCode={session.userCode}
+        activeShiftNumber={branch?.activeShiftNumber ?? 1}
       />
       <div className="flex-1 flex overflow-hidden print:block print:overflow-visible">
         <div className="hidden md:block print:hidden">

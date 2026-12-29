@@ -3,6 +3,7 @@ import { z } from "zod";
 import { OrderStatus } from "@prisma/client";
 import prisma from "@/lib/db/prisma";
 import { requireApiSession } from "@/lib/auth";
+import { recordAuditLog } from "@/lib/audit";
 
 const updateSchema = z.object({
   status: z.nativeEnum(OrderStatus).optional(),
@@ -31,6 +32,7 @@ export async function GET(
       subtotal: Number(order.subtotal),
       discount: Number(order.discount),
       tax: Number(order.tax),
+      deliveryCharge: Number(order.deliveryCharge),
       total: Number(order.total),
       cashTendered: Number(order.cashTendered),
       changeAmount: Number(order.changeAmount),
@@ -49,8 +51,8 @@ export async function PATCH(
   req: NextRequest,
   { params }: { params: Promise<{ id: string }> }
 ) {
-  const { errorResponse } = await requireApiSession();
-  if (errorResponse) return errorResponse;
+  const { session, errorResponse } = await requireApiSession();
+  if (errorResponse || !session) return errorResponse!;
 
   const { id } = await params;
   try {
@@ -71,12 +73,23 @@ export async function PATCH(
       include: { items: true },
     });
 
+    await recordAuditLog({
+      session,
+      action: "UPDATE",
+      entityType: "ORDER",
+      entityId: updated.id,
+      summary: `Updated order ${updated.orderNumber} status to ${updated.status}`,
+      amount: Number(updated.total),
+      paymentMethod: updated.paymentMethod,
+    });
+
     return NextResponse.json({
       order: {
         ...updated,
         subtotal: Number(updated.subtotal),
         discount: Number(updated.discount),
         tax: Number(updated.tax),
+        deliveryCharge: Number(updated.deliveryCharge),
         total: Number(updated.total),
         cashTendered: Number(updated.cashTendered),
         changeAmount: Number(updated.changeAmount),
@@ -99,12 +112,27 @@ export async function DELETE(
   _req: NextRequest,
   { params }: { params: Promise<{ id: string }> }
 ) {
-  const { errorResponse } = await requireApiSession();
-  if (errorResponse) return errorResponse;
+  const { session, errorResponse } = await requireApiSession();
+  if (errorResponse || !session) return errorResponse!;
 
   const { id } = await params;
   try {
+    const existing = await prisma.order.findUnique({ where: { id } });
+    if (!existing) {
+      return NextResponse.json({ error: "Order not found" }, { status: 404 });
+    }
     await prisma.order.delete({ where: { id } });
+
+    await recordAuditLog({
+      session,
+      action: "DELETE",
+      entityType: "ORDER",
+      entityId: id,
+      summary: `Deleted order ${existing.orderNumber}`,
+      amount: Number(existing.total),
+      paymentMethod: existing.paymentMethod,
+    });
+
     return NextResponse.json({ ok: true });
   } catch (err) {
     console.error("Delete order error:", err);

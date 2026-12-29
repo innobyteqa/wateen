@@ -3,6 +3,7 @@ import { z } from "zod";
 import { ExpenseCategory, PaymentMethod } from "@prisma/client";
 import prisma from "@/lib/db/prisma";
 import { requireApiSession } from "@/lib/auth";
+import { recordAuditLog } from "@/lib/audit";
 
 const updateSchema = z.object({
   title: z.string().min(1).max(140).optional(),
@@ -18,8 +19,8 @@ export async function PATCH(
   req: NextRequest,
   { params }: { params: Promise<{ id: string }> }
 ) {
-  const { errorResponse } = await requireApiSession();
-  if (errorResponse) return errorResponse;
+  const { session, errorResponse } = await requireApiSession();
+  if (errorResponse || !session) return errorResponse!;
 
   const { id } = await params;
   try {
@@ -47,6 +48,17 @@ export async function PATCH(
     }
 
     const updated = await prisma.expense.update({ where: { id }, data });
+
+    await recordAuditLog({
+      session,
+      action: "UPDATE",
+      entityType: "EXPENSE",
+      entityId: updated.id,
+      summary: `Updated expense "${updated.title}"`,
+      amount: Number(updated.amount),
+      paymentMethod: updated.paymentMethod,
+    });
+
     return NextResponse.json({
       expense: { ...updated, amount: Number(updated.amount) },
     });
@@ -60,12 +72,27 @@ export async function DELETE(
   _req: NextRequest,
   { params }: { params: Promise<{ id: string }> }
 ) {
-  const { errorResponse } = await requireApiSession();
-  if (errorResponse) return errorResponse;
+  const { session, errorResponse } = await requireApiSession();
+  if (errorResponse || !session) return errorResponse!;
 
   const { id } = await params;
   try {
+    const existing = await prisma.expense.findUnique({ where: { id } });
+    if (!existing) {
+      return NextResponse.json({ error: "Expense not found" }, { status: 404 });
+    }
     await prisma.expense.delete({ where: { id } });
+
+    await recordAuditLog({
+      session,
+      action: "DELETE",
+      entityType: "EXPENSE",
+      entityId: id,
+      summary: `Deleted expense "${existing.title}"`,
+      amount: Number(existing.amount),
+      paymentMethod: existing.paymentMethod,
+    });
+
     return NextResponse.json({ ok: true });
   } catch (err) {
     console.error("Delete expense error:", err);

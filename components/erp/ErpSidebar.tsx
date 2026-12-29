@@ -16,6 +16,12 @@ import {
   TrendingUp,
   ShieldCheck,
   Sliders,
+  Coins,
+  Users,
+  Landmark,
+  Clock,
+  FileSpreadsheet,
+  ClipboardList,
 } from "lucide-react";
 
 const navigationGroups = [
@@ -25,6 +31,7 @@ const navigationGroups = [
       { label: "Dashboard", href: "/erp", icon: LayoutDashboard },
       { label: "POS Billing", href: "/erp/pos", icon: ShoppingCart, badge: "F2" },
       { label: "Orders & Bills", href: "/erp/orders", icon: Receipt },
+      { label: "Shifts & Balances", href: "/erp/shifts", icon: Clock },
     ],
   },
   {
@@ -35,16 +42,20 @@ const navigationGroups = [
     ],
   },
   {
-    title: "Purchases & Expenses",
+    title: "Purchases, Income & Payroll",
     items: [
       { label: "Shop Purchases & Bills", href: "/erp/purchases", icon: Truck },
       { label: "Suppliers", href: "/erp/suppliers", icon: Building2 },
       { label: "Daily Expenses", href: "/erp/expenses", icon: Wallet },
+      { label: "Other Income", href: "/erp/other-income", icon: Coins },
+      { label: "Staff Payroll & Loans", href: "/erp/payroll", icon: Users },
+      { label: "Card & Keeta Deductions", href: "/erp/settlements", icon: Landmark },
     ],
   },
   {
     title: "Reports & Profit",
     items: [
+      { label: "Monthly Summary Sheet", href: "/erp/reports/monthly-summary", icon: FileSpreadsheet },
       { label: "Daily / Weekly / Monthly", href: "/erp/reports", icon: BarChart3 },
       { label: "Profit & Loss", href: "/erp/reports/profit-loss", icon: TrendingUp },
     ],
@@ -53,7 +64,8 @@ const navigationGroups = [
     title: "Administration",
     items: [
       { label: "Staff & Roles", href: "/erp/roles", icon: ShieldCheck },
-      { label: "Branch Settings", href: "/erp/settings", icon: Sliders },
+      { label: "Audit Log", href: "/erp/audit-logs", icon: ClipboardList },
+      { label: "Branch & Daypart Settings", href: "/erp/settings", icon: Sliders },
     ],
   },
 ];
@@ -64,7 +76,6 @@ export function ErpSidebar({ onNavigate }: { onNavigate?: () => void } = {}) {
   return (
     <aside className="w-60 bg-[#141414] text-white flex flex-col justify-between shrink-0 border-r border-[#222222] min-h-[calc(100vh-4rem)]">
       <div className="p-3 space-y-6">
-        {/* Brand Header */}
         <div className="px-3 pt-2 pb-2 border-b border-[#262626]">
           <Link href="/erp" onClick={onNavigate} className="block">
             <span className="font-black text-sm tracking-widest uppercase text-white">
@@ -76,7 +87,6 @@ export function ErpSidebar({ onNavigate }: { onNavigate?: () => void } = {}) {
           </Link>
         </div>
 
-        {/* Navigation Sections */}
         <div className="space-y-5">
           {navigationGroups.map((group) => (
             <div key={group.title}>
@@ -86,10 +96,11 @@ export function ErpSidebar({ onNavigate }: { onNavigate?: () => void } = {}) {
               <div className="space-y-0.5">
                 {group.items.map((item) => {
                   const Icon = item.icon;
-                  const isActive =
-                    item.href === "/erp"
-                      ? pathname === "/erp"
-                      : pathname === item.href || pathname.startsWith(item.href + "/");
+                  const isExactOnly =
+                    item.href === "/erp" || item.href === "/erp/reports";
+                  const isActive = isExactOnly
+                    ? pathname === item.href
+                    : pathname === item.href || pathname.startsWith(item.href + "/");
 
                   return (
                     <Link
@@ -129,10 +140,9 @@ export function ErpSidebar({ onNavigate }: { onNavigate?: () => void } = {}) {
         </div>
       </div>
 
-      {/* Bottom Footer */}
       <div className="p-3 border-t border-[#222222] bg-[#121212]">
         <div className="px-3 py-1.5 text-[10px] font-mono text-neutral-500">
-          Wateen ERP • v0.1 Starter
+          Wateen ERP • v1.0 Operations
         </div>
       </div>
     </aside>

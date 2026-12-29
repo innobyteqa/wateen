@@ -6,6 +6,7 @@ import { formatDate, STAFF_ROLE_LABELS } from "@/lib/format";
 
 interface StaffMember {
   id: string;
+  userCode: string | null;
   name: string;
   email: string;
   role: string;
@@ -22,6 +23,7 @@ export default function RolesPage() {
   const [saving, setSaving] = useState(false);
   const [error, setError] = useState("");
   const [form, setForm] = useState({
+    userCode: "",
     name: "",
     email: "",
     password: "",
@@ -46,6 +48,7 @@ export default function RolesPage() {
   function openNew() {
     setEditing(null);
     setForm({
+      userCode: "",
       name: "",
       email: "",
       password: "",
@@ -59,6 +62,7 @@ export default function RolesPage() {
   function openEdit(member: StaffMember) {
     setEditing(member);
     setForm({
+      userCode: member.userCode || "",
       name: member.name,
       email: member.email,
       password: "",
@@ -79,12 +83,16 @@ export default function RolesPage() {
         : "/api/erp/staff";
       const payload = editing
         ? {
+            userCode: form.userCode || undefined,
             name: form.name,
             role: form.role,
             active: form.active,
             ...(form.password ? { password: form.password } : {}),
           }
-        : form;
+        : {
+            ...form,
+            userCode: form.userCode || undefined,
+          };
 
       const res = await fetch(url, {
         method: editing ? "PATCH" : "POST",
@@ -121,10 +129,10 @@ export default function RolesPage() {
         <div>
           <h1 className="text-xl font-black text-white tracking-tight flex items-center gap-2">
             <ShieldCheck size={20} className="text-[#faedcd]" />
-            <span>Staff &amp; Roles</span>
+            <span>Staff, Cashiers &amp; User IDs</span>
           </h1>
           <p className="text-xs text-neutral-400 mt-0.5">
-            Manage restaurant staff logins, permissions (Admin, Manager, Cashier, Accountant), and active status.
+            Assign each cashier &amp; staff member an individual User ID (e.g. CSH-001, CSH-002) for audit logging and multi-cashier billing.
           </p>
         </div>
         <button
@@ -133,7 +141,7 @@ export default function RolesPage() {
           className="px-4 py-2 rounded-[6px] bg-[#faedcd] hover:bg-[#ebd59f] text-[#1c1c1c] font-black text-xs flex items-center gap-1.5 self-start sm:self-auto cursor-pointer"
         >
           <Plus size={14} />
-          <span>Add Staff Account</span>
+          <span>Add Staff / Cashier</span>
         </button>
       </div>
 
@@ -148,10 +156,10 @@ export default function RolesPage() {
           <table className="w-full text-left border-collapse">
             <thead>
               <tr className="bg-[#161616] border-b border-[#2a2a2a] text-[10px] font-mono uppercase tracking-wider text-neutral-400">
+                <th className="py-3 px-4">User ID</th>
                 <th className="py-3 px-4">Staff Member</th>
                 <th className="py-3 px-4">Email</th>
                 <th className="py-3 px-4">Role</th>
-                <th className="py-3 px-4">Branch</th>
                 <th className="py-3 px-4">Status</th>
                 <th className="py-3 px-4">Created</th>
                 <th className="py-3 px-4 text-right">Actions</th>
@@ -167,6 +175,9 @@ export default function RolesPage() {
               ) : (
                 staff.map((m) => (
                   <tr key={m.id} className="hover:bg-[#222222]/60">
+                    <td className="py-3 px-4 font-mono font-bold text-[#faedcd]">
+                      {m.userCode || "—"}
+                    </td>
                     <td className="py-3 px-4 font-bold text-white">{m.name}</td>
                     <td className="py-3 px-4 font-mono text-neutral-300">
                       {m.email}
@@ -175,9 +186,6 @@ export default function RolesPage() {
                       <span className="px-2 py-0.5 rounded bg-[#faedcd]/10 border border-[#faedcd]/25 text-[#faedcd] font-mono text-[10px] font-bold">
                         {STAFF_ROLE_LABELS[m.role] || m.role}
                       </span>
-                    </td>
-                    <td className="py-3 px-4 text-neutral-400">
-                      {m.branch?.code || "WTN-01"}
                     </td>
                     <td className="py-3 px-4">
                       <span
@@ -224,7 +232,7 @@ export default function RolesPage() {
           <div className="w-full max-w-md bg-[#202020] border border-[#333333] rounded-[10px] shadow-2xl overflow-hidden">
             <div className="px-5 py-3.5 border-b border-[#2e2e2e] flex items-center justify-between">
               <h3 className="text-sm font-black text-white">
-                {editing ? "Edit Staff Account" : "New Staff Account"}
+                {editing ? "Edit Staff / Cashier" : "New Staff / Cashier"}
               </h3>
               <button
                 type="button"
@@ -242,17 +250,33 @@ export default function RolesPage() {
                 </div>
               )}
 
-              <div>
-                <label className="text-[11px] font-bold uppercase tracking-wider text-neutral-400 block mb-1">
-                  Full Name *
-                </label>
-                <input
-                  type="text"
-                  required
-                  value={form.name}
-                  onChange={(e) => setForm({ ...form, name: e.target.value })}
-                  className="w-full px-3 py-2 rounded-[6px] bg-[#141414] border border-[#303030] text-xs text-white"
-                />
+              <div className="grid grid-cols-3 gap-3">
+                <div>
+                  <label className="text-[11px] font-bold uppercase tracking-wider text-neutral-400 block mb-1">
+                    User ID
+                  </label>
+                  <input
+                    type="text"
+                    value={form.userCode}
+                    onChange={(e) =>
+                      setForm({ ...form, userCode: e.target.value.toUpperCase() })
+                    }
+                    placeholder="CSH-003"
+                    className="w-full px-3 py-2 rounded-[6px] bg-[#141414] border border-[#303030] text-xs font-mono text-[#faedcd]"
+                  />
+                </div>
+                <div className="col-span-2">
+                  <label className="text-[11px] font-bold uppercase tracking-wider text-neutral-400 block mb-1">
+                    Full Name *
+                  </label>
+                  <input
+                    type="text"
+                    required
+                    value={form.name}
+                    onChange={(e) => setForm({ ...form, name: e.target.value })}
+                    className="w-full px-3 py-2 rounded-[6px] bg-[#141414] border border-[#303030] text-xs text-white"
+                  />
+                </div>
               </div>
 
               {!editing && (

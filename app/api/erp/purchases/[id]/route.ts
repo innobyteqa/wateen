@@ -1,8 +1,14 @@
 import { NextRequest, NextResponse } from "next/server";
 import { z } from "zod";
-import { PaymentMethod, PaymentStatus, PurchaseCategory } from "@prisma/client";
+import {
+  PaymentMethod,
+  PaymentStatus,
+  PurchaseCategory,
+  PurchaseExpenseType,
+} from "@prisma/client";
 import prisma from "@/lib/db/prisma";
 import { requireApiSession } from "@/lib/auth";
+import { recordAuditLog } from "@/lib/audit";
 
 const purchaseItemSchema = z.object({
   itemName: z.string().min(1),
@@ -11,9 +17,18 @@ const purchaseItemSchema = z.object({
   unitPrice: z.coerce.number().min(0),
 });
 
+const purchaseImageSchema = z.object({
+  pageOrder: z.coerce.number().int().positive().default(1),
+  fileName: z.string().min(1),
+  mimeType: z.string().default("image/jpeg"),
+  sizeBytes: z.coerce.number().int().min(0).default(0),
+  imageData: z.string().min(1),
+});
+
 const updateSchema = z.object({
   billNumber: z.string().optional(),
   billDate: z.string().optional(),
+  expenseType: z.nativeEnum(PurchaseExpenseType).optional(),
   category: z.nativeEnum(PurchaseCategory).optional(),
   supplierId: z.string().optional().nullable(),
   supplierName: z.string().optional().nullable(),
@@ -24,14 +39,15 @@ const updateSchema = z.object({
   receiptUrl: z.string().optional().nullable(),
   notes: z.string().optional().nullable(),
   items: z.array(purchaseItemSchema).optional(),
+  images: z.array(purchaseImageSchema).optional(),
 });
 
 export async function PATCH(
   req: NextRequest,
   { params }: { params: Promise<{ id: string }> }
 ) {
-  const { errorResponse } = await requireApiSession();
-  if (errorResponse) return errorResponse;
+  const { session, errorResponse } = await requireApiSession();
+  if (errorResponse || !session) return errorResponse!;
 
   const { id } = await params;
   try {
@@ -57,6 +73,7 @@ export async function PATCH(
 
     if (data.billNumber !== undefined) updateData.billNumber = data.billNumber.trim();
     if (data.billDate !== undefined) updateData.billDate = new Date(data.billDate);
+    if (data.expenseType !== undefined) updateData.expenseType = data.expenseType;
     if (data.category !== undefined) updateData.category = data.category;
     if (data.paymentStatus !== undefined) updateData.paymentStatus = data.paymentStatus;
     if (data.paymentMethod !== undefined) updateData.paymentMethod = data.paymentMethod;
@@ -103,13 +120,37 @@ export async function PATCH(
       updateData.totalAmount = Number((subtotal + taxAmount).toFixed(2));
     }
 
+    if (data.images !== undefined) {
+      await prisma.purchaseBillImage.deleteMany({ where: { purchaseBillId: id } });
+      updateData.images = {
+        create: data.images.map((img, idx) => ({
+          pageOrder: img.pageOrder || idx + 1,
+          fileName: img.fileName,
+          mimeType: img.mimeType || "image/jpeg",
+          sizeBytes: img.sizeBytes || img.imageData.length,
+          imageData: img.imageData,
+        })),
+      };
+    }
+
     const updated = await prisma.purchaseBill.update({
       where: { id },
       data: updateData,
       include: {
         supplier: { select: { id: true, name: true, company: true } },
         items: true,
+        images: { orderBy: { pageOrder: "asc" } },
       },
+    });
+
+    await recordAuditLog({
+      session,
+      action: "UPDATE",
+      entityType: "PURCHASE",
+      entityId: updated.id,
+      summary: `Updated purchase bill ${updated.billNumber} (${updated.expenseType})`,
+      amount: Number(updated.totalAmount),
+      paymentMethod: updated.paymentMethod,
     });
 
     return NextResponse.json({
@@ -124,6 +165,7 @@ export async function PATCH(
           unitPrice: Number(it.unitPrice),
           totalPrice: Number(it.totalPrice),
         })),
+        images: updated.images,
       },
     });
   } catch (err) {
@@ -136,12 +178,27 @@ export async function DELETE(
   _req: NextRequest,
   { params }: { params: Promise<{ id: string }> }
 ) {
-  const { errorResponse } = await requireApiSession();
-  if (errorResponse) return errorResponse;
+  const { session, errorResponse } = await requireApiSession();
+  if (errorResponse || !session) return errorResponse!;
 
   const { id } = await params;
   try {
+    const existing = await prisma.purchaseBill.findUnique({ where: { id } });
+    if (!existing) {
+      return NextResponse.json({ error: "Purchase bill not found" }, { status: 404 });
+    }
     await prisma.purchaseBill.delete({ where: { id } });
+
+    await recordAuditLog({
+      session,
+      action: "DELETE",
+      entityType: "PURCHASE",
+      entityId: id,
+      summary: `Deleted purchase bill ${existing.billNumber}`,
+      amount: Number(existing.totalAmount),
+      paymentMethod: existing.paymentMethod,
+    });
+
     return NextResponse.json({ ok: true });
   } catch (err) {
     console.error("Delete purchase bill error:", err);

@@ -1,8 +1,10 @@
 import { NextRequest, NextResponse } from "next/server";
 import { z } from "zod";
-import { OrderStatus, OrderType, PaymentMethod } from "@prisma/client";
+import { DaypartSection, OrderStatus, OrderType, PaymentMethod } from "@prisma/client";
 import prisma from "@/lib/db/prisma";
 import { getActiveBranch, requireApiSession } from "@/lib/auth";
+import { resolveDaypartForDate } from "@/lib/daypart";
+import { recordAuditLog } from "@/lib/audit";
 
 const orderItemSchema = z.object({
   menuItemId: z.string().optional().nullable(),
@@ -12,14 +14,17 @@ const orderItemSchema = z.object({
 });
 
 const orderSchema = z.object({
-  orderType: z.nativeEnum(OrderType).default(OrderType.DINE_IN),
+  orderType: z.nativeEnum(OrderType),
   tableNumber: z.string().optional().nullable(),
   customerName: z.string().optional().nullable(),
   customerPhone: z.string().optional().nullable(),
+  deliveryLocation: z.string().optional().nullable(),
+  driverName: z.string().optional().nullable(),
   status: z.nativeEnum(OrderStatus).default(OrderStatus.COMPLETED),
-  paymentMethod: z.nativeEnum(PaymentMethod).default(PaymentMethod.CASH),
+  paymentMethod: z.nativeEnum(PaymentMethod),
   discountType: z.enum(["FIXED", "PERCENT"]).default("FIXED"),
   discountValue: z.coerce.number().min(0).default(0),
+  deliveryCharge: z.coerce.number().min(0).default(0),
   cashTendered: z.coerce.number().min(0).default(0),
   cashAmount: z.coerce.number().min(0).default(0),
   cardAmount: z.coerce.number().min(0).default(0),
@@ -34,11 +39,16 @@ function serializeOrder(o: {
   tableNumber: string | null;
   customerName: string | null;
   customerPhone: string | null;
+  deliveryLocation: string | null;
+  driverName: string | null;
   status: OrderStatus;
   paymentMethod: PaymentMethod;
+  daypart: DaypartSection;
+  shiftNumber: number;
   subtotal: unknown;
   discount: unknown;
   tax: unknown;
+  deliveryCharge: unknown;
   total: unknown;
   cashTendered: unknown;
   changeAmount: unknown;
@@ -46,6 +56,8 @@ function serializeOrder(o: {
   cardAmount: unknown;
   notes: string | null;
   branchId: string | null;
+  createdById: string | null;
+  createdByUserCode: string | null;
   createdAt: Date;
   updatedAt: Date;
   items: Array<{
@@ -62,6 +74,7 @@ function serializeOrder(o: {
     subtotal: Number(o.subtotal),
     discount: Number(o.discount),
     tax: Number(o.tax),
+    deliveryCharge: Number(o.deliveryCharge),
     total: Number(o.total),
     cashTendered: Number(o.cashTendered),
     changeAmount: Number(o.changeAmount),
@@ -84,6 +97,8 @@ export async function GET(req: NextRequest) {
   const to = sp.get("to");
   const orderType = sp.get("orderType") as OrderType | null;
   const status = sp.get("status") as OrderStatus | null;
+  const daypart = sp.get("daypart") as DaypartSection | null;
+  const shiftNumber = sp.get("shiftNumber");
   const search = sp.get("search")?.trim();
 
   const dateFilter: { gte?: Date; lte?: Date } = {};
@@ -95,12 +110,17 @@ export async function GET(req: NextRequest) {
       ...(from || to ? { createdAt: dateFilter } : {}),
       ...(orderType ? { orderType } : {}),
       ...(status ? { status } : {}),
+      ...(daypart ? { daypart } : {}),
+      ...(shiftNumber ? { shiftNumber: Number(shiftNumber) } : {}),
       ...(search
         ? {
             OR: [
               { orderNumber: { contains: search, mode: "insensitive" } },
               { customerName: { contains: search, mode: "insensitive" } },
+              { customerPhone: { contains: search, mode: "insensitive" } },
               { tableNumber: { contains: search, mode: "insensitive" } },
+              { driverName: { contains: search, mode: "insensitive" } },
+              { createdByUserCode: { contains: search, mode: "insensitive" } },
             ],
           }
         : {}),
@@ -127,10 +147,27 @@ export async function POST(req: NextRequest) {
     }
 
     const data = parsed.data;
+    if (data.orderType === OrderType.DELIVERY) {
+      if (!data.customerPhone?.trim()) {
+        return NextResponse.json(
+          { error: "Customer mobile number is required for Delivery orders." },
+          { status: 400 }
+        );
+      }
+      if (!data.deliveryLocation?.trim()) {
+        return NextResponse.json(
+          { error: "Delivery location is required for Delivery orders." },
+          { status: 400 }
+        );
+      }
+    }
+
     const branch = await getActiveBranch(session.branchId);
     const taxRate = branch ? Number(branch.taxRate) : 0;
+    const shiftNumber = branch?.activeShiftNumber ?? 1;
+    const now = new Date();
+    const daypart = resolveDaypartForDate(now, branch);
 
-    // Look up authoritative menu prices when menuItemId is supplied
     const menuIds = data.items
       .map((it) => it.menuItemId)
       .filter((id): id is string => Boolean(id));
@@ -163,7 +200,8 @@ export async function POST(req: NextRequest) {
     const discount = Number(Math.min(subtotal, Math.max(0, rawDiscount)).toFixed(2));
     const taxable = Math.max(0, subtotal - discount);
     const tax = Number(((taxable * taxRate) / 100).toFixed(2));
-    const total = Number((taxable + tax).toFixed(2));
+    const deliveryCharge = Number(Math.max(0, data.deliveryCharge).toFixed(2));
+    const total = Number((taxable + tax + deliveryCharge).toFixed(2));
 
     let cashAmount = 0;
     let cardAmount = 0;
@@ -182,7 +220,6 @@ export async function POST(req: NextRequest) {
       cashTendered = cashAmount;
     }
 
-    // Generate next sequential order number
     const count = await prisma.order.count();
     const orderNumber = `WTN-${1001 + count + Math.floor(Math.random() * 10)}`;
 
@@ -193,11 +230,19 @@ export async function POST(req: NextRequest) {
         tableNumber: data.tableNumber?.trim() || null,
         customerName: data.customerName?.trim() || null,
         customerPhone: data.customerPhone?.trim() || null,
+        deliveryLocation: data.deliveryLocation?.trim() || null,
+        driverName:
+          data.orderType === OrderType.DELIVERY
+            ? data.driverName?.trim() || "Common"
+            : null,
         status: data.status,
         paymentMethod: data.paymentMethod,
+        daypart,
+        shiftNumber,
         subtotal,
         discount,
         tax,
+        deliveryCharge,
         total,
         cashTendered,
         changeAmount,
@@ -205,9 +250,29 @@ export async function POST(req: NextRequest) {
         cardAmount,
         notes: data.notes?.trim() || null,
         branchId: branch?.id ?? null,
+        createdById: session.userId,
+        createdByUserCode: session.userCode,
         items: { create: orderItems },
       },
       include: { items: true },
+    });
+
+    await recordAuditLog({
+      session,
+      shiftNumber,
+      action: "CREATE",
+      entityType: "ORDER",
+      entityId: created.id,
+      summary: `Created ${data.orderType} bill ${created.orderNumber} (${daypart})`,
+      amount: total,
+      paymentMethod: data.paymentMethod,
+      details: {
+        orderNumber: created.orderNumber,
+        orderType: data.orderType,
+        daypart,
+        deliveryCharge,
+        itemCount: orderItems.length,
+      },
     });
 
     return NextResponse.json({ order: serializeOrder(created) }, { status: 201 });

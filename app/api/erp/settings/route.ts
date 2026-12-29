@@ -2,6 +2,9 @@ import { NextRequest, NextResponse } from "next/server";
 import { z } from "zod";
 import prisma from "@/lib/db/prisma";
 import { getActiveBranch, requireApiSession } from "@/lib/auth";
+import { recordAuditLog } from "@/lib/audit";
+
+const hhmmRegex = /^([01]\d|2[0-3]):[0-5]\d$/;
 
 const settingsSchema = z.object({
   name: z.string().min(1).max(120),
@@ -10,6 +13,14 @@ const settingsSchema = z.object({
   taxRate: z.coerce.number().min(0).max(50),
   address: z.string().optional().nullable(),
   phone: z.string().optional().nullable(),
+  breakfastStart: z.string().regex(hhmmRegex).optional(),
+  breakfastEnd: z.string().regex(hhmmRegex).optional(),
+  lunchStart: z.string().regex(hhmmRegex).optional(),
+  lunchEnd: z.string().regex(hhmmRegex).optional(),
+  eveningTeaStart: z.string().regex(hhmmRegex).optional(),
+  eveningTeaEnd: z.string().regex(hhmmRegex).optional(),
+  dinnerStart: z.string().regex(hhmmRegex).optional(),
+  dinnerEnd: z.string().regex(hhmmRegex).optional(),
 });
 
 export async function GET() {
@@ -48,16 +59,33 @@ export async function PATCH(req: NextRequest) {
       );
     }
 
+    const d = parsed.data;
     const updated = await prisma.branch.update({
       where: { id: branch.id },
       data: {
-        name: parsed.data.name.trim(),
-        code: parsed.data.code.trim().toUpperCase(),
-        currency: parsed.data.currency.trim().toUpperCase(),
-        taxRate: parsed.data.taxRate,
-        address: parsed.data.address?.trim() || null,
-        phone: parsed.data.phone?.trim() || null,
+        name: d.name.trim(),
+        code: d.code.trim().toUpperCase(),
+        currency: d.currency.trim().toUpperCase(),
+        taxRate: d.taxRate,
+        address: d.address?.trim() || null,
+        phone: d.phone?.trim() || null,
+        ...(d.breakfastStart ? { breakfastStart: d.breakfastStart } : {}),
+        ...(d.breakfastEnd ? { breakfastEnd: d.breakfastEnd } : {}),
+        ...(d.lunchStart ? { lunchStart: d.lunchStart } : {}),
+        ...(d.lunchEnd ? { lunchEnd: d.lunchEnd } : {}),
+        ...(d.eveningTeaStart ? { eveningTeaStart: d.eveningTeaStart } : {}),
+        ...(d.eveningTeaEnd ? { eveningTeaEnd: d.eveningTeaEnd } : {}),
+        ...(d.dinnerStart ? { dinnerStart: d.dinnerStart } : {}),
+        ...(d.dinnerEnd ? { dinnerEnd: d.dinnerEnd } : {}),
       },
+    });
+
+    await recordAuditLog({
+      session,
+      action: "UPDATE",
+      entityType: "SETTINGS",
+      entityId: updated.id,
+      summary: `Updated branch & daypart time settings (${updated.code})`,
     });
 
     return NextResponse.json({

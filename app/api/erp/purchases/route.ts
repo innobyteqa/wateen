@@ -1,8 +1,14 @@
 import { NextRequest, NextResponse } from "next/server";
 import { z } from "zod";
-import { PaymentMethod, PaymentStatus, PurchaseCategory } from "@prisma/client";
+import {
+  PaymentMethod,
+  PaymentStatus,
+  PurchaseCategory,
+  PurchaseExpenseType,
+} from "@prisma/client";
 import prisma from "@/lib/db/prisma";
 import { getActiveBranch, requireApiSession } from "@/lib/auth";
+import { recordAuditLog } from "@/lib/audit";
 
 const purchaseItemSchema = z.object({
   itemName: z.string().min(1),
@@ -11,9 +17,20 @@ const purchaseItemSchema = z.object({
   unitPrice: z.coerce.number().min(0),
 });
 
+const purchaseImageSchema = z.object({
+  pageOrder: z.coerce.number().int().positive().default(1),
+  fileName: z.string().min(1),
+  mimeType: z.string().default("image/jpeg"),
+  sizeBytes: z.coerce.number().int().min(0).default(0),
+  imageData: z.string().min(1),
+});
+
 const purchaseSchema = z.object({
   billNumber: z.string().optional().nullable(),
   billDate: z.string().optional(),
+  expenseType: z
+    .nativeEnum(PurchaseExpenseType)
+    .default(PurchaseExpenseType.DAILY_PURCHASE),
   category: z.nativeEnum(PurchaseCategory).default(PurchaseCategory.VEGETABLES),
   supplierId: z.string().optional().nullable(),
   supplierName: z.string().optional().nullable(),
@@ -25,12 +42,14 @@ const purchaseSchema = z.object({
   receiptUrl: z.string().optional().nullable(),
   notes: z.string().optional().nullable(),
   items: z.array(purchaseItemSchema).optional().default([]),
+  images: z.array(purchaseImageSchema).optional().default([]),
 });
 
 function serializeBill(b: {
   id: string;
   billNumber: string;
   billDate: Date;
+  expenseType: PurchaseExpenseType;
   category: PurchaseCategory;
   supplierId: string | null;
   supplierName: string | null;
@@ -43,6 +62,9 @@ function serializeBill(b: {
   paymentMethod: PaymentMethod;
   receiptUrl: string | null;
   notes: string | null;
+  createdById: string | null;
+  createdByUserCode: string | null;
+  shiftNumber: number;
   createdAt: Date;
   items: Array<{
     id: string;
@@ -51,6 +73,15 @@ function serializeBill(b: {
     unit: string;
     unitPrice: unknown;
     totalPrice: unknown;
+  }>;
+  images?: Array<{
+    id: string;
+    pageOrder: number;
+    fileName: string;
+    mimeType: string;
+    sizeBytes: number;
+    imageData: string;
+    createdAt: Date;
   }>;
 }) {
   return {
@@ -64,6 +95,7 @@ function serializeBill(b: {
       unitPrice: Number(it.unitPrice),
       totalPrice: Number(it.totalPrice),
     })),
+    images: b.images ?? [],
   };
 }
 
@@ -75,6 +107,7 @@ export async function GET(req: NextRequest) {
   const from = sp.get("from");
   const to = sp.get("to");
   const category = sp.get("category") as PurchaseCategory | null;
+  const expenseType = sp.get("expenseType") as PurchaseExpenseType | null;
   const supplierId = sp.get("supplierId");
   const paymentStatus = sp.get("paymentStatus") as PaymentStatus | null;
   const search = sp.get("search")?.trim();
@@ -87,6 +120,7 @@ export async function GET(req: NextRequest) {
     where: {
       ...(from || to ? { billDate: dateFilter } : {}),
       ...(category ? { category } : {}),
+      ...(expenseType ? { expenseType } : {}),
       ...(supplierId ? { supplierId } : {}),
       ...(paymentStatus ? { paymentStatus } : {}),
       ...(search
@@ -103,6 +137,7 @@ export async function GET(req: NextRequest) {
     include: {
       supplier: { select: { id: true, name: true, company: true } },
       items: true,
+      images: { orderBy: { pageOrder: "asc" } },
     },
   });
 
@@ -124,6 +159,7 @@ export async function POST(req: NextRequest) {
     }
 
     const branch = await getActiveBranch(session.branchId);
+    const shiftNumber = branch?.activeShiftNumber ?? 1;
     const data = parsed.data;
 
     let supplierId = data.supplierId || null;
@@ -170,10 +206,19 @@ export async function POST(req: NextRequest) {
         1000 + Math.random() * 9000
       )}`;
 
+    const imagesToCreate = data.images.map((img, idx) => ({
+      pageOrder: img.pageOrder || idx + 1,
+      fileName: img.fileName,
+      mimeType: img.mimeType || "image/jpeg",
+      sizeBytes: img.sizeBytes || img.imageData.length,
+      imageData: img.imageData,
+    }));
+
     const created = await prisma.purchaseBill.create({
       data: {
         billNumber,
         billDate,
+        expenseType: data.expenseType,
         category: data.category,
         supplierId,
         supplierName,
@@ -185,11 +230,34 @@ export async function POST(req: NextRequest) {
         paymentMethod: data.paymentMethod,
         receiptUrl: data.receiptUrl?.trim() || null,
         notes: data.notes?.trim() || null,
+        createdById: session.userId,
+        createdByUserCode: session.userCode,
+        shiftNumber,
         items: { create: itemsToCreate },
+        images: { create: imagesToCreate },
       },
       include: {
         supplier: { select: { id: true, name: true, company: true } },
         items: true,
+        images: { orderBy: { pageOrder: "asc" } },
+      },
+    });
+
+    await recordAuditLog({
+      session,
+      shiftNumber,
+      action: "CREATE",
+      entityType: "PURCHASE",
+      entityId: created.id,
+      summary: `Created ${data.expenseType} bill ${created.billNumber} (${imagesToCreate.length} photo page(s))`,
+      amount: totalAmount,
+      paymentMethod: data.paymentMethod,
+      details: {
+        billNumber: created.billNumber,
+        expenseType: data.expenseType,
+        category: data.category,
+        supplierName,
+        imagePages: imagesToCreate.length,
       },
     });
 

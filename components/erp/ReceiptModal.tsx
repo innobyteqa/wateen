@@ -3,6 +3,7 @@
 import React from "react";
 import { Printer, X } from "lucide-react";
 import {
+  DAYPART_LABELS,
   formatCurrency,
   formatDateTime,
   ORDER_TYPE_LABELS,
@@ -16,11 +17,17 @@ export interface PrintableOrder {
   tableNumber: string | null;
   customerName: string | null;
   customerPhone: string | null;
+  deliveryLocation?: string | null;
+  driverName?: string | null;
   status: string;
   paymentMethod: string;
+  daypart?: string;
+  shiftNumber?: number;
+  createdByUserCode?: string | null;
   subtotal: number;
   discount: number;
   tax: number;
+  deliveryCharge?: number;
   total: number;
   cashTendered?: number;
   changeAmount?: number;
@@ -39,9 +46,6 @@ export interface PrintableOrder {
 
 export function ReceiptModal({
   order,
-  branchName = "Wateen Main Kitchen & Dine-In",
-  branchAddress = "Al Sadd Street, Building 42, Doha, Qatar",
-  branchPhone = "+974 4412 8890",
   currency = "QAR",
   onClose,
 }: {
@@ -54,10 +58,11 @@ export function ReceiptModal({
 }) {
   if (!order) return null;
 
+  const deliveryFee = Number(order.deliveryCharge ?? 0);
+
   return (
     <div className="fixed inset-0 z-50 bg-black/80 flex items-center justify-center p-4 print:static print:bg-white print:p-0 print:block">
       <div className="w-full max-w-md bg-[#202020] border border-[#333333] rounded-[10px] shadow-2xl overflow-hidden print:max-w-none print:border-0 print:shadow-none print:rounded-none print:bg-white">
-        {/* Modal Header (hidden in print) */}
         <div className="px-5 py-3 border-b border-[#2e2e2e] flex items-center justify-between print:hidden">
           <h3 className="text-sm font-black text-white">
             Bill Receipt • {order.orderNumber}
@@ -81,19 +86,17 @@ export function ReceiptModal({
           </div>
         </div>
 
-        {/* Printable Thermal/A4 Receipt Body */}
+        {/* Printable Thermal/A4 Receipt Body — Exact Fixed Header per Requirement #19 */}
         <div className="p-6 bg-white text-black font-mono text-xs space-y-4 max-h-[78vh] overflow-y-auto print:max-h-none print:overflow-visible print:p-4">
           <div className="text-center border-b border-dashed border-neutral-400 pb-3 space-y-0.5">
-            <div className="text-base font-black uppercase tracking-wider">
-              WATEEN RESTAURANT
+            <div className="text-base font-black tracking-wide">
+              Wateen Restaurant
             </div>
-            <div className="text-[11px] font-semibold">{branchName}</div>
-            {branchAddress && (
-              <div className="text-[10px] text-neutral-600">{branchAddress}</div>
-            )}
-            {branchPhone && (
-              <div className="text-[10px] text-neutral-600">Tel: {branchPhone}</div>
-            )}
+            <div className="text-[11px] font-semibold">
+              Furoosiya Street, Muaither
+            </div>
+            <div className="text-[11px]">Doha - Qatar</div>
+            <div className="text-[11px] font-bold">Mob: 66614470</div>
           </div>
 
           <div className="grid grid-cols-2 gap-y-1 text-[11px] border-b border-dashed border-neutral-400 pb-3">
@@ -112,6 +115,20 @@ export function ReceiptModal({
               <span>{formatDateTime(order.createdAt)}</span>
             </div>
             <div className="text-right">
+              {order.daypart && (
+                <span>
+                  {DAYPART_LABELS[order.daypart] || order.daypart} • S
+                  {order.shiftNumber || 1}
+                </span>
+              )}
+            </div>
+            {order.createdByUserCode && (
+              <div>
+                <span className="text-neutral-500">Cashier ID:</span>{" "}
+                <span className="font-bold">{order.createdByUserCode}</span>
+              </div>
+            )}
+            <div className="text-right">
               {order.tableNumber ? (
                 <>
                   <span className="text-neutral-500">Table:</span>{" "}
@@ -124,6 +141,27 @@ export function ReceiptModal({
               )}
             </div>
           </div>
+
+          {order.orderType === "DELIVERY" && (
+            <div className="text-[11px] border-b border-dashed border-neutral-400 pb-2.5 space-y-0.5">
+              {order.customerPhone && (
+                <div>
+                  <span className="text-neutral-500">Mobile:</span>{" "}
+                  <span className="font-bold">{order.customerPhone}</span>
+                </div>
+              )}
+              {order.deliveryLocation && (
+                <div>
+                  <span className="text-neutral-500">Location:</span>{" "}
+                  <span>{order.deliveryLocation}</span>
+                </div>
+              )}
+              <div>
+                <span className="text-neutral-500">Driver:</span>{" "}
+                <span className="font-bold">{order.driverName || "Common"}</span>
+              </div>
+            </div>
+          )}
 
           <table className="w-full text-[11px]">
             <thead>
@@ -167,6 +205,12 @@ export function ReceiptModal({
                 <span>{formatCurrency(order.tax, currency)}</span>
               </div>
             )}
+            {deliveryFee > 0 && (
+              <div className="flex justify-between">
+                <span>Delivery Charge</span>
+                <span>{formatCurrency(deliveryFee, currency)}</span>
+              </div>
+            )}
             <div className="flex justify-between text-sm font-black border-t border-neutral-400 pt-1.5 mt-1.5">
               <span>GRAND TOTAL</span>
               <span>{formatCurrency(order.total, currency)}</span>
@@ -174,7 +218,7 @@ export function ReceiptModal({
 
             <div className="pt-2 text-[10px] text-neutral-700 space-y-0.5">
               <div className="flex justify-between">
-                <span>Payment Method:</span>
+                <span>Payment Mode:</span>
                 <span className="font-bold">
                   {PAYMENT_METHOD_LABELS[order.paymentMethod] || order.paymentMethod}
                 </span>
@@ -196,22 +240,6 @@ export function ReceiptModal({
                     </div>
                   </>
                 )}
-              {order.paymentMethod === "SPLIT" && (
-                <>
-                  <div className="flex justify-between">
-                    <span>Cash Paid:</span>
-                    <span>
-                      {formatCurrency(order.cashAmount ?? 0, currency)}
-                    </span>
-                  </div>
-                  <div className="flex justify-between">
-                    <span>Card Paid:</span>
-                    <span>
-                      {formatCurrency(order.cardAmount ?? 0, currency)}
-                    </span>
-                  </div>
-                </>
-              )}
             </div>
           </div>
 

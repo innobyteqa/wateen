@@ -9,11 +9,14 @@ import {
   Trash2,
   CreditCard,
   Banknote,
-  Split,
+  Smartphone,
+  Bike,
   CheckCircle2,
   Utensils,
+  AlertCircle,
 } from "lucide-react";
-import { formatCurrency } from "@/lib/format";
+import { DAYPART_LABELS, formatCurrency } from "@/lib/format";
+import { resolveDaypartForDate } from "@/lib/daypart";
 import { PrintableOrder, ReceiptModal } from "@/components/erp/ReceiptModal";
 
 interface Subcategory {
@@ -55,17 +58,31 @@ interface BranchInfo {
   taxRate: number;
   address: string | null;
   phone: string | null;
+  activeShiftNumber?: number;
+  breakfastStart?: string;
+  breakfastEnd?: string;
+  lunchStart?: string;
+  lunchEnd?: string;
+  eveningTeaStart?: string;
+  eveningTeaEnd?: string;
+  dinnerStart?: string;
+  dinnerEnd?: string;
 }
+
+type PosOrderType = "DINE_IN" | "TAKEAWAY" | "DELIVERY";
+type PosPaymentMode = "CASH" | "CARD" | "FAWRAN" | "KEETA";
 
 export default function PosPage() {
   const [categories, setCategories] = useState<Category[]>([]);
   const [items, setItems] = useState<MenuItem[]>([]);
+  const [drivers, setDrivers] = useState<string[]>([]);
   const [branch, setBranch] = useState<BranchInfo>({
-    name: "Wateen Main Kitchen & Dine-In",
+    name: "Wateen Restaurant",
     currency: "QAR",
     taxRate: 0,
     address: null,
     phone: null,
+    activeShiftNumber: 1,
   });
   const [loading, setLoading] = useState(true);
 
@@ -73,46 +90,51 @@ export default function PosPage() {
   const [selectedSubId, setSelectedSubId] = useState("ALL");
   const [search, setSearch] = useState("");
 
-  // Cart & Order state
+  // Cart & Mandatory Prompts (NO defaults pre-selected for Order Type or Payment Mode!)
   const [cart, setCart] = useState<CartItem[]>([]);
-  const [orderType, setOrderType] = useState<"DINE_IN" | "TAKEAWAY" | "DELIVERY">(
-    "DINE_IN"
-  );
-  const [tableNumber, setTableNumber] = useState("T-01");
+  const [orderType, setOrderType] = useState<PosOrderType | null>(null);
+  const [paymentMethod, setPaymentMethod] = useState<PosPaymentMode | null>(null);
+
+  const [tableNumber, setTableNumber] = useState("");
   const [customerName, setCustomerName] = useState("");
   const [customerPhone, setCustomerPhone] = useState("");
+  const [deliveryLocation, setDeliveryLocation] = useState("");
+  const [driverName, setDriverName] = useState("Common");
+  const [deliveryCharge, setDeliveryCharge] = useState("0");
   const [notes, setNotes] = useState("");
 
   const [discountType, setDiscountType] = useState<"FIXED" | "PERCENT">("FIXED");
   const [discountValue, setDiscountValue] = useState("");
-  const [paymentMethod, setPaymentMethod] = useState<
-    "CASH" | "CARD" | "SPLIT" | "ONLINE"
-  >("CASH");
   const [cashTendered, setCashTendered] = useState("");
-  const [splitCashAmount, setSplitCashAmount] = useState("");
 
   const [submitting, setSubmitting] = useState(false);
   const [error, setError] = useState("");
-  const [completedOrder, setCompletedOrder] = useState<PrintableOrder | null>(
-    null
-  );
+  const [completedOrder, setCompletedOrder] = useState<PrintableOrder | null>(null);
 
   const loadPosData = useCallback(async () => {
     try {
-      const [catRes, itemRes, settingsRes] = await Promise.all([
+      const [catRes, itemRes, settingsRes, payrollRes] = await Promise.all([
         fetch("/api/erp/menu/categories"),
         fetch("/api/erp/menu/items?availableOnly=true"),
         fetch("/api/erp/settings"),
+        fetch("/api/erp/payroll"),
       ]);
-      const [catData, itemData, settingsData] = await Promise.all([
+      const [catData, itemData, settingsData, payrollData] = await Promise.all([
         catRes.json(),
         itemRes.json(),
         settingsRes.json(),
+        payrollRes.json(),
       ]);
       setCategories((catData.categories || []).filter((c: Category) => c.isActive));
       setItems(itemData.items || []);
       if (settingsData.branch) {
         setBranch(settingsData.branch);
+      }
+      if (payrollData.profiles) {
+        const driverNames = (payrollData.profiles as Array<{ name: string; designation?: string | null; active: boolean }>)
+          .filter((p) => p.active && (p.designation || "").toLowerCase().includes("driver"))
+          .map((p) => p.name);
+        setDrivers(driverNames);
       }
     } finally {
       setLoading(false);
@@ -122,6 +144,8 @@ export default function PosPage() {
   useEffect(() => {
     loadPosData();
   }, [loadPosData]);
+
+  const currentDaypart = resolveDaypartForDate(new Date(), branch);
 
   const activeCategory = useMemo(
     () => categories.find((c) => c.id === selectedCatId) || null,
@@ -145,6 +169,7 @@ export default function PosPage() {
   }, [items, selectedCatId, selectedSubId, search]);
 
   function addToCart(item: MenuItem) {
+    setError("");
     setCart((prev) => {
       const existing = prev.find((c) => c.menuItemId === item.id);
       if (existing) {
@@ -196,9 +221,14 @@ export default function PosPage() {
     return (taxable * (branch.taxRate || 0)) / 100;
   }, [subtotal, discountAmount, branch.taxRate]);
 
+  const deliveryFee = useMemo(
+    () => Math.max(0, Number(deliveryCharge || 0)),
+    [deliveryCharge]
+  );
+
   const grandTotal = useMemo(
-    () => Math.max(0, subtotal - discountAmount + taxAmount),
-    [subtotal, discountAmount, taxAmount]
+    () => Math.max(0, subtotal - discountAmount + taxAmount + deliveryFee),
+    [subtotal, discountAmount, taxAmount, deliveryFee]
   );
 
   const cashTenderedNum = Number(cashTendered || 0);
@@ -207,11 +237,28 @@ export default function PosPage() {
       ? cashTenderedNum - grandTotal
       : 0;
 
-  const splitCashNum = Math.min(grandTotal, Math.max(0, Number(splitCashAmount || 0)));
-  const splitCardNum = Math.max(0, grandTotal - splitCashNum);
-
   async function submitOrder() {
     if (cart.length === 0) return;
+
+    if (!orderType) {
+      setError("Please select Order Type: Dining, Delivery, or Takeaway.");
+      return;
+    }
+    if (!paymentMethod) {
+      setError("Please select Payment Mode: Cash, Card, Fawran, or Keeta.");
+      return;
+    }
+    if (orderType === "DELIVERY") {
+      if (!customerPhone.trim()) {
+        setError("Please enter Customer Mobile Number for Delivery.");
+        return;
+      }
+      if (!deliveryLocation.trim()) {
+        setError("Please enter Delivery Location.");
+        return;
+      }
+    }
+
     setSubmitting(true);
     setError("");
     try {
@@ -220,21 +267,22 @@ export default function PosPage() {
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
           orderType,
-          tableNumber: orderType === "DINE_IN" ? tableNumber : null,
+          tableNumber: orderType === "DINE_IN" ? tableNumber || null : null,
           customerName: customerName || null,
           customerPhone: customerPhone || null,
+          deliveryLocation: orderType === "DELIVERY" ? deliveryLocation : null,
+          driverName: orderType === "DELIVERY" ? driverName || "Common" : null,
           status: "COMPLETED",
           paymentMethod,
           discountType,
           discountValue: Number(discountValue || 0),
+          deliveryCharge: deliveryFee,
           cashTendered:
             paymentMethod === "CASH"
               ? cashTenderedNum > 0
                 ? cashTenderedNum
                 : grandTotal
               : 0,
-          cashAmount: paymentMethod === "SPLIT" ? splitCashNum : 0,
-          cardAmount: paymentMethod === "SPLIT" ? splitCardNum : 0,
           notes: notes || null,
           items: cart.map((c) => ({
             menuItemId: c.menuItemId,
@@ -251,12 +299,18 @@ export default function PosPage() {
       }
 
       setCompletedOrder(data.order);
+      // Reset cart & mandatory selections so next bill prompts explicitly with no defaults
       setCart([]);
+      setOrderType(null);
+      setPaymentMethod(null);
+      setTableNumber("");
       setDiscountValue("");
+      setDeliveryCharge("0");
       setCashTendered("");
-      setSplitCashAmount("");
       setCustomerName("");
       setCustomerPhone("");
+      setDeliveryLocation("");
+      setDriverName("Common");
       setNotes("");
     } finally {
       setSubmitting(false);
@@ -265,7 +319,6 @@ export default function PosPage() {
 
   return (
     <div className="space-y-4">
-      {/* Header */}
       <div className="border-b border-[#2a2a2a] pb-3 flex flex-col sm:flex-row sm:items-center justify-between gap-2 print:hidden">
         <div>
           <h1 className="text-xl font-black text-white tracking-tight flex items-center gap-2">
@@ -273,20 +326,33 @@ export default function PosPage() {
             <span>POS Billing Terminal</span>
           </h1>
           <p className="text-xs text-neutral-400">
-            Select dishes by category &amp; subcategory, configure order type, and print customer bills.
+            Select dishes, then explicitly choose Order Type &amp; Payment Mode before completing the bill.
           </p>
         </div>
-        <div className="text-xs font-mono text-neutral-400 bg-[#1c1c1c] border border-[#2a2a2a] px-3 py-1.5 rounded-[6px]">
-          Tax Rate: <span className="text-[#faedcd] font-bold">{branch.taxRate}%</span> • Currency:{" "}
-          <span className="text-[#faedcd] font-bold">{branch.currency}</span>
+        <div className="flex flex-wrap items-center gap-2 text-xs font-mono text-neutral-400 bg-[#1c1c1c] border border-[#2a2a2a] px-3 py-1.5 rounded-[6px]">
+          <span>
+            Section:{" "}
+            <span className="text-[#faedcd] font-bold">
+              {DAYPART_LABELS[currentDaypart]}
+            </span>
+          </span>
+          <span>•</span>
+          <span>
+            Shift:{" "}
+            <span className="text-emerald-400 font-bold">
+              #{branch.activeShiftNumber ?? 1}
+            </span>
+          </span>
+          <span>•</span>
+          <span>
+            Tax: <span className="text-white font-bold">{branch.taxRate}%</span>
+          </span>
         </div>
       </div>
 
-      {/* Main Split Layout */}
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 print:hidden">
-        {/* Left: Menu Selection (7 cols) */}
+        {/* Left: Menu Selection */}
         <div className="lg:col-span-7 xl:col-span-8 space-y-3">
-          {/* Search + Category Tabs */}
           <div className="bg-[#1c1c1c] border border-[#2a2a2a] rounded-[8px] p-3.5 space-y-3">
             <div className="relative">
               <Search
@@ -297,7 +363,7 @@ export default function PosPage() {
                 type="text"
                 value={search}
                 onChange={(e) => setSearch(e.target.value)}
-                placeholder="Search dish by name or SKU (e.g. Butter Naan, CRY-003)..."
+                placeholder="Search dish by name or SKU (e.g. Biryani, Charcoal, Shawarma)..."
                 className="w-full pl-9 pr-3 py-2 rounded-[6px] bg-[#141414] border border-[#303030] focus:border-[#faedcd] focus:outline-none text-xs text-white"
               />
             </div>
@@ -367,7 +433,6 @@ export default function PosPage() {
             )}
           </div>
 
-          {/* Dishes Grid */}
           {loading ? (
             <div className="grid grid-cols-2 sm:grid-cols-3 gap-3">
               {[1, 2, 3, 4, 5, 6].map((i) => (
@@ -451,7 +516,7 @@ export default function PosPage() {
           )}
         </div>
 
-        {/* Right: Current Bill / Cart Panel (5 cols) */}
+        {/* Right: Current Bill + Mandatory Prompts */}
         <div className="lg:col-span-5 xl:col-span-4">
           <div className="bg-[#1c1c1c] border border-[#2c2c2c] rounded-[10px] p-4 space-y-4 sticky top-20">
             <div className="flex items-center justify-between border-b border-[#2a2a2a] pb-3">
@@ -470,96 +535,17 @@ export default function PosPage() {
               )}
             </div>
 
-            {/* Order Type Selector */}
-            <div className="grid grid-cols-3 gap-1.5 bg-[#141414] p-1 rounded-[6px] border border-[#282828]">
-              {(["DINE_IN", "TAKEAWAY", "DELIVERY"] as const).map((type) => (
-                <button
-                  key={type}
-                  type="button"
-                  onClick={() => setOrderType(type)}
-                  className={`py-1.5 rounded-[5px] text-[11px] font-extrabold transition-colors cursor-pointer ${
-                    orderType === type
-                      ? "bg-[#faedcd] text-[#1c1c1c]"
-                      : "text-neutral-400 hover:text-white"
-                  }`}
-                >
-                  {type === "DINE_IN"
-                    ? "Dine-In"
-                    : type === "TAKEAWAY"
-                    ? "Takeaway"
-                    : "Delivery"}
-                </button>
-              ))}
-            </div>
-
-            {/* Table / Customer Details */}
-            {orderType === "DINE_IN" ? (
-              <div className="grid grid-cols-2 gap-2">
-                <div>
-                  <label className="text-[10px] font-bold uppercase text-neutral-500 block mb-1">
-                    Table #
-                  </label>
-                  <input
-                    type="text"
-                    value={tableNumber}
-                    onChange={(e) => setTableNumber(e.target.value)}
-                    placeholder="T-01"
-                    className="w-full px-2.5 py-1.5 rounded bg-[#141414] border border-[#2e2e2e] text-xs font-mono text-white"
-                  />
-                </div>
-                <div>
-                  <label className="text-[10px] font-bold uppercase text-neutral-500 block mb-1">
-                    Guest Name
-                  </label>
-                  <input
-                    type="text"
-                    value={customerName}
-                    onChange={(e) => setCustomerName(e.target.value)}
-                    placeholder="Optional"
-                    className="w-full px-2.5 py-1.5 rounded bg-[#141414] border border-[#2e2e2e] text-xs text-white"
-                  />
-                </div>
-              </div>
-            ) : (
-              <div className="grid grid-cols-2 gap-2">
-                <div>
-                  <label className="text-[10px] font-bold uppercase text-neutral-500 block mb-1">
-                    Customer Name
-                  </label>
-                  <input
-                    type="text"
-                    value={customerName}
-                    onChange={(e) => setCustomerName(e.target.value)}
-                    placeholder="Customer name"
-                    className="w-full px-2.5 py-1.5 rounded bg-[#141414] border border-[#2e2e2e] text-xs text-white"
-                  />
-                </div>
-                <div>
-                  <label className="text-[10px] font-bold uppercase text-neutral-500 block mb-1">
-                    Phone
-                  </label>
-                  <input
-                    type="text"
-                    value={customerPhone}
-                    onChange={(e) => setCustomerPhone(e.target.value)}
-                    placeholder="+974..."
-                    className="w-full px-2.5 py-1.5 rounded bg-[#141414] border border-[#2e2e2e] text-xs font-mono text-white"
-                  />
-                </div>
-              </div>
-            )}
-
             {/* Cart Items */}
-            <div className="max-h-56 overflow-y-auto space-y-2 pr-1">
+            <div className="max-h-48 overflow-y-auto space-y-2 pr-1">
               {cart.length === 0 ? (
-                <div className="py-8 text-center text-xs text-neutral-500 border border-dashed border-[#2c2c2c] rounded-[6px]">
-                  Tap dishes on the left to add them to this bill.
+                <div className="py-6 text-center text-xs text-neutral-500 border border-dashed border-[#2c2c2c] rounded-[6px]">
+                  Tap dishes on the left to start billing.
                 </div>
               ) : (
                 cart.map((item) => (
                   <div
                     key={item.menuItemId}
-                    className="flex items-center justify-between gap-2 p-2.5 rounded-[6px] bg-[#161616] border border-[#262626]"
+                    className="flex items-center justify-between gap-2 p-2 rounded-[6px] bg-[#161616] border border-[#262626]"
                   >
                     <div className="min-w-0 flex-1">
                       <div className="text-xs font-bold text-white truncate">
@@ -578,7 +564,7 @@ export default function PosPage() {
                       >
                         <Minus size={11} />
                       </button>
-                      <span className="w-6 text-center text-xs font-mono font-bold text-[#faedcd]">
+                      <span className="w-5 text-center text-xs font-mono font-bold text-[#faedcd]">
                         {item.quantity}
                       </span>
                       <button
@@ -590,7 +576,7 @@ export default function PosPage() {
                       </button>
                     </div>
 
-                    <div className="text-right w-18 shrink-0">
+                    <div className="text-right w-16 shrink-0">
                       <div className="text-xs font-mono font-bold text-white">
                         {(item.unitPrice * item.quantity).toFixed(2)}
                       </div>
@@ -608,84 +594,177 @@ export default function PosPage() {
               )}
             </div>
 
-            {/* Discount & Totals */}
-            <div className="border-t border-[#2a2a2a] pt-3 space-y-2.5 text-xs">
-              <div className="flex items-center gap-2">
-                <span className="text-[11px] font-bold text-neutral-400">
-                  Discount:
+            {/* Step 1: Mandatory Order Type Prompt (No Default!) */}
+            <div
+              className={`p-2.5 rounded-[8px] border space-y-2 ${
+                cart.length > 0 && !orderType
+                  ? "bg-amber-500/5 border-amber-500/40"
+                  : "bg-[#151515] border-[#282828]"
+              }`}
+            >
+              <div className="flex items-center justify-between">
+                <span className="text-[10px] font-bold uppercase tracking-wider text-neutral-300">
+                  1. Select Order Type *
                 </span>
-                <div className="flex rounded bg-[#141414] border border-[#2e2e2e] p-0.5">
+                {!orderType && cart.length > 0 && (
+                  <span className="text-[10px] font-bold text-amber-400 flex items-center gap-1">
+                    <AlertCircle size={10} /> Required
+                  </span>
+                )}
+              </div>
+              <div className="grid grid-cols-3 gap-1.5">
+                {(
+                  [
+                    { id: "DINE_IN", label: "Dining" },
+                    { id: "DELIVERY", label: "Delivery" },
+                    { id: "TAKEAWAY", label: "Takeaway" },
+                  ] as const
+                ).map((t) => (
                   <button
+                    key={t.id}
                     type="button"
-                    onClick={() => setDiscountType("FIXED")}
-                    className={`px-2 py-0.5 rounded text-[10px] font-bold cursor-pointer ${
-                      discountType === "FIXED"
-                        ? "bg-[#faedcd] text-[#1c1c1c]"
-                        : "text-neutral-400"
+                    onClick={() => {
+                      setOrderType(t.id);
+                      setError("");
+                    }}
+                    className={`py-2 rounded-[5px] text-[11px] font-extrabold border transition-colors cursor-pointer ${
+                      orderType === t.id
+                        ? "bg-[#faedcd] text-[#1c1c1c] border-[#faedcd]"
+                        : "bg-[#1c1c1c] text-neutral-300 border-[#2e2e2e] hover:border-neutral-500"
                     }`}
                   >
-                    {branch.currency}
+                    {t.label}
                   </button>
-                  <button
-                    type="button"
-                    onClick={() => setDiscountType("PERCENT")}
-                    className={`px-2 py-0.5 rounded text-[10px] font-bold cursor-pointer ${
-                      discountType === "PERCENT"
-                        ? "bg-[#faedcd] text-[#1c1c1c]"
-                        : "text-neutral-400"
-                    }`}
-                  >
-                    %
-                  </button>
-                </div>
-                <input
-                  type="number"
-                  min="0"
-                  step="0.01"
-                  value={discountValue}
-                  onChange={(e) => setDiscountValue(e.target.value)}
-                  placeholder="0"
-                  className="flex-1 px-2.5 py-1 rounded bg-[#141414] border border-[#2e2e2e] text-xs font-mono text-white text-right"
-                />
+                ))}
               </div>
 
-              <div className="space-y-1 pt-1 font-mono">
-                <div className="flex justify-between text-neutral-400">
-                  <span>Subtotal</span>
-                  <span>{formatCurrency(subtotal, branch.currency)}</span>
+              {orderType === "DINE_IN" && (
+                <div className="grid grid-cols-2 gap-2 pt-1">
+                  <input
+                    type="text"
+                    value={tableNumber}
+                    onChange={(e) => setTableNumber(e.target.value)}
+                    placeholder="Table # (e.g. T-04)"
+                    className="px-2.5 py-1.5 rounded bg-[#111111] border border-[#2e2e2e] text-xs font-mono text-white"
+                  />
+                  <input
+                    type="text"
+                    value={customerName}
+                    onChange={(e) => setCustomerName(e.target.value)}
+                    placeholder="Guest Name (opt)"
+                    className="px-2.5 py-1.5 rounded bg-[#111111] border border-[#2e2e2e] text-xs text-white"
+                  />
                 </div>
-                {discountAmount > 0 && (
-                  <div className="flex justify-between text-amber-400">
-                    <span>Discount</span>
-                    <span>-{formatCurrency(discountAmount, branch.currency)}</span>
-                  </div>
-                )}
-                {taxAmount > 0 && (
-                  <div className="flex justify-between text-neutral-400">
-                    <span>Tax ({branch.taxRate}%)</span>
-                    <span>{formatCurrency(taxAmount, branch.currency)}</span>
-                  </div>
-                )}
-                <div className="flex justify-between text-base font-black text-[#faedcd] pt-2 border-t border-[#2a2a2a]">
-                  <span>TOTAL</span>
-                  <span>{formatCurrency(grandTotal, branch.currency)}</span>
+              )}
+
+              {orderType === "TAKEAWAY" && (
+                <div className="grid grid-cols-2 gap-2 pt-1">
+                  <input
+                    type="text"
+                    value={customerName}
+                    onChange={(e) => setCustomerName(e.target.value)}
+                    placeholder="Customer Name"
+                    className="px-2.5 py-1.5 rounded bg-[#111111] border border-[#2e2e2e] text-xs text-white"
+                  />
+                  <input
+                    type="text"
+                    value={customerPhone}
+                    onChange={(e) => setCustomerPhone(e.target.value)}
+                    placeholder="Mobile (optional)"
+                    className="px-2.5 py-1.5 rounded bg-[#111111] border border-[#2e2e2e] text-xs font-mono text-white"
+                  />
                 </div>
-              </div>
+              )}
+
+              {orderType === "DELIVERY" && (
+                <div className="space-y-2 pt-1">
+                  <div className="grid grid-cols-2 gap-2">
+                    <input
+                      type="text"
+                      required
+                      value={customerPhone}
+                      onChange={(e) => setCustomerPhone(e.target.value)}
+                      placeholder="Mobile Number *"
+                      className="px-2.5 py-1.5 rounded bg-[#111111] border border-[#3a3a3a] focus:border-[#faedcd] focus:outline-none text-xs font-mono text-white"
+                    />
+                    <input
+                      type="text"
+                      value={customerName}
+                      onChange={(e) => setCustomerName(e.target.value)}
+                      placeholder="Customer Name"
+                      className="px-2.5 py-1.5 rounded bg-[#111111] border border-[#2e2e2e] text-xs text-white"
+                    />
+                  </div>
+                  <input
+                    type="text"
+                    required
+                    value={deliveryLocation}
+                    onChange={(e) => setDeliveryLocation(e.target.value)}
+                    placeholder="Delivery Location / Street / Building *"
+                    className="w-full px-2.5 py-1.5 rounded bg-[#111111] border border-[#3a3a3a] focus:border-[#faedcd] focus:outline-none text-xs text-white"
+                  />
+                  <div className="grid grid-cols-2 gap-2 items-center">
+                    <select
+                      value={
+                        drivers.includes(driverName) || driverName === "Common"
+                          ? driverName
+                          : "__CUSTOM__"
+                      }
+                      onChange={(e) => {
+                        if (e.target.value === "__CUSTOM__") setDriverName("");
+                        else setDriverName(e.target.value);
+                      }}
+                      className="px-2.5 py-1.5 rounded bg-[#111111] border border-[#2e2e2e] text-xs text-white"
+                    >
+                      <option value="Common">Driver: Common</option>
+                      {drivers.map((d) => (
+                        <option key={d} value={d}>
+                          Driver: {d}
+                        </option>
+                      ))}
+                      <option value="__CUSTOM__">Custom Driver...</option>
+                    </select>
+                    <input
+                      type="text"
+                      value={driverName}
+                      onChange={(e) => setDriverName(e.target.value)}
+                      placeholder="Driver Name (Common)"
+                      className="px-2.5 py-1.5 rounded bg-[#111111] border border-[#2e2e2e] text-xs text-white"
+                    />
+                  </div>
+                </div>
+              )}
             </div>
 
-            {/* Payment Method */}
-            <div className="space-y-2 pt-2 border-t border-[#2a2a2a]">
-              <span className="text-[10px] font-bold uppercase tracking-wider text-neutral-400 block">
-                Payment Method
-              </span>
-              <div className="grid grid-cols-3 gap-1.5">
+            {/* Step 2: Mandatory Payment Mode Prompt (Cash, Card, Fawran, Keeta — No Default!) */}
+            <div
+              className={`p-2.5 rounded-[8px] border space-y-2 ${
+                cart.length > 0 && !paymentMethod
+                  ? "bg-amber-500/5 border-amber-500/40"
+                  : "bg-[#151515] border-[#282828]"
+              }`}
+            >
+              <div className="flex items-center justify-between">
+                <span className="text-[10px] font-bold uppercase tracking-wider text-neutral-300">
+                  2. Select Payment Mode *
+                </span>
+                {!paymentMethod && cart.length > 0 && (
+                  <span className="text-[10px] font-bold text-amber-400 flex items-center gap-1">
+                    <AlertCircle size={10} /> Required
+                  </span>
+                )}
+              </div>
+              <div className="grid grid-cols-2 gap-1.5">
                 <button
                   type="button"
-                  onClick={() => setPaymentMethod("CASH")}
-                  className={`py-2 rounded-[6px] border text-[11px] font-bold flex items-center justify-center gap-1 cursor-pointer ${
+                  onClick={() => {
+                    setPaymentMethod("CASH");
+                    setError("");
+                  }}
+                  className={`py-2 rounded-[5px] border text-[11px] font-bold flex items-center justify-center gap-1.5 cursor-pointer ${
                     paymentMethod === "CASH"
                       ? "bg-[#faedcd] text-[#1c1c1c] border-[#faedcd]"
-                      : "bg-[#161616] text-neutral-300 border-[#2e2e2e]"
+                      : "bg-[#1c1c1c] text-neutral-300 border-[#2e2e2e]"
                   }`}
                 >
                   <Banknote size={13} />
@@ -693,11 +772,14 @@ export default function PosPage() {
                 </button>
                 <button
                   type="button"
-                  onClick={() => setPaymentMethod("CARD")}
-                  className={`py-2 rounded-[6px] border text-[11px] font-bold flex items-center justify-center gap-1 cursor-pointer ${
+                  onClick={() => {
+                    setPaymentMethod("CARD");
+                    setError("");
+                  }}
+                  className={`py-2 rounded-[5px] border text-[11px] font-bold flex items-center justify-center gap-1.5 cursor-pointer ${
                     paymentMethod === "CARD"
                       ? "bg-[#faedcd] text-[#1c1c1c] border-[#faedcd]"
-                      : "bg-[#161616] text-neutral-300 border-[#2e2e2e]"
+                      : "bg-[#1c1c1c] text-neutral-300 border-[#2e2e2e]"
                   }`}
                 >
                   <CreditCard size={13} />
@@ -705,20 +787,38 @@ export default function PosPage() {
                 </button>
                 <button
                   type="button"
-                  onClick={() => setPaymentMethod("SPLIT")}
-                  className={`py-2 rounded-[6px] border text-[11px] font-bold flex items-center justify-center gap-1 cursor-pointer ${
-                    paymentMethod === "SPLIT"
+                  onClick={() => {
+                    setPaymentMethod("FAWRAN");
+                    setError("");
+                  }}
+                  className={`py-2 rounded-[5px] border text-[11px] font-bold flex items-center justify-center gap-1.5 cursor-pointer ${
+                    paymentMethod === "FAWRAN"
                       ? "bg-[#faedcd] text-[#1c1c1c] border-[#faedcd]"
-                      : "bg-[#161616] text-neutral-300 border-[#2e2e2e]"
+                      : "bg-[#1c1c1c] text-neutral-300 border-[#2e2e2e]"
                   }`}
                 >
-                  <Split size={13} />
-                  <span>Split</span>
+                  <Smartphone size={13} />
+                  <span>Fawran</span>
+                </button>
+                <button
+                  type="button"
+                  onClick={() => {
+                    setPaymentMethod("KEETA");
+                    setError("");
+                  }}
+                  className={`py-2 rounded-[5px] border text-[11px] font-bold flex items-center justify-center gap-1.5 cursor-pointer ${
+                    paymentMethod === "KEETA"
+                      ? "bg-[#faedcd] text-[#1c1c1c] border-[#faedcd]"
+                      : "bg-[#1c1c1c] text-neutral-300 border-[#2e2e2e]"
+                  }`}
+                >
+                  <Bike size={13} />
+                  <span>Keeta</span>
                 </button>
               </div>
 
               {paymentMethod === "CASH" && (
-                <div className="flex items-center justify-between gap-2 bg-[#141414] p-2 rounded-[6px] border border-[#2a2a2a]">
+                <div className="flex items-center justify-between gap-2 bg-[#111111] p-2 rounded-[6px] border border-[#2a2a2a]">
                   <div className="flex-1">
                     <label className="text-[10px] text-neutral-500 block">
                       Cash Tendered
@@ -743,33 +843,65 @@ export default function PosPage() {
                   </div>
                 </div>
               )}
+            </div>
 
-              {paymentMethod === "SPLIT" && (
-                <div className="grid grid-cols-2 gap-2 bg-[#141414] p-2 rounded-[6px] border border-[#2a2a2a]">
-                  <div>
-                    <label className="text-[10px] text-neutral-500 block">
-                      Cash Part
-                    </label>
-                    <input
-                      type="number"
-                      min="0"
-                      step="0.01"
-                      value={splitCashAmount}
-                      onChange={(e) => setSplitCashAmount(e.target.value)}
-                      placeholder="0.00"
-                      className="w-full bg-transparent text-xs font-mono font-bold text-white focus:outline-none"
-                    />
+            {/* Discount, Delivery Charge & Totals */}
+            <div className="border-t border-[#2a2a2a] pt-3 space-y-2 text-xs">
+              <div className="grid grid-cols-2 gap-2">
+                <div className="flex items-center gap-1.5">
+                  <span className="text-[10px] font-bold text-neutral-400 shrink-0">
+                    Disc:
+                  </span>
+                  <div className="flex rounded bg-[#141414] border border-[#2e2e2e] p-0.5">
+                    <button
+                      type="button"
+                      onClick={() => setDiscountType("FIXED")}
+                      className={`px-1.5 py-0.5 rounded text-[9px] font-bold cursor-pointer ${
+                        discountType === "FIXED"
+                          ? "bg-[#faedcd] text-[#1c1c1c]"
+                          : "text-neutral-400"
+                      }`}
+                    >
+                      {branch.currency}
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => setDiscountType("PERCENT")}
+                      className={`px-1.5 py-0.5 rounded text-[9px] font-bold cursor-pointer ${
+                        discountType === "PERCENT"
+                          ? "bg-[#faedcd] text-[#1c1c1c]"
+                          : "text-neutral-400"
+                      }`}
+                    >
+                      %
+                    </button>
                   </div>
-                  <div className="text-right">
-                    <span className="text-[10px] text-neutral-500 block">
-                      Card Part
-                    </span>
-                    <span className="text-xs font-mono font-bold text-[#faedcd]">
-                      {formatCurrency(splitCardNum, branch.currency)}
-                    </span>
-                  </div>
+                  <input
+                    type="number"
+                    min="0"
+                    step="0.01"
+                    value={discountValue}
+                    onChange={(e) => setDiscountValue(e.target.value)}
+                    placeholder="0"
+                    className="w-full px-2 py-1 rounded bg-[#141414] border border-[#2e2e2e] text-xs font-mono text-white text-right"
+                  />
                 </div>
-              )}
+
+                <div className="flex items-center gap-1.5">
+                  <span className="text-[10px] font-bold text-neutral-400 shrink-0">
+                    Deliv Fee:
+                  </span>
+                  <input
+                    type="number"
+                    min="0"
+                    step="0.01"
+                    value={deliveryCharge}
+                    onChange={(e) => setDeliveryCharge(e.target.value)}
+                    placeholder="0.00"
+                    className="w-full px-2 py-1 rounded bg-[#141414] border border-[#2e2e2e] text-xs font-mono text-white text-right"
+                  />
+                </div>
+              </div>
 
               <input
                 type="text"
@@ -778,10 +910,39 @@ export default function PosPage() {
                 placeholder="Kitchen / order notes (optional)"
                 className="w-full px-2.5 py-1.5 rounded bg-[#141414] border border-[#2e2e2e] text-xs text-white"
               />
+
+              <div className="space-y-1 pt-1 font-mono">
+                <div className="flex justify-between text-neutral-400">
+                  <span>Subtotal</span>
+                  <span>{formatCurrency(subtotal, branch.currency)}</span>
+                </div>
+                {discountAmount > 0 && (
+                  <div className="flex justify-between text-amber-400">
+                    <span>Discount</span>
+                    <span>-{formatCurrency(discountAmount, branch.currency)}</span>
+                  </div>
+                )}
+                {taxAmount > 0 && (
+                  <div className="flex justify-between text-neutral-400">
+                    <span>Tax ({branch.taxRate}%)</span>
+                    <span>{formatCurrency(taxAmount, branch.currency)}</span>
+                  </div>
+                )}
+                {deliveryFee > 0 && (
+                  <div className="flex justify-between text-neutral-300">
+                    <span>Delivery Charge</span>
+                    <span>{formatCurrency(deliveryFee, branch.currency)}</span>
+                  </div>
+                )}
+                <div className="flex justify-between text-base font-black text-[#faedcd] pt-2 border-t border-[#2a2a2a]">
+                  <span>TOTAL</span>
+                  <span>{formatCurrency(grandTotal, branch.currency)}</span>
+                </div>
+              </div>
             </div>
 
             {error && (
-              <div className="p-2 rounded bg-red-500/10 border border-red-500/30 text-red-400 text-xs">
+              <div className="p-2.5 rounded bg-red-500/10 border border-red-500/30 text-red-400 text-xs font-semibold">
                 {error}
               </div>
             )}
@@ -806,12 +967,8 @@ export default function PosPage() {
         </div>
       </div>
 
-      {/* Receipt Print Modal */}
       <ReceiptModal
         order={completedOrder}
-        branchName={branch.name}
-        branchAddress={branch.address}
-        branchPhone={branch.phone}
         currency={branch.currency}
         onClose={() => setCompletedOrder(null)}
       />

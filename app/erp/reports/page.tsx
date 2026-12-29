@@ -3,11 +3,13 @@
 import React, { useCallback, useEffect, useState } from "react";
 import { BarChart3, Printer, TrendingUp, Truck, Wallet } from "lucide-react";
 import {
+  DAYPART_LABELS,
   EXPENSE_CATEGORY_LABELS,
   formatCurrency,
   ORDER_TYPE_LABELS,
   PAYMENT_METHOD_LABELS,
   PURCHASE_CATEGORY_LABELS,
+  PURCHASE_EXPENSE_TYPE_LABELS,
   toInputDate,
 } from "@/lib/format";
 
@@ -15,6 +17,8 @@ interface ReportData {
   periodLabel: string;
   summary: {
     totalSales: number;
+    totalOtherIncome: number;
+    totalIncome: number;
     totalDiscount: number;
     totalTax: number;
     orderCount: number;
@@ -24,19 +28,37 @@ interface ReportData {
     purchaseCount: number;
     totalExpenses: number;
     expenseCount: number;
+    totalSalaries: number;
+    cardSaleDeduction: number;
+    keetaDeduction: number;
+    totalDeductions: number;
     totalOutflow: number;
     netProfit: number;
     profitMarginPct: number;
   };
   salesByOrderType: Record<string, { count: number; total: number }>;
   salesByPaymentMethod: Record<string, { count: number; total: number }>;
+  salesByDaypart: Record<string, { count: number; total: number }>;
+  salesByShift: Record<string, { count: number; total: number }>;
   purchasesByCategory: Record<string, { count: number; total: number }>;
+  purchasesByExpenseType: Record<string, { count: number; total: number }>;
   expensesByCategory: Record<string, { count: number; total: number }>;
+  deductionBreakdown: Array<{
+    id: string;
+    date: string;
+    channel: string;
+    grossSales: number;
+    settledAmount: number;
+    deductionAmount: number;
+    deductionPct: number;
+  }>;
   dailySummary: Array<{
     date: string;
     sales: number;
+    otherIncome: number;
     purchases: number;
     expenses: number;
+    deductions: number;
     netProfit: number;
   }>;
   topDishes: Array<{
@@ -87,15 +109,16 @@ export default function ReportsPage() {
 
   return (
     <div className="space-y-5 print:text-black print:bg-white">
-      {/* Header */}
       <div className="border-b border-[#2a2a2a] pb-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3 print:border-neutral-300">
         <div>
           <h1 className="text-xl font-black text-white print:text-black tracking-tight flex items-center gap-2">
             <BarChart3 size={20} className="text-[#faedcd] print:text-black" />
-            <span>Financial &amp; Operations Reports</span>
+            <span>Financial, Daypart &amp; Deduction Reports</span>
           </h1>
           <p className="text-xs text-neutral-400 print:text-neutral-600 mt-0.5">
-            {report ? `Period: ${report.periodLabel}` : "Daily, Weekly, Monthly & Custom Date Analytics"}
+            {report
+              ? `Period: ${report.periodLabel}`
+              : "Daily, Weekly, Monthly & Custom Date Analytics"}
           </p>
         </div>
 
@@ -109,7 +132,7 @@ export default function ReportsPage() {
         </button>
       </div>
 
-      {/* Range Tabs & Pickers */}
+      {/* Range Tabs */}
       <div className="bg-[#1c1c1c] border border-[#2a2a2a] rounded-[8px] p-4 flex flex-wrap items-center justify-between gap-3 print:hidden">
         <div className="flex flex-wrap gap-1.5">
           {(
@@ -179,29 +202,41 @@ export default function ReportsPage() {
       ) : (
         <>
           {/* KPI Summary */}
-          <div className="grid grid-cols-2 lg:grid-cols-5 gap-3.5">
+          <div className="grid grid-cols-2 lg:grid-cols-6 gap-3">
             <div className="bg-[#1c1c1c] border border-[#2a2a2a] rounded-[8px] p-4 print:bg-white print:border-neutral-300">
               <span className="text-[10px] font-bold uppercase text-neutral-400 flex items-center gap-1">
                 <TrendingUp size={12} className="text-emerald-400" />
                 Total Sales
               </span>
-              <div className="text-lg font-black font-mono text-emerald-400 print:text-black mt-1">
+              <div className="text-base font-black font-mono text-emerald-400 print:text-black mt-1">
                 {formatCurrency(report.summary.totalSales)}
               </div>
-              <div className="text-[10px] text-neutral-500 mt-0.5">
+              <div className="text-[10px] text-neutral-500">
                 {report.summary.orderCount} orders
+              </div>
+            </div>
+
+            <div className="bg-[#1c1c1c] border border-[#2a2a2a] rounded-[8px] p-4 print:bg-white print:border-neutral-300">
+              <span className="text-[10px] font-bold uppercase text-neutral-400 block">
+                Other Income
+              </span>
+              <div className="text-base font-black font-mono text-emerald-300 print:text-black mt-1">
+                {formatCurrency(report.summary.totalOtherIncome)}
+              </div>
+              <div className="text-[10px] text-neutral-500">
+                Incl. Loan Recovery
               </div>
             </div>
 
             <div className="bg-[#1c1c1c] border border-[#2a2a2a] rounded-[8px] p-4 print:bg-white print:border-neutral-300">
               <span className="text-[10px] font-bold uppercase text-neutral-400 flex items-center gap-1">
                 <Truck size={12} className="text-amber-400" />
-                Shop Purchases
+                Purchases
               </span>
-              <div className="text-lg font-black font-mono text-amber-400 print:text-black mt-1">
+              <div className="text-base font-black font-mono text-amber-400 print:text-black mt-1">
                 {formatCurrency(report.summary.totalPurchases)}
               </div>
-              <div className="text-[10px] text-neutral-500 mt-0.5">
+              <div className="text-[10px] text-neutral-500">
                 {report.summary.purchaseCount} bills
               </div>
             </div>
@@ -209,34 +244,37 @@ export default function ReportsPage() {
             <div className="bg-[#1c1c1c] border border-[#2a2a2a] rounded-[8px] p-4 print:bg-white print:border-neutral-300">
               <span className="text-[10px] font-bold uppercase text-neutral-400 flex items-center gap-1">
                 <Wallet size={12} className="text-red-400" />
-                Op. Expenses
+                Exp &amp; Payroll
               </span>
-              <div className="text-lg font-black font-mono text-red-400 print:text-black mt-1">
-                {formatCurrency(report.summary.totalExpenses)}
+              <div className="text-base font-black font-mono text-red-400 print:text-black mt-1">
+                {formatCurrency(
+                  report.summary.totalExpenses + report.summary.totalSalaries
+                )}
               </div>
-              <div className="text-[10px] text-neutral-500 mt-0.5">
-                {report.summary.expenseCount} entries
+              <div className="text-[10px] text-neutral-500">
+                Sal: {report.summary.totalSalaries.toFixed(0)}
               </div>
             </div>
 
             <div className="bg-[#1c1c1c] border border-[#2a2a2a] rounded-[8px] p-4 print:bg-white print:border-neutral-300">
               <span className="text-[10px] font-bold uppercase text-neutral-400 block">
-                Total Outflow
+                Card/Keeta Ded
               </span>
-              <div className="text-lg font-black font-mono text-white print:text-black mt-1">
-                {formatCurrency(report.summary.totalOutflow)}
+              <div className="text-base font-black font-mono text-amber-300 print:text-black mt-1">
+                {formatCurrency(report.summary.totalDeductions)}
               </div>
-              <div className="text-[10px] text-neutral-500 mt-0.5">
-                Purchases + Expenses
+              <div className="text-[10px] text-neutral-500">
+                Card {report.summary.cardSaleDeduction.toFixed(0)} • Keeta{" "}
+                {report.summary.keetaDeduction.toFixed(0)}
               </div>
             </div>
 
-            <div className="bg-[#1c1c1c] border border-[#2a2a2a] rounded-[8px] p-4 col-span-2 lg:col-span-1 print:bg-white print:border-neutral-300">
+            <div className="bg-[#1c1c1c] border border-[#faedcd]/35 rounded-[8px] p-4 print:bg-white print:border-neutral-300">
               <span className="text-[10px] font-bold uppercase text-neutral-400 block">
                 Net Profit / Loss
               </span>
               <div
-                className={`text-lg font-black font-mono mt-1 ${
+                className={`text-base font-black font-mono mt-1 ${
                   report.summary.netProfit >= 0
                     ? "text-[#faedcd] print:text-black"
                     : "text-red-400"
@@ -244,8 +282,89 @@ export default function ReportsPage() {
               >
                 {formatCurrency(report.summary.netProfit)}
               </div>
-              <div className="text-[10px] text-neutral-500 mt-0.5">
+              <div className="text-[10px] text-neutral-500">
                 Margin: {report.summary.profitMarginPct}%
+              </div>
+            </div>
+          </div>
+
+          {/* 4-Section Daypart & 3-Shift Breakdown (#16) */}
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-5">
+            <div className="bg-[#1c1c1c] border border-[#2a2a2a] rounded-[8px] p-4 space-y-3 print:bg-white print:border-neutral-300">
+              <h2 className="text-sm font-bold text-white print:text-black border-b border-[#2a2a2a] pb-2">
+                Sales by 4 Daypart Sections
+              </h2>
+              <div className="grid grid-cols-2 gap-2.5 text-xs">
+                {(
+                  ["BREAKFAST", "LUNCH", "EVENING_TEA", "DINNER"] as const
+                ).map((dp) => {
+                  const row = report.salesByDaypart?.[dp] || {
+                    count: 0,
+                    total: 0,
+                  };
+                  return (
+                    <div
+                      key={dp}
+                      className="p-3 rounded bg-[#161616] flex justify-between items-center print:bg-neutral-100"
+                    >
+                      <div>
+                        <span className="font-bold text-white print:text-black block">
+                          {DAYPART_LABELS[dp]}
+                        </span>
+                        <span className="text-[10px] text-neutral-400">
+                          {row.count} bills
+                        </span>
+                      </div>
+                      <span className="font-mono font-bold text-[#faedcd] print:text-black">
+                        {formatCurrency(row.total)}
+                      </span>
+                    </div>
+                  );
+                })}
+              </div>
+            </div>
+
+            <div className="bg-[#1c1c1c] border border-[#2a2a2a] rounded-[8px] p-4 space-y-3 print:bg-white print:border-neutral-300">
+              <h2 className="text-sm font-bold text-white print:text-black border-b border-[#2a2a2a] pb-2">
+                Sales by Shift (1 / 2 / 3) &amp; Expense Types
+              </h2>
+              <div className="grid grid-cols-3 gap-2 text-xs">
+                {["1", "2", "3"].map((sh) => {
+                  const row = report.salesByShift?.[sh] || {
+                    count: 0,
+                    total: 0,
+                  };
+                  return (
+                    <div
+                      key={sh}
+                      className="p-2.5 rounded bg-[#161616] text-center print:bg-neutral-100"
+                    >
+                      <span className="text-[10px] text-neutral-400 block">
+                        Shift {sh} ({row.count})
+                      </span>
+                      <span className="font-mono font-bold text-emerald-400 print:text-black">
+                        {formatCurrency(row.total)}
+                      </span>
+                    </div>
+                  );
+                })}
+              </div>
+              <div className="grid grid-cols-2 gap-2 text-xs pt-1">
+                {Object.entries(report.purchasesByExpenseType || {}).map(
+                  ([et, v]) => (
+                    <div
+                      key={et}
+                      className="p-2 rounded bg-[#161616] flex justify-between print:bg-neutral-100"
+                    >
+                      <span className="text-neutral-300 print:text-black">
+                        {PURCHASE_EXPENSE_TYPE_LABELS[et] || et}
+                      </span>
+                      <span className="font-mono font-bold text-amber-400 print:text-black">
+                        {formatCurrency(v.total)}
+                      </span>
+                    </div>
+                  )
+                )}
               </div>
             </div>
           </div>
@@ -264,8 +383,10 @@ export default function ReportsPage() {
                     <tr className="bg-[#161616] border-b border-[#2a2a2a] text-[10px] font-mono uppercase text-neutral-400 print:bg-neutral-100 print:text-black">
                       <th className="py-2.5 px-4">Date</th>
                       <th className="py-2.5 px-4 text-right">Sales</th>
+                      <th className="py-2.5 px-4 text-right">Other Inc</th>
                       <th className="py-2.5 px-4 text-right">Purchases</th>
-                      <th className="py-2.5 px-4 text-right">Expenses</th>
+                      <th className="py-2.5 px-4 text-right">Exp + Sal</th>
+                      <th className="py-2.5 px-4 text-right">Deductions</th>
                       <th className="py-2.5 px-4 text-right">Net Profit</th>
                     </tr>
                   </thead>
@@ -278,11 +399,17 @@ export default function ReportsPage() {
                         <td className="py-2.5 px-4 text-right text-emerald-400 print:text-black">
                           {formatCurrency(d.sales)}
                         </td>
+                        <td className="py-2.5 px-4 text-right text-emerald-300 print:text-black">
+                          {formatCurrency(d.otherIncome)}
+                        </td>
                         <td className="py-2.5 px-4 text-right text-amber-400 print:text-black">
                           {formatCurrency(d.purchases)}
                         </td>
                         <td className="py-2.5 px-4 text-right text-red-400 print:text-black">
                           {formatCurrency(d.expenses)}
+                        </td>
+                        <td className="py-2.5 px-4 text-right text-amber-300 print:text-black">
+                          {formatCurrency(d.deductions)}
                         </td>
                         <td
                           className={`py-2.5 px-4 text-right font-bold ${
@@ -301,9 +428,60 @@ export default function ReportsPage() {
             </div>
           )}
 
-          {/* Breakdowns Grid */}
+          {/* Card & Keeta Day-by-Day Deductions (#13) */}
+          {report.deductionBreakdown.length > 0 && (
+            <div className="bg-[#1c1c1c] border border-[#2a2a2a] rounded-[8px] overflow-hidden print:bg-white print:border-neutral-300">
+              <div className="px-4 py-3 border-b border-[#2a2a2a] flex justify-between items-center">
+                <h2 className="text-sm font-bold text-white print:text-black">
+                  Day-by-Day Card &amp; Keeta Settlement Deductions
+                </h2>
+                <span className="text-xs font-mono text-amber-400">
+                  Total Deducted: {formatCurrency(report.summary.totalDeductions)}
+                </span>
+              </div>
+              <div className="overflow-x-auto">
+                <table className="w-full text-left text-xs border-collapse font-mono">
+                  <thead>
+                    <tr className="bg-[#161616] border-b border-[#2a2a2a] text-[10px] uppercase text-neutral-400 print:bg-neutral-100 print:text-black">
+                      <th className="py-2 px-4">Date</th>
+                      <th className="py-2 px-4">Channel</th>
+                      <th className="py-2 px-4 text-right">Gross Sale</th>
+                      <th className="py-2 px-4 text-right">Net Settled</th>
+                      <th className="py-2 px-4 text-right">Deducted Fee</th>
+                      <th className="py-2 px-4 text-right">Fee %</th>
+                    </tr>
+                  </thead>
+                  <tbody className="divide-y divide-[#242424]">
+                    {report.deductionBreakdown.map((d) => (
+                      <tr key={d.id}>
+                        <td className="py-2 px-4">{d.date}</td>
+                        <td className="py-2 px-4 font-bold">
+                          {d.channel === "CARD"
+                            ? "Card Sale Deduction"
+                            : "Keeta Deduction"}
+                        </td>
+                        <td className="py-2 px-4 text-right">
+                          {formatCurrency(d.grossSales)}
+                        </td>
+                        <td className="py-2 px-4 text-right text-emerald-400 print:text-black">
+                          {formatCurrency(d.settledAmount)}
+                        </td>
+                        <td className="py-2 px-4 text-right text-red-400 print:text-black">
+                          {formatCurrency(d.deductionAmount)}
+                        </td>
+                        <td className="py-2 px-4 text-right text-neutral-400">
+                          {d.deductionPct.toFixed(2)}%
+                        </td>
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          )}
+
+          {/* Sales & Expense Breakdowns */}
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-5">
-            {/* Sales by Type & Payment */}
             <div className="bg-[#1c1c1c] border border-[#2a2a2a] rounded-[8px] p-4 space-y-4 print:bg-white print:border-neutral-300">
               <h2 className="text-sm font-bold text-white print:text-black border-b border-[#2a2a2a] pb-2">
                 Sales Breakdown
@@ -329,7 +507,7 @@ export default function ReportsPage() {
                 </div>
                 <div className="space-y-2">
                   <span className="text-[10px] font-mono uppercase text-neutral-400 block">
-                    By Payment Method
+                    By Payment Mode
                   </span>
                   {Object.entries(report.salesByPaymentMethod).length === 0 ? (
                     <span className="text-neutral-500">No sales recorded.</span>
@@ -350,19 +528,15 @@ export default function ReportsPage() {
               </div>
             </div>
 
-            {/* Purchases & Expenses Breakdown */}
             <div className="bg-[#1c1c1c] border border-[#2a2a2a] rounded-[8px] p-4 space-y-4 print:bg-white print:border-neutral-300">
               <h2 className="text-sm font-bold text-white print:text-black border-b border-[#2a2a2a] pb-2">
                 Purchases &amp; Expenses Breakdown
               </h2>
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 text-xs">
                 <div className="space-y-2">
-                  <div className="flex justify-between text-[10px] font-mono uppercase text-neutral-400">
-                    <span>Purchases by Category</span>
-                    <span>
-                      Paid: {formatCurrency(report.summary.paidPurchases)}
-                    </span>
-                  </div>
+                  <span className="text-[10px] font-mono uppercase text-neutral-400 block">
+                    Purchases by Category
+                  </span>
                   {Object.entries(report.purchasesByCategory).length === 0 ? (
                     <span className="text-neutral-500">No purchases.</span>
                   ) : (
@@ -405,78 +579,6 @@ export default function ReportsPage() {
                   )}
                 </div>
               </div>
-            </div>
-
-            {/* Top Selling Menu Items */}
-            <div className="bg-[#1c1c1c] border border-[#2a2a2a] rounded-[8px] p-4 space-y-3 print:bg-white print:border-neutral-300">
-              <h2 className="text-sm font-bold text-white print:text-black border-b border-[#2a2a2a] pb-2">
-                Top-Selling Menu Items
-              </h2>
-              {report.topDishes.length === 0 ? (
-                <div className="text-xs text-neutral-500 py-4">
-                  No dish sales in this period.
-                </div>
-              ) : (
-                <div className="space-y-1.5 text-xs">
-                  {report.topDishes.map((d) => (
-                    <div
-                      key={d.name}
-                      className="flex items-center justify-between p-2 rounded bg-[#161616] print:bg-neutral-100"
-                    >
-                      <div>
-                        <span className="font-bold text-white print:text-black">
-                          {d.name}
-                        </span>
-                        <span className="text-[10px] text-neutral-400 ml-2">
-                          {d.category} • {d.quantity} qty
-                        </span>
-                      </div>
-                      <span className="font-mono font-bold text-emerald-400 print:text-black">
-                        {formatCurrency(d.revenue)}
-                      </span>
-                    </div>
-                  ))}
-                </div>
-              )}
-            </div>
-
-            {/* Category-wise Sales */}
-            <div className="bg-[#1c1c1c] border border-[#2a2a2a] rounded-[8px] p-4 space-y-3 print:bg-white print:border-neutral-300">
-              <h2 className="text-sm font-bold text-white print:text-black border-b border-[#2a2a2a] pb-2">
-                Category-Wise Sales (Bread, Soup, Starters, Curry...)
-              </h2>
-              {report.categorySales.length === 0 ? (
-                <div className="text-xs text-neutral-500 py-4">
-                  No category sales in this period.
-                </div>
-              ) : (
-                <div className="space-y-2 text-xs">
-                  {report.categorySales.map((c) => {
-                    const pct =
-                      report.summary.totalSales > 0
-                        ? (c.revenue / report.summary.totalSales) * 100
-                        : 0;
-                    return (
-                      <div key={c.category} className="space-y-1">
-                        <div className="flex justify-between">
-                          <span className="font-semibold text-white print:text-black">
-                            {c.category} ({c.quantity} items)
-                          </span>
-                          <span className="font-mono font-bold text-[#faedcd] print:text-black">
-                            {formatCurrency(c.revenue)} ({pct.toFixed(1)}%)
-                          </span>
-                        </div>
-                        <div className="h-1.5 rounded-full bg-[#141414] overflow-hidden">
-                          <div
-                            className="h-full bg-[#faedcd]"
-                            style={{ width: `${Math.min(100, pct)}%` }}
-                          />
-                        </div>
-                      </div>
-                    );
-                  })}
-                </div>
-              )}
             </div>
           </div>
         </>

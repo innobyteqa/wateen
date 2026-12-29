@@ -7,6 +7,7 @@ export const SESSION_COOKIE_NAME = "wateen_erp_session";
 
 export interface SessionPayload {
   userId: string;
+  userCode: string;
   email: string;
   name: string;
   role: string;
@@ -36,6 +37,7 @@ export async function verifySessionToken(
     if (!payload.userId || !payload.email) return null;
     return {
       userId: String(payload.userId),
+      userCode: String(payload.userCode ?? "USR-000"),
       email: String(payload.email),
       name: String(payload.name ?? "Staff"),
       role: String(payload.role ?? "CASHIER"),
@@ -55,13 +57,22 @@ export async function getSessionUser(): Promise<SessionPayload | null> {
 
   const user = await prisma.user.findUnique({
     where: { id: parsed.userId },
-    select: { id: true, email: true, name: true, role: true, branchId: true, active: true },
+    select: {
+      id: true,
+      userCode: true,
+      email: true,
+      name: true,
+      role: true,
+      branchId: true,
+      active: true,
+    },
   });
 
   if (!user || !user.active) return null;
 
   return {
     userId: user.id,
+    userCode: user.userCode || `USR-${user.id.slice(-4).toUpperCase()}`,
     email: user.email,
     name: user.name,
     role: user.role,
